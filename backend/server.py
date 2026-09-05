@@ -181,8 +181,11 @@ class LeadStageIn(BaseModel):
 class FunnelStep(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     title: str
-    type: str = "page"  # page | form | call | offer | payment | email | custom
+    type: str = "page"  # optin | sales | order | upsell | downsell | thankyou | webinar | email | call | custom
     description: str = ""
+    url: str = ""
+    visits: int = 0
+    conversions: int = 0
 
 
 class FunnelIn(BaseModel):

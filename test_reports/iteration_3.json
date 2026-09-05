@@ -1,0 +1,33 @@
+{
+  "summary": "Full verification of the ClickFunnels-style Funnel Builder redesign. Backend: 7/7 pytest cases pass — POST /api/funnels accepts new FunnelStep fields (url, visits, conversions) and echoes them; GET persists them; PATCH updates them; POST without those fields defaults to '' / 0 / 0 (backward compat); list contains created funnels; DELETE returns 200 and subsequent GET is 404. Frontend: All 15+ scripted assertions pass via Playwright — /funnel renders funnel-page + funnel-canvas + properties-panel + funnel-name-input; new-funnel-btn resets to the exact 4 default steps (Landing Page/Pagina Vendita/Checkout/Grazie); templates-btn opens templates-panel and clicking template-lead-magnet loads 3 steps + toast, template-webinar-automatico loads 4 steps; add-step-0 inserts at start, add-step-{N} appends at end (new step type 'optin'); clicking a step-card activates it (amber border/shadow) and the right panel shows step-title/type/url/desc/visits/conversions; live title edit reflects in card; visits=1000/conversions=250 → step-rate and card-rate both show 25%; step-duplicate inserts a copy after with '(copia)' in title; step-delete removes; step-up moves active step left in canvas; save-funnel-btn POSTs to /api/funnels and after reload the funnel appears in sidebar as funnel-item-{id}, clicking it re-loads with url/visits/conversions preserved; step-card aria-label='Step N: <title>'; funnel-name-input aria-label='Nome funnel'; ChevronRight arrows are aria-hidden; sr-only aria-live region present; delete-funnel-btn removes funnel from sidebar.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "FunnelBuilder", "issues": [
+        "First-time load auto-picks the first existing funnel (via useEffect->load->pick(data[0])). Combined with newBlank being called only when there are zero funnels, this can be confusing UX if the user expects a clean canvas on entry. Minor — user can still press Nuovo to start blank."
+      ]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_funnels.py",
+    "/app/test_reports/pytest/funnels.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "FunnelBuilder.jsx (748 lines) is nearing the 700-line soft limit — consider splitting StepCard/InlineAdd/TemplatesPanel into their own files for maintainability.",
+    "totals.rate uses first.visits and last.conversions but is meaningless if first.visits=0; UI shows 0% correctly, no bug.",
+    "updateStep stores visits/conversions as strings from <input type=number>. Backend Pydantic coerces them to int on save (verified). Consider Number()-casting in updateStep for consistency in the client state.",
+    "removeStep computes activeIdx before setSteps returns; uses stale steps.length. Works because setSteps queues state, but reads outer steps closure. Consider using functional setActiveIdx that clamps against the new length.",
+    "server.py FunnelStep.type is a free-form str — no Literal enum. If strict validation is desired, consider Literal[...] matching the frontend TYPES catalogue.",
+    "load() side-effect (auto-pick data[0]) inside a useEffect with [] deps but referencing `selected` and `steps` via closure — currently guarded correctly but fragile; consider making the initial-selection logic explicit."
+  ],
+  "updated_files": ["/app/backend/tests/test_funnels.py"],
+  "success_rate": {"backend": "100% (7/7)", "frontend": "100% (all scripted assertions pass)"},
+  "test_credentials_used": "Admin: mazonimariano79@gmail.com / Admin1234! (from /app/memory/test_credentials.md)",
+  "seed_data_creation": "Test funnels prefixed TEST_ were created via API and via UI 'Save' during Playwright run; all cleaned up in the same run (test_cleanup_delete + delete-funnel-btn at end of UI test).",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "ClickFunnels-style Funnel Builder is fully working end-to-end. Backend FunnelStep model now includes url:str, visits:int, conversions:int with sensible defaults, and the frontend at /funnel exposes all required data-testids (funnel-page, funnel-canvas, properties-panel, funnel-name-input, funnel-desc-input, new-funnel-btn, delete-funnel-btn, save-funnel-btn, templates-btn, templates-panel, template-<slug>, funnel-item-{id}, step-card-{i}, add-step-{i}, step-title/type/url/desc/visits/conversions-{i}, step-rate-{i}, card-rate-{i}, step-duplicate/delete/up/down-{i}). All other CRM flows (Login, Google auth, Dashboard, Customers, Leads, Bookings) unchanged from iteration_2."
+}
