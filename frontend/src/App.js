@@ -3,12 +3,14 @@ import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-route
 import { Toaster } from "sonner";
 import { AuthProvider, useAuth } from "@/contexts/AuthContext";
 import Layout from "@/components/Layout";
+import Landing from "@/pages/Landing";
 import Login from "@/pages/Login";
 import Register from "@/pages/Register";
 import Dashboard from "@/pages/Dashboard";
 import Customers from "@/pages/Customers";
 import Leads from "@/pages/Leads";
 import FunnelBuilder from "@/pages/FunnelBuilder";
+import Payments from "@/pages/Payments";
 import Bookings from "@/pages/Bookings";
 import PublicBooking from "@/pages/PublicBooking";
 import AuthCallback from "@/pages/AuthCallback";
@@ -40,12 +42,12 @@ function GuestOnly({ children }) {
 function AppRouter() {
   const location = useLocation();
   const { refresh } = useAuth();
-  // Handle Emergent Google Auth callback synchronously (fragment #session_id=...)
   if (location.hash?.includes("session_id=")) {
     return <AuthCallback onDone={() => refresh()} />;
   }
   return (
     <Routes>
+      <Route path="/" element={<Landing />} />
       <Route path="/login" element={<GuestOnly><Login /></GuestOnly>} />
       <Route path="/register" element={<GuestOnly><Register /></GuestOnly>} />
       <Route path="/prenota" element={<PublicBooking />} />
@@ -56,14 +58,14 @@ function AppRouter() {
           </Protected>
         }
       >
-        <Route path="/" element={<Navigate to="/dashboard" replace />} />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/clienti" element={<Customers />} />
         <Route path="/lead" element={<Leads />} />
         <Route path="/funnel" element={<FunnelBuilder />} />
+        <Route path="/pagamenti" element={<Payments />} />
         <Route path="/prenotazioni" element={<Bookings />} />
       </Route>
-      <Route path="*" element={<Navigate to="/dashboard" replace />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }

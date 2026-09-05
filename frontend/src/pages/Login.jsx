@@ -23,6 +23,13 @@ export default function Login() {
 
   return (
     <div className="min-h-screen bg-slate-950 grain relative">
+      <Link
+        to="/"
+        data-testid="login-home-link"
+        className="absolute top-6 left-6 z-20 text-slate-400 hover:text-amber-400 text-sm font-semibold underline underline-offset-4"
+      >
+        ← Torna alla home
+      </Link>
       <div className="relative z-10 min-h-screen grid lg:grid-cols-2">
         <aside
           className="hidden lg:flex flex-col justify-between p-12 border-r-2 border-slate-800 bg-gradient-to-br from-slate-900 via-slate-950 to-slate-900"

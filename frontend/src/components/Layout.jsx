@@ -1,32 +1,37 @@
 import React, { useState, useEffect } from "react";
 import { Outlet, NavLink, useNavigate } from "react-router-dom";
+import { toast } from "sonner";
 import {
-  LayoutDashboard,
-  Users,
-  KanbanSquare,
-  GitBranch,
-  CalendarClock,
-  LogOut,
-  Contrast,
-  Menu,
-  X,
+  LayoutDashboard, Users, KanbanSquare, GitBranch, CreditCard,
+  CalendarClock, LogOut, Contrast, Menu, X, Keyboard,
 } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/ui/button";
+import useKeyboardShortcuts from "@/hooks/useKeyboardShortcuts";
 
 const nav = [
-  { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard, testid: "nav-dashboard" },
-  { to: "/clienti", label: "Clienti", icon: Users, testid: "nav-customers" },
-  { to: "/lead", label: "Lead Pipeline", icon: KanbanSquare, testid: "nav-leads" },
-  { to: "/funnel", label: "Funnel Builder", icon: GitBranch, testid: "nav-funnel" },
-  { to: "/prenotazioni", label: "Consulenze", icon: CalendarClock, testid: "nav-bookings" },
+  { to: "/dashboard",    label: "Dashboard",     icon: LayoutDashboard, key: "d", testid: "nav-dashboard" },
+  { to: "/clienti",      label: "Clienti",       icon: Users,           key: "c", testid: "nav-customers" },
+  { to: "/lead",         label: "Lead Pipeline", icon: KanbanSquare,    key: "l", testid: "nav-leads" },
+  { to: "/funnel",       label: "Funnel Builder",icon: GitBranch,       key: "f", testid: "nav-funnel" },
+  { to: "/pagamenti",    label: "Pagamenti",     icon: CreditCard,      key: "p", testid: "nav-payments" },
+  { to: "/prenotazioni", label: "Consulenze",    icon: CalendarClock,   key: "b", testid: "nav-bookings" },
 ];
+
+function ShortcutsToast() {
+  toast(
+    "Scorciatoie: g+d Dashboard · g+l Lead · g+c Clienti · g+f Funnel · g+p Pagamenti · g+b Consulenze",
+    { duration: 5000, icon: "⌨️" }
+  );
+}
 
 export default function Layout() {
   const { user, logout } = useAuth();
   const nav_ = useNavigate();
   const [open, setOpen] = useState(false);
   const [hc, setHc] = useState(false);
+
+  useKeyboardShortcuts({ onHelp: ShortcutsToast });
 
   useEffect(() => {
     document.documentElement.classList.toggle("high-contrast", hc);
@@ -65,7 +70,7 @@ export default function Layout() {
               <X size={20} />
             </button>
           </div>
-          <nav className="flex-1 px-3 py-5 space-y-1">
+          <nav className="flex-1 px-3 py-5 space-y-1" aria-label="Sezioni">
             {nav.map((n) => (
               <NavLink
                 key={n.to}
@@ -80,8 +85,19 @@ export default function Layout() {
                   }`
                 }
               >
-                <n.icon size={18} aria-hidden="true" />
-                <span>{n.label}</span>
+                {({ isActive }) => (
+                  <>
+                    <n.icon size={18} aria-hidden="true" />
+                    <span className="flex-1">{n.label}</span>
+                    <kbd
+                      aria-hidden="true"
+                      className="font-mono text-[10px] text-slate-500 border border-slate-700 rounded px-1.5 py-0.5"
+                    >
+                      g {n.key}
+                    </kbd>
+                    {isActive && <span className="sr-only">(pagina corrente)</span>}
+                  </>
+                )}
               </NavLink>
             ))}
           </nav>
@@ -98,11 +114,21 @@ export default function Layout() {
             <Button
               variant="outline"
               size="sm"
+              data-testid="shortcuts-btn"
+              onClick={ShortcutsToast}
+              className="w-full justify-start gap-2 border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-100"
+              aria-label="Mostra scorciatoie tastiera"
+            >
+              <Keyboard size={16} /> Scorciatoie tastiera
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
               data-testid="high-contrast-toggle"
               onClick={() => setHc((v) => !v)}
               className="w-full justify-start gap-2 border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-100"
               aria-pressed={hc}
-              aria-label="Attiva/disattiva modalità alto contrasto"
+              aria-label="Attiva o disattiva modalità alto contrasto"
             >
               <Contrast size={16} />
               {hc ? "Alto contrasto ON" : "Alto contrasto"}

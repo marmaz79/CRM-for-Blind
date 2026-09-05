@@ -15,6 +15,7 @@ import {
   MousePointerClick, ShoppingBag, ShoppingCart, Gift, PackageX, PartyPopper,
   Video, Mail as MailIcon, PhoneCall, Layout, ExternalLink, X,
 } from "lucide-react";
+import FunnelPreview from "@/components/FunnelPreview";
 
 // ClickFunnels-style step type catalogue
 const TYPES = [
@@ -98,6 +99,7 @@ export default function FunnelBuilder() {
   const [overIdx, setOverIdx] = useState(null);
   const [live, setLive] = useState("");
   const [showTemplates, setShowTemplates] = useState(false);
+  const [previewOpen, setPreviewOpen] = useState(false);
 
   const load = async () => {
     const { data } = await api.get("/funnels");
@@ -259,6 +261,22 @@ export default function FunnelBuilder() {
             className="border-slate-700 bg-slate-900 text-slate-100 gap-2"
           >
             <Sparkles size={16} className="text-amber-400" /> Template
+          </Button>
+          <Button
+            data-testid="preview-funnel-btn"
+            onClick={() => {
+              if (steps.length === 0) {
+                toast.error("Aggiungi almeno uno step per l'anteprima.");
+                return;
+              }
+              setPreviewOpen(true);
+            }}
+            disabled={steps.length === 0}
+            variant="outline"
+            className="border-sky-700 bg-sky-500/10 hover:bg-sky-500/20 text-sky-300 gap-2 disabled:opacity-50"
+            aria-label="Apri anteprima funnel"
+          >
+            <Eye size={16} /> Anteprima
           </Button>
           <Button
             data-testid="new-funnel-btn"
@@ -614,6 +632,14 @@ export default function FunnelBuilder() {
           </div>
         </aside>
       </div>
+      <FunnelPreview
+        open={previewOpen}
+        onClose={() => setPreviewOpen(false)}
+        funnelName={name}
+        steps={steps}
+        typeInfo={typeInfo}
+        initialIndex={activeIdx}
+      />
     </div>
   );
 }

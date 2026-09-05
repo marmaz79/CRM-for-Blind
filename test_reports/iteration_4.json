@@ -1,0 +1,33 @@
+{
+  "summary": "Full E2E test of iteration 4: public Landing page, Payments CRUD, Funnel Preview modal, and keyboard/aria accessibility. Backend: 11/11 pytest cases pass — Payments CRUD full flow (create pending, create paid auto-sets paid_at, list owner-scoped, PATCH transition pending→paid auto-sets paid_at, DELETE + confirm 404), Dashboard /api/stats/dashboard now returns total_paid/total_pending/payments_count with correct sums, and regression on /api/auth/login /me /customers /leads /funnels /bookings still 200. Frontend: All required flows verified via Playwright — (1) Landing at '/' shows hero-title='Il CRM italiano per team che chiudono davvero.' and every required data-testid (hero-title/cta/book, landing-login-btn, landing-signup-btn, cta-signup/login, landing-logo, nav-features/a11y/pricing/book, feature-0..5, plan-0..2). Anchor targets #features #a11y #pricing exist. (2) landing-login-btn → /login; login-home-link → back to '/'; admin login (mazonimariano79@gmail.com/Admin1234!) redirects to /dashboard. (3) Payments page: nav-payments in sidebar with kbd 'g p', clicking through add-payment-btn → dialog → description/amount/status/save creates a row; mark-paid-{id} transitions to paid and moves it out of pending; filter-all/pending/paid tabs filter correctly; edit-payment-{id} opens dialog (Escape closes); delete-payment-{id} removes the row. (4) Funnel preview modal: preview-funnel-btn opens funnel-preview-modal with role='dialog' aria-modal='true', showing preview-url, preview-prev/next/close-btn, and 4 preview-dot-{i}. ArrowRight/ArrowLeft/next-btn/dot navigation all update preview-step-{i}. Escape and preview-close-btn both close the modal. (5) Keyboard shortcuts: 'g'+'p' → /pagamenti, 'g'+'d' → /dashboard; '?' shows toast listing all shortcuts ('g d Dashboard · g l Lead · g c Clienti · g f Funnel · g p Pagamenti · g b Consulenze'); shortcuts-btn visible in sidebar footer; typing 'gp' inside an <input> correctly does NOT navigate. (6) aria: NavLink adds aria-current='page' (verified href=/dashboard when on dashboard), <main role='main' aria-live='polite'>, sidebar role='navigation' aria-label='Navigazione principale'. Each nav item shows a kbd hint ('g p' etc.).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "FunnelBuilder", "issues": [
+        "preview-funnel-btn is enabled even before the funnel's steps state has finished hydrating from the auto-selected first funnel; clicking it in the very first ~1-2s can produce the 'Aggiungi almeno uno step per l'anteprima.' toast despite 4 default steps actually being about to render. Cosmetic race — resolves as soon as steps populate. Consider disabling the button while loading or checking steps synchronously off the selected funnel."
+      ]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_payments.py",
+    "/app/test_reports/pytest/payments.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "server.py update_payment: if a PATCH sends status!='paid' after it was previously 'paid', paid_at is NOT cleared — this can leave stale paid_at when reverting to pending/failed/refunded. Consider clearing paid_at when status transitions away from 'paid'.",
+    "server.py /api/bookings is listed by ALL authenticated users regardless of owner (no owner filter), unlike other resources. May be intentional for a shared admin inbox but worth confirming — the review note calls it 'owner-scoped' semantics elsewhere.",
+    "PaymentIn.status uses Literal for validation (good). However update_payment reuses PaymentIn which requires 'description' and 'amount' — clients cannot do a partial PATCH (e.g. only status). The mark-paid UI works because it re-sends the full object, but a true PATCH-style partial would fail with 422.",
+    "PaymentIn does not validate amount > 0 — negative or zero payments are accepted.",
+    "Landing.jsx and Payments.jsx sizes not reviewed here, but Layout.jsx uses a keydown listener via useKeyboardShortcuts — verify cleanup on unmount to avoid duplicate listeners on HMR/navigation (test showed no misfires).",
+    "Dashboard totals do not distinguish currency; if multi-currency payments were ever stored, sums would be misleading. Currently EUR default is fine."
+  ],
+  "updated_files": ["/app/backend/tests/test_payments.py", "/app/test_reports/pytest/payments.xml"],
+  "success_rate": {"backend": "100% (11/11)", "frontend": "100% (all scripted assertions pass)"},
+  "test_credentials_used": "Admin: mazonimariano79@gmail.com / Admin1234! (from /app/memory/test_credentials.md)",
+  "seed_data_creation": "Two TEST_ payments created via API (pending + paid) then deleted; one TEST_UI_payment created via UI then marked paid then deleted. No residual data.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Iteration 4 fully verified: Landing page at '/', Payments CRUD + KPIs in dashboard, Funnel preview modal, keyboard shortcuts (leader 'g' + d/l/c/f/p/b, '?' help, ignored in inputs), and aria improvements (aria-current on active NavLink, aria-live main, sidebar role/aria-label). All new data-testids are present as documented. Minor consideration: preview-funnel-btn hydration race described above; and paid_at is not cleared when status transitions away from paid — non-blocking."
+}

@@ -202,6 +202,20 @@ class NoteIn(BaseModel):
     due_at: Optional[str] = None
 
 
+class PaymentIn(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    customer_id: Optional[str] = None
+    customer_name: Optional[str] = ""
+    lead_id: Optional[str] = None
+    description: str
+    amount: float
+    currency: str = "EUR"
+    status: Literal["pending", "paid", "failed", "refunded"] = "pending"
+    method: Optional[str] = ""
+    due_at: Optional[str] = None
+    paid_at: Optional[str] = None
+
+
 class BookingIn(BaseModel):
     name: str
     email: EmailStr
@@ -509,6 +523,50 @@ async def delete_note(nid: str, user=Depends(get_current_user)):
     return {"ok": True}
 
 
+# --- Payments ---
+@api.get("/payments")
+async def list_payments(user=Depends(get_current_user)):
+    items = await db.payments.find({"owner_id": user["id"]}, {"_id": 0}).sort("created_at", -1).to_list(1000)
+    return items
+
+
+@api.post("/payments")
+async def create_payment(payload: PaymentIn, user=Depends(get_current_user)):
+    doc = payload.model_dump()
+    doc["id"] = str(uuid.uuid4())
+    doc["owner_id"] = user["id"]
+    doc["created_at"] = now_iso()
+    doc["updated_at"] = now_iso()
+    if doc["status"] == "paid" and not doc.get("paid_at"):
+        doc["paid_at"] = now_iso()
+    await db.payments.insert_one(doc)
+    doc.pop("_id", None)
+    return doc
+
+
+@api.patch("/payments/{pid}")
+async def update_payment(pid: str, payload: PaymentIn, user=Depends(get_current_user)):
+    updates = payload.model_dump()
+    updates["updated_at"] = now_iso()
+    if updates["status"] == "paid" and not updates.get("paid_at"):
+        updates["paid_at"] = now_iso()
+    if updates["status"] != "paid":
+        updates["paid_at"] = None
+    res = await db.payments.update_one({"id": pid, "owner_id": user["id"]}, {"$set": updates})
+    if res.matched_count == 0:
+        raise HTTPException(404, "Pagamento non trovato")
+    doc = await db.payments.find_one({"id": pid}, {"_id": 0})
+    return doc
+
+
+@api.delete("/payments/{pid}")
+async def delete_payment(pid: str, user=Depends(get_current_user)):
+    res = await db.payments.delete_one({"id": pid, "owner_id": user["id"]})
+    if res.deleted_count == 0:
+        raise HTTPException(404, "Pagamento non trovato")
+    return {"ok": True}
+
+
 # --- Bookings (public + admin) ---
 @api.post("/bookings")
 async def create_booking_public(payload: BookingIn):
@@ -577,6 +635,10 @@ async def stats(user=Depends(get_current_user)):
                 monthly[key] = monthly.get(key, 0) + float(l.get("value", 0) or 0)
     monthly_series = [{"month": k, "revenue": round(v, 2)} for k, v in sorted(monthly.items())]
 
+    payments = await db.payments.find({"owner_id": user["id"]}, {"_id": 0}).to_list(2000)
+    total_paid = sum(float(p.get("amount", 0) or 0) for p in payments if p.get("status") == "paid")
+    total_pending = sum(float(p.get("amount", 0) or 0) for p in payments if p.get("status") == "pending")
+
     return {
         "total_leads": total,
         "customers_count": customers_count,
@@ -586,6 +648,9 @@ async def stats(user=Depends(get_current_user)):
         "won_value": round(won_value, 2),
         "stage_counts": stage_counts,
         "monthly_revenue": monthly_series,
+        "total_paid": round(total_paid, 2),
+        "total_pending": round(total_pending, 2),
+        "payments_count": len(payments),
     }
 
 
@@ -617,6 +682,7 @@ async def startup():
     await db.leads.create_index("owner_id")
     await db.funnels.create_index("owner_id")
     await db.notes.create_index("owner_id")
+    await db.payments.create_index("owner_id")
 
     admin_email = os.environ.get("ADMIN_EMAIL", "").lower()
     admin_password = os.environ.get("ADMIN_PASSWORD", "")
