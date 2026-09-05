@@ -151,3 +151,67 @@ code {
         display: contents !important;
     }
 }
+
+/* ============================================================
+   MONOCHROME WHITE OVERRIDE
+   Testo, icone e bordi in bianco su tutto il progetto.
+   Gli sfondi restano invariati per garantire leggibilità.
+   ============================================================ */
+
+/* CSS variables — foreground and borders to white */
+:root,
+.dark {
+    --foreground: 0 0% 100%;
+    --card-foreground: 0 0% 100%;
+    --popover-foreground: 0 0% 100%;
+    --primary-foreground: 0 0% 100%;
+    --secondary-foreground: 0 0% 100%;
+    --muted-foreground: 0 0% 100%;
+    --accent-foreground: 0 0% 100%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 100%;
+    --input: 0 0% 100%;
+}
+
+/* Force every element's text and border color to white. This wins
+   over Tailwind utility classes AND inline styles that lack !important. */
+html,
+body,
+*,
+*::before,
+*::after {
+    color: #ffffff !important;
+    border-color: #ffffff !important;
+}
+
+/* Lucide/SVG icons inherit currentColor -> white */
+svg {
+    color: #ffffff !important;
+}
+svg [stroke]:not([stroke="none"]) {
+    stroke: currentColor !important;
+}
+svg [fill]:not([fill="none"]):not([fill="transparent"]) {
+    fill: currentColor !important;
+}
+
+/* Placeholders remain visible but softer than pure white */
+::placeholder {
+    color: rgba(255, 255, 255, 0.55) !important;
+    opacity: 1 !important;
+}
+
+/* Keep interactive underlines / decorations white too */
+a,
+a:hover,
+a:focus {
+    text-decoration-color: #ffffff !important;
+}
+
+/* Selection color: white text on a subtle white overlay */
+::selection {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.25);
+}
+
+/* Focus ring stays amber for WCAG compliance (ring != border-color) */
