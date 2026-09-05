@@ -14,6 +14,19 @@ const STAGES = {
   perso: { label: "Perso", color: "#F43F5E" },
 };
 
+// Stable style objects (module-scope) to avoid re-creating on every render.
+const CHART_WRAPPER_STYLE = { width: "100%", height: 300, minHeight: 240 };
+const CHART_WRAPPER_STYLE_SM = { width: "100%", height: 280, minHeight: 220 };
+const CHART_MARGIN = { left: -10 };
+const BAR_RADIUS = [8, 8, 0, 0];
+const BAR_RADIUS_SM = [6, 6, 0, 0];
+const TOOLTIP_STYLE = {
+  background: "#0f172a",
+  border: "1px solid #334155",
+  borderRadius: 8,
+  color: "#f8fafc",
+};
+
 function Kpi({ icon: Icon, label, value, sub, testid, accent }) {
   return (
     <div
@@ -97,21 +110,14 @@ export default function Dashboard() {
             </h2>
             <Trophy className="text-amber-400" size={18} />
           </div>
-          <div style={{ width: "100%", height: 300 }}>
+          <div style={CHART_WRAPPER_STYLE}>
             <ResponsiveContainer>
-              <BarChart data={stageData} margin={{ left: -10 }}>
+              <BarChart data={stageData} margin={CHART_MARGIN}>
                 <CartesianGrid stroke="#1e293b" strokeDasharray="3 3" />
                 <XAxis dataKey="name" stroke="#94a3b8" fontSize={12} />
                 <YAxis stroke="#94a3b8" fontSize={12} allowDecimals={false} />
-                <Tooltip
-                  contentStyle={{
-                    background: "#0f172a",
-                    border: "1px solid #334155",
-                    borderRadius: 8,
-                    color: "#f8fafc",
-                  }}
-                />
-                <Bar dataKey="value" radius={[8, 8, 0, 0]}>
+                <Tooltip contentStyle={TOOLTIP_STYLE} />
+                <Bar dataKey="value" radius={BAR_RADIUS}>
                   {stageData.map((d, i) => (
                     <Cell key={i} fill={d.color} />
                   ))}
@@ -164,22 +170,17 @@ export default function Dashboard() {
           <h2 className="font-display text-xl font-bold text-slate-100 mb-4">
             Fatturato Mensile (Vinto)
           </h2>
-          <div style={{ width: "100%", height: 280 }}>
+          <div style={CHART_WRAPPER_STYLE_SM}>
             <ResponsiveContainer>
               <BarChart data={data.monthly_revenue}>
                 <CartesianGrid stroke="#1e293b" strokeDasharray="3 3" />
                 <XAxis dataKey="month" stroke="#94a3b8" fontSize={12} />
                 <YAxis stroke="#94a3b8" fontSize={12} />
                 <Tooltip
-                  contentStyle={{
-                    background: "#0f172a",
-                    border: "1px solid #334155",
-                    borderRadius: 8,
-                    color: "#f8fafc",
-                  }}
+                  contentStyle={TOOLTIP_STYLE}
                   formatter={(v) => fmt(v)}
                 />
-                <Bar dataKey="revenue" fill="#F59E0B" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="revenue" fill="#F59E0B" radius={BAR_RADIUS_SM} />
               </BarChart>
             </ResponsiveContainer>
           </div>

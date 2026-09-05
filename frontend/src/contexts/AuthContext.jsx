@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState, useCallback } from "react";
+import React, { createContext, useContext, useEffect, useState, useCallback, useMemo } from "react";
 import { api, formatApiError } from "@/lib/api";
 
 const AuthContext = createContext(null);
@@ -16,6 +16,7 @@ export function AuthProvider({ children }) {
       const { data } = await api.get("/auth/me");
       setUser(data);
     } catch {
+      // Unauthenticated (401 expected on public pages) — mark as guest.
       setUser(false);
     }
   }, []);
@@ -24,7 +25,7 @@ export function AuthProvider({ children }) {
     refresh();
   }, [refresh]);
 
-  const login = async (email, password) => {
+  const login = useCallback(async (email, password) => {
     setError("");
     try {
       const { data } = await api.post("/auth/login", { email, password });
@@ -34,9 +35,9 @@ export function AuthProvider({ children }) {
       setError(formatApiError(e.response?.data?.detail) || e.message);
       return false;
     }
-  };
+  }, []);
 
-  const register = async (name, email, password) => {
+  const register = useCallback(async (name, email, password) => {
     setError("");
     try {
       const { data } = await api.post("/auth/register", { name, email, password });
@@ -46,20 +47,24 @@ export function AuthProvider({ children }) {
       setError(formatApiError(e.response?.data?.detail) || e.message);
       return false;
     }
-  };
+  }, []);
 
-  const logout = async () => {
+  const logout = useCallback(async () => {
     try {
       await api.post("/auth/logout");
-    } catch {}
+    } catch (e) {
+      // Non-blocking: even if the request fails we still clear local state.
+      console.warn("[auth] logout request failed:", e?.message || e);
+    }
     setUser(false);
-  };
+  }, []);
 
-  return (
-    <AuthContext.Provider value={{ user, error, login, register, logout, refresh }}>
-      {children}
-    </AuthContext.Provider>
+  const value = useMemo(
+    () => ({ user, error, login, register, logout, refresh }),
+    [user, error, login, register, logout, refresh]
   );
+
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
 export const useAuth = () => useContext(AuthContext);

@@ -139,7 +139,7 @@ export function SectionRenderer({ section, variant = "canvas" }) {
           {s.title && <h2 className={`font-display font-bold ${isPreview ? "text-3xl" : "text-xl"} mb-6`}>{s.title}</h2>}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {items.map((f, i) => (
-              <div key={i} className="rounded-lg border-2 p-4">
+              <div key={`${f.title || "feat"}-${i}`} className="rounded-lg border-2 p-4">
                 <p className="font-display font-bold">{f.title}</p>
                 <p className="text-sm opacity-75 mt-1">{f.desc}</p>
               </div>
@@ -193,7 +193,7 @@ export function SectionRenderer({ section, variant = "canvas" }) {
             {s.title && <p className="font-display font-bold text-xl mb-4">{s.title}</p>}
             <div className="space-y-2">
               {fields.map((f, i) => (
-                <input key={i} placeholder={f} className="w-full h-10 rounded-lg border-2 bg-transparent px-3 text-sm" readOnly />
+                <input key={`${f}-${i}`} placeholder={f} className="w-full h-10 rounded-lg border-2 bg-transparent px-3 text-sm" readOnly />
               ))}
             </div>
             <button className="mt-4 w-full h-11 rounded-lg bg-amber-500 font-bold" style={{ color: "#0b1220" }}>
@@ -234,11 +234,11 @@ export function SectionRenderer({ section, variant = "canvas" }) {
           {s.title && <h2 className={`font-display font-bold ${isPreview ? "text-3xl" : "text-xl"} text-center mb-6`}>{s.title}</h2>}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {plans.map((p, i) => (
-              <div key={i} className={`rounded-xl border-2 p-5 ${p.highlight ? "shadow-[0_0_0_3px_rgba(245,158,11,0.4)]" : ""}`}>
+              <div key={`${p.name || "plan"}-${i}`} className={`rounded-xl border-2 p-5 ${p.highlight ? "shadow-[0_0_0_3px_rgba(245,158,11,0.4)]" : ""}`}>
                 <p className="font-display font-bold text-lg">{p.name}</p>
                 <p className="font-display text-3xl font-extrabold mt-1">{p.price}</p>
                 <ul className="mt-3 space-y-1 text-sm opacity-85">
-                  {(p.features || []).map((f, j) => <li key={j}>• {f}</li>)}
+                  {(p.features || []).map((f, j) => <li key={`${p.name}-${j}`}>• {f}</li>)}
                 </ul>
               </div>
             ))}
@@ -254,7 +254,7 @@ export function SectionRenderer({ section, variant = "canvas" }) {
           {s.title && <h2 className={`font-display font-bold ${isPreview ? "text-3xl" : "text-xl"} mb-4`}>{s.title}</h2>}
           <ul className="space-y-2 max-w-3xl">
             {items.map((it, i) => (
-              <li key={i} className="rounded-lg border-2 p-4">
+              <li key={`${it.q || "faq"}-${i}`} className="rounded-lg border-2 p-4">
                 <p className="font-display font-bold">{it.q}</p>
                 <p className="text-sm opacity-80 mt-1">{it.a}</p>
               </li>

@@ -370,7 +370,7 @@ export default function FunnelBuilder() {
                     const info = typeInfo(s.type);
                     return (
                       <span
-                        key={i}
+                        key={`${info.key}-${i}`}
                         className="text-[10px] uppercase tracking-wider font-bold px-2 py-0.5 rounded border"
                         style={{ color: info.color, borderColor: `${info.color}55` }}
                       >

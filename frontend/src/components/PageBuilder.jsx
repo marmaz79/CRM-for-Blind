@@ -341,6 +341,11 @@ export default function PageBuilder({ open, onClose, stepTitle, sections: initia
   );
 }
 
+function dropZoneHeight(active, first) {
+  if (active) return "h-10 bg-amber-500/20 border-y-2 border-amber-400";
+  return first ? "h-2" : "h-3";
+}
+
 /* --- Drop-zone connector between sections --- */
 function DropZone({ index, overIdx, onDragOver, onDrop, first }) {
   const active = overIdx === index;
@@ -349,7 +354,7 @@ function DropZone({ index, overIdx, onDragOver, onDrop, first }) {
       data-testid={`dropzone-${index}`}
       onDragOver={(e) => onDragOver(e, index)}
       onDrop={(e) => onDrop(e, index)}
-      className={`transition-all ${active ? "h-10 bg-amber-500/20 border-y-2 border-amber-400" : first ? "h-2" : "h-3"}`}
+      className={`transition-all ${dropZoneHeight(active, first)}`}
       aria-hidden={!active}
       role={active ? "presentation" : undefined}
     >

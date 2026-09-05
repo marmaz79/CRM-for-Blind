@@ -8,6 +8,12 @@ import { SectionRenderer } from "@/components/SectionRenderer";
  * Full-screen funnel preview modal (ClickFunnels-style).
  * Keyboard: Arrow Left/Right to navigate, Esc to close.
  */
+const CTA_BY_STEP_TYPE = {
+  order: "Paga ora →",
+  optin: "Voglio saperne di più →",
+};
+const defaultPreviewCta = (t) => CTA_BY_STEP_TYPE[t] || "Continua →";
+
 export default function FunnelPreview({ open, onClose, funnelName, steps, typeInfo, initialIndex = 0 }) {
   const [idx, setIdx] = React.useState(initialIndex);
 
@@ -159,7 +165,7 @@ export default function FunnelPreview({ open, onClose, funnelName, steps, typeIn
                   style={{ backgroundColor: info.color, color: "#0b1220" }}
                   aria-label="CTA di esempio della pagina"
                 >
-                  {step.type === "order" ? "Paga ora →" : step.type === "optin" ? "Voglio saperne di più →" : "Continua →"}
+                  {defaultPreviewCta(step.type)}
                 </button>
                 <p className="mt-6 text-xs opacity-60 max-w-sm">
                   Tip: apri l'editor della pagina dal pulsante <b>Modifica</b> sulla card
@@ -187,9 +193,9 @@ export default function FunnelPreview({ open, onClose, funnelName, steps, typeIn
           role="tablist"
           aria-label="Naviga tra gli step"
         >
-          {steps.map((_, i) => (
+          {steps.map((s, i) => (
             <button
-              key={i}
+              key={s.id || `dot-${i}`}
               role="tab"
               aria-selected={i === idx}
               aria-label={`Vai allo step ${i + 1}`}

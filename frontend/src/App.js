@@ -15,6 +15,15 @@ import Bookings from "@/pages/Bookings";
 import PublicBooking from "@/pages/PublicBooking";
 import AuthCallback from "@/pages/AuthCallback";
 
+// Stable at module scope so <Toaster /> doesn't re-render on every parent render.
+const TOASTER_TOAST_OPTIONS = {
+  style: {
+    background: "#111827",
+    color: "#F8FAFC",
+    border: "1px solid #334155",
+  },
+};
+
 function Protected({ children }) {
   const { user } = useAuth();
   const location = useLocation();
@@ -80,13 +89,7 @@ export default function App() {
         <Toaster
           position="top-right"
           theme="dark"
-          toastOptions={{
-            style: {
-              background: "#111827",
-              color: "#F8FAFC",
-              border: "1px solid #334155",
-            },
-          }}
+          toastOptions={TOASTER_TOAST_OPTIONS}
         />
         <AppRouter />
       </BrowserRouter>
