@@ -1,0 +1,93 @@
+import React from "react";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
+import { Toaster } from "sonner";
+import { AuthProvider, useAuth } from "@/contexts/AuthContext";
+import Layout from "@/components/Layout";
+import Login from "@/pages/Login";
+import Register from "@/pages/Register";
+import Dashboard from "@/pages/Dashboard";
+import Customers from "@/pages/Customers";
+import Leads from "@/pages/Leads";
+import FunnelBuilder from "@/pages/FunnelBuilder";
+import Bookings from "@/pages/Bookings";
+import PublicBooking from "@/pages/PublicBooking";
+import AuthCallback from "@/pages/AuthCallback";
+
+function Protected({ children }) {
+  const { user } = useAuth();
+  const location = useLocation();
+  if (location.state?.user) return children;
+  if (user === null)
+    return (
+      <div
+        data-testid="auth-loading"
+        className="min-h-screen flex items-center justify-center text-slate-300"
+      >
+        Verifica sessione…
+      </div>
+    );
+  if (!user) return <Navigate to="/login" replace />;
+  return children;
+}
+
+function GuestOnly({ children }) {
+  const { user } = useAuth();
+  if (user === null) return null;
+  if (user) return <Navigate to="/dashboard" replace />;
+  return children;
+}
+
+function AppRouter() {
+  const location = useLocation();
+  const { refresh } = useAuth();
+  // Handle Emergent Google Auth callback synchronously (fragment #session_id=...)
+  if (location.hash?.includes("session_id=")) {
+    return <AuthCallback onDone={() => refresh()} />;
+  }
+  return (
+    <Routes>
+      <Route path="/login" element={<GuestOnly><Login /></GuestOnly>} />
+      <Route path="/register" element={<GuestOnly><Register /></GuestOnly>} />
+      <Route path="/prenota" element={<PublicBooking />} />
+      <Route
+        element={
+          <Protected>
+            <Layout />
+          </Protected>
+        }
+      >
+        <Route path="/" element={<Navigate to="/dashboard" replace />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/clienti" element={<Customers />} />
+        <Route path="/lead" element={<Leads />} />
+        <Route path="/funnel" element={<FunnelBuilder />} />
+        <Route path="/prenotazioni" element={<Bookings />} />
+      </Route>
+      <Route path="*" element={<Navigate to="/dashboard" replace />} />
+    </Routes>
+  );
+}
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <BrowserRouter>
+        <a href="#main" className="skip-link">
+          Salta al contenuto principale
+        </a>
+        <Toaster
+          position="top-right"
+          theme="dark"
+          toastOptions={{
+            style: {
+              background: "#111827",
+              color: "#F8FAFC",
+              border: "1px solid #334155",
+            },
+          }}
+        />
+        <AppRouter />
+      </BrowserRouter>
+    </AuthProvider>
+  );
+}

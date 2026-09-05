@@ -1,0 +1,152 @@
+{
+  "project_info": {
+    "name": "NEXUS CRM - Gestione Clienti & Funnel Builder Accessibile",
+    "language": "it",
+    "theme": "Dark Mode High-Contrast Accessibility (WCAG AAA)",
+    "app_type": "hybrid_fullstack_saas_crm"
+  },
+  "persona_and_philosophy": {
+    "persona": "E1 Anti-AI Designer",
+    "archetype": "ARCHETYPE 4: SWISS & HIGH-CONTRAST + ARCHETYPE 2: PERFORMANCE PRO",
+    "core_principles": [
+      "Fusion over Imitation: High-tactile dark command center with accessible Swiss typography",
+      "Emotion First: Power, clarity, and total inclusivity for visually impaired professionals",
+      "Content is King: Italian narrative CRM workflow with visual badges, ARIA announcements, and screen-reader keyboard backups",
+      "Tactile Contrast: Deep slate background (#090D16) paired with high-luminance amber/cyan action triggers and 2px distinct borders",
+      "Accessibility First: Minimum 7:1 contrast for text, mandatory icon+text status badges, 3px focus outline ring, screen-reader live regions"
+    ]
+  },
+  "typography": {
+    "heading_font": "Outfit, sans-serif",
+    "body_font": "IBM Plex Sans, sans-serif",
+    "mono_font": "Fira Code, monospace",
+    "google_fonts_url": "https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@500;600;700;800;900&display=swap",
+    "hierarchy": {
+      "h1": "text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-100",
+      "h2": "text-2xl sm:text-3xl font-bold tracking-tight text-slate-100",
+      "h3": "text-xl sm:text-2xl font-semibold text-slate-200",
+      "card_title": "text-lg sm:text-xl font-bold text-slate-100",
+      "body": "text-base font-normal leading-relaxed text-slate-300",
+      "caption": "text-sm font-medium text-slate-400 tracking-wide",
+      "badge": "text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md"
+    },
+    "forbidden_fonts": ["Inter", "Space Grotesk", "Arial"]
+  },
+  "color_palette": {
+    "background": {
+      "main": "#090D16",
+      "surface": "#111827",
+      "elevated": "#1E293B",
+      "card_hover": "#334155",
+      "high_contrast_bg": "#000000"
+    },
+    "text": {
+      "primary": "#F8FAFC",
+      "secondary": "#CBD5E1",
+      "muted": "#94A3B8",
+      "high_contrast": "#FFFFFF"
+    },
+    "brand_accents": {
+      "primary": "#F59E0B",
+      "primary_hover": "#D97706",
+      "secondary": "#38BDF8",
+      "secondary_hover": "#0284C7",
+      "accent_emerald": "#10B981",
+      "accent_rose": "#F43F5E",
+      "focus_ring": "#F59E0B"
+    },
+    "border": {
+      "subtle": "#1E293B",
+      "default": "#334155",
+      "strong": "#475569",
+      "high_contrast": "#F59E0B"
+    },
+    "status_colors": {
+      "nuovo": { "bg": "#1E293B", "text": "#38BDF8", "border": "#0284C7", "icon": "Sparkles" },
+      "qualificato": { "bg": "#1E293B", "text": "#F59E0B", "border": "#D97706", "icon": "CheckCircle2" },
+      "in_trattativa": { "bg": "#1E293B", "text": "#C084FC", "border": "#9333EA", "icon": "Clock" },
+      "vinto": { "bg": "#064E3B", "text": "#6EE7B7", "border": "#10B981", "icon": "Trophy" },
+      "perso": { "bg": "#4C0519", "text": "#FDA4AF", "border": "#F43F5E", "icon": "XCircle" }
+    }
+  },
+  "accessibility_requirements": {
+    "contrast_standards": "WCAG 2.1 AAA (Minimum 7:1 for body text, 4.5:1 for UI controls)",
+    "focus_states": "High-visibility focus ring mandatory: 'focus:outline-none focus:ring-4 focus:ring-amber-400 focus:ring-offset-2 focus:ring-offset-slate-900'",
+    "non_color_reliance": "Never rely solely on color. Every status, pipeline state, or metric must feature an icon, text label, and explicit ARIA live text",
+    "keyboard_accessibility": "All drag-and-drop elements (Kanban cards & Funnel stages) MUST have alternative keyboard controls ('Sposta Su/Giù' or 'Sposta Avanti/Indietro' buttons)",
+    "screen_reader_announcements": "Use 'aria-live=\"polite\"' container for dynamic pipeline changes, lead status updates, and drag-and-drop feedback",
+    "high_contrast_mode_toggle": "Provide a high-contrast mode switch that switches borders to 2px solid #F59E0B and background to pure black #000000",
+    "aria_landmarks": "Wrap key layout areas in <header>, <nav role=\"navigation\">, <main role=\"main\">, <aside>, and <footer> with descriptive aria-labels",
+    "testing_attributes": "All interactive elements MUST include data-testid (e.g. data-testid=\"kanban-move-next-btn\", data-testid=\"add-lead-btn\")"
+  },
+  "layout_and_bento": {
+    "grid_strategy": "High Density Grid (MODE B) with tactile card borders",
+    "sidebar": "Collapsible left navigation bar with icons, clear active indicator (amber left border), and ARIA labels",
+    "main_content": "Flexible container with overflow protection, responsive padding p-4 md:p-8",
+    "card_style": "bg-slate-900 border border-slate-800 rounded-xl p-6 transition-all shadow-lg hover:border-slate-700 hover:bg-slate-900/90",
+    "kanban_layout": "Horizontal scrollable flex/grid container with sticky stage headers, item counts, total value indicators, and drop targets"
+  },
+  "sections_to_build": [
+    {
+      "id": "auth",
+      "name": "Autenticazione (JWT Custom + Google Login)",
+      "description": "Pagina di login e registrazione con credenziali JWT e opzione 'Accedi con Google'. Include scorciatoie per demo tester e notifiche Sonner."
+    },
+    {
+      "id": "dashboard",
+      "name": "Dashboard KPI & Statistiche",
+      "description": "Metriche chiave (Totale Lead, Tasso di Conversione, Valore Pipeline, Lead Qualificati), grafico Recharts delle entrate mensili e della distribuzione del funnel."
+    },
+    {
+      "id": "kanban_leads",
+      "name": "Pipeline Lead (Kanban Drag & Drop)",
+      "description": "Tabellone Kanban interattivo con trascinamento schede tra le fasi (Nuovo, Qualificato, In Trattativa, Vinto, Perso), con pulsanti alternativi di tastiera per accessibilità screen reader."
+    },
+    {
+      "id": "customers_crud",
+      "name": "Gestione Clienti (CRUD)",
+      "description": "Tabella ed elenchi avanzati clienti con filtri, ricerca rapida, ordinamento, creazione/modifica/eliminazione e dettaglio esteso cliente."
+    },
+    {
+      "id": "funnel_builder",
+      "name": "Funnel Builder Drag & Drop",
+      "description": "Strumento per progettare e personalizzare gli step dei tunnel di vendita (es. Landing Page -> Form Registrazione -> Chiamata -> Offerta -> Pagamento), con riordinamento drag-and-drop e controlli da tastiera."
+    },
+    {
+      "id": "timeline_notes",
+      "name": "Attività & Cronologia Note Cliente",
+      "description": "Timeline interattiva per ogni cliente con registrazione note, chiamate effettuate, email inviate e scadenze future."
+    },
+    {
+      "id": "booking_form",
+      "name": "Modulo Prenotazione Consulenza (Pubblico + Admin)",
+      "description": "Form di prenotazione appuntamenti per clienti esterni con selezione data (Shadcn Calendar), orario e dettagli, ed interfaccia admin per approvare o gestire le consulenze."
+    }
+  ],
+  "image_urls": {
+    "avatars": [
+      "https://images.unsplash.com/photo-1758518731296-20e24e58846f?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "https://images.unsplash.com/photo-1758518729371-5ee28c4ddf60?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "https://images.unsplash.com/photo-1711385530980-6556289ac964?crop=entropy&cs=srgb&fm=jpg&q=85"
+    ]
+  },
+  "responsive": {
+    "breakpoint": "mobile-first",
+    "layout": "Mobile drawer navigation; stacked column layout on small viewports (grid-cols-1) expanding to md:grid-cols-2 lg:grid-cols-4. Kanban view wraps into tabbed stage view or horizontal swipe on mobile.",
+    "typography": "Mobile-optimized text sizes (text-2xl hero, text-base body, min 16px input fonts to avoid iOS auto-zoom).",
+    "overflow_guard": "All scrollable containers (tables, kanban columns) use touch-scrolling with clear visual indicators and scrollbars.",
+    "tap_targets": "Minimum 48x48px clickable target area for all buttons, toggles, and drag handles."
+  },
+  "instructions_to_main_agent": [
+    "1. Load Google Fonts Outfit, IBM Plex Sans, and Fira Code in index.html.",
+    "2. Ensure all text and backgrounds conform strictly to dark mode accessibility with WCAG AAA compliance.",
+    "3. Add explicit focus rings 'focus:outline-none focus:ring-4 focus:ring-amber-400 focus:ring-offset-2 focus:ring-offset-slate-900' to every button, link, and input.",
+    "4. Ensure drag-and-drop in Kanban pipeline and Funnel builder has keyboard buttons ('Sposta Avanti', 'Sposta Indietro') alongside HTML5 drag and drop.",
+    "5. Every status tag must include an icon, text label, and distinct border color.",
+    "6. All dynamic changes must trigger aria-live announcements for screen readers.",
+    "7. Include a High Contrast Mode Toggle in the top header that toggles ultra-contrast mode (#000000 background, #F59E0B borders).",
+    "8. Use Italian language exclusively for all UI labels, form prompts, and toasts.",
+    "9. Use Lucide-react icons for clear, accessible visual indicators.",
+    "10. Attach data-testid attributes to all key interactive elements."
+  ]
+}
