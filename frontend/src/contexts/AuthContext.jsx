@@ -54,7 +54,10 @@ export function AuthProvider({ children }) {
       await api.post("/auth/logout");
     } catch (e) {
       // Non-blocking: even if the request fails we still clear local state.
-      console.warn("[auth] logout request failed:", e?.message || e);
+      if (process.env.NODE_ENV !== "production") {
+        // eslint-disable-next-line no-console
+        console.warn("[auth] logout request failed:", e?.message || e);
+      }
     }
     setUser(false);
   }, []);

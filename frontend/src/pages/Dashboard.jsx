@@ -118,8 +118,8 @@ export default function Dashboard() {
                 <YAxis stroke="#94a3b8" fontSize={12} allowDecimals={false} />
                 <Tooltip contentStyle={TOOLTIP_STYLE} />
                 <Bar dataKey="value" radius={BAR_RADIUS}>
-                  {stageData.map((d, i) => (
-                    <Cell key={i} fill={d.color} />
+                  {stageData.map((d) => (
+                    <Cell key={d.name} fill={d.color} />
                   ))}
                 </Bar>
               </BarChart>

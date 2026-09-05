@@ -36,6 +36,8 @@ export default function Payments() {
   const [form, setForm] = useState(empty);
 
   const load = () => api.get("/payments").then((r) => setItems(r.data));
+  // Load-once on mount.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => { load(); }, []);
 
   const totals = useMemo(() => {

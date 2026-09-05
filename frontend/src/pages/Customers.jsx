@@ -23,7 +23,12 @@ export default function Customers() {
   const [newNote, setNewNote] = useState("");
 
   const load = () => api.get("/customers", { params: { q } }).then((r) => setItems(r.data));
-  useEffect(() => { load(); }, [q]);
+  // Refetch when the search query `q` changes, debounced 300ms to reduce backend load.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    const t = setTimeout(load, 300);
+    return () => clearTimeout(t);
+  }, [q]);
 
   const openNew = () => { setEditing(null); setForm(empty); setOpen(true); };
   const openEdit = (c) => { setEditing(c); setForm({ ...empty, ...c }); setOpen(true); };

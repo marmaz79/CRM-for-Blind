@@ -17,6 +17,8 @@ export default function Bookings() {
   const [filter, setFilter] = useState("all");
 
   const load = () => api.get("/bookings").then((r) => setItems(r.data));
+  // Load-once on mount.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => { load(); }, []);
 
   const update = async (id, status) => {

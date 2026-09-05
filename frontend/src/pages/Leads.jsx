@@ -34,6 +34,8 @@ export default function Leads() {
   const [live, setLive] = useState("");
 
   const load = () => api.get("/leads").then((r) => setLeads(r.data));
+  // Load-once on mount.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => { load(); }, []);
 
   const byStage = useMemo(() => {

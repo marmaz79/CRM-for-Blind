@@ -109,7 +109,9 @@ export default function FunnelBuilder() {
     if (data.length && !selected) pick(data[0]);
     if (!data.length && steps.length === 0) newBlank();
   };
-  useEffect(() => { load(); }, []); // eslint-disable-line
+  // Load-once on mount: `load` closes over `selected`/`steps` intentionally.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => { load(); }, []);
 
   const pick = (f) => {
     setSelected(f);

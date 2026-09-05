@@ -145,7 +145,7 @@ export default function Landing() {
                 <p className="text-[10px] uppercase tracking-widest text-slate-400 mb-2">Pipeline</p>
                 <div className="flex items-end gap-1.5 h-24">
                   {[45, 78, 62, 92, 55, 88].map((h, i) => (
-                    <div key={i} className="flex-1 rounded-t bg-gradient-to-t from-amber-500 to-amber-400/60" style={{ height: `${h}%` }} />
+                    <div key={`bar-${h}-${i}`} className="flex-1 rounded-t bg-gradient-to-t from-amber-500 to-amber-400/60" style={{ height: `${h}%` }} />
                   ))}
                 </div>
               </div>
