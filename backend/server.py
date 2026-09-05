@@ -179,6 +179,7 @@ class LeadStageIn(BaseModel):
 
 
 class FunnelStep(BaseModel):
+    model_config = ConfigDict(extra="allow")
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     title: str
     type: str = "page"  # optin | sales | order | upsell | downsell | thankyou | webinar | email | call | custom
@@ -186,6 +187,7 @@ class FunnelStep(BaseModel):
     url: str = ""
     visits: int = 0
     conversions: int = 0
+    sections: List[dict] = []
 
 
 class FunnelIn(BaseModel):

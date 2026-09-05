@@ -16,6 +16,7 @@ import {
   Video, Mail as MailIcon, PhoneCall, Layout, ExternalLink, X,
 } from "lucide-react";
 import FunnelPreview from "@/components/FunnelPreview";
+import PageBuilder from "@/components/PageBuilder";
 
 // ClickFunnels-style step type catalogue
 const TYPES = [
@@ -100,6 +101,7 @@ export default function FunnelBuilder() {
   const [live, setLive] = useState("");
   const [showTemplates, setShowTemplates] = useState(false);
   const [previewOpen, setPreviewOpen] = useState(false);
+  const [pageBuilderIdx, setPageBuilderIdx] = useState(null);
 
   const load = async () => {
     const { data } = await api.get("/funnels");
@@ -437,6 +439,7 @@ export default function FunnelBuilder() {
                   index={i}
                   active={i === activeIdx}
                   onSelect={() => setActiveIdx(i)}
+                  onEditPage={() => setPageBuilderIdx(i)}
                   onDuplicate={() => duplicateStep(i)}
                   onDelete={() => removeStep(i)}
                   onDragStart={(e) => onDragStart(e, i)}
@@ -640,13 +643,22 @@ export default function FunnelBuilder() {
         typeInfo={typeInfo}
         initialIndex={activeIdx}
       />
+      <PageBuilder
+        open={pageBuilderIdx !== null}
+        onClose={() => setPageBuilderIdx(null)}
+        stepTitle={pageBuilderIdx !== null ? steps[pageBuilderIdx]?.title : ""}
+        sections={pageBuilderIdx !== null ? (steps[pageBuilderIdx]?.sections || []) : []}
+        onSave={(newSections) => {
+          if (pageBuilderIdx !== null) updateStep(pageBuilderIdx, { sections: newSections });
+        }}
+      />
     </div>
   );
 }
 
 /* ---------- Step Card (ClickFunnels-style page preview) ---------- */
 function StepCard({
-  step, index, active, onSelect, onDuplicate, onDelete,
+  step, index, active, onSelect, onEditPage, onDuplicate, onDelete,
   onDragStart, onDragOver, onDrop, overThis, dragging,
 }) {
   const info = typeInfo(step.type);
@@ -732,12 +744,24 @@ function StepCard({
         </div>
         <div className="flex gap-1 pt-1">
           <button
+            data-testid={`edit-page-btn-${index}`}
+            onClick={(e) => { e.stopPropagation(); onEditPage(); }}
+            className="flex-1 py-1.5 rounded border-2 bg-amber-500/10 hover:bg-amber-500/20 text-xs font-bold flex items-center justify-center gap-1"
+            style={{ color: info.color }}
+            aria-label="Modifica pagina"
+          >
+            ✎ Modifica
+            {(step.sections?.length || 0) > 0 && (
+              <span className="ml-1 opacity-70 font-mono">({step.sections.length})</span>
+            )}
+          </button>
+          <button
             data-testid={`step-duplicate-${index}`}
             onClick={(e) => { e.stopPropagation(); onDuplicate(); }}
-            className="flex-1 py-1.5 rounded border border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs flex items-center justify-center gap-1"
+            className="py-1.5 px-2 rounded border border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs"
             aria-label="Duplica step"
           >
-            <CopyIcon size={12} /> Duplica
+            <CopyIcon size={12} />
           </button>
           <button
             data-testid={`step-delete-${index}`}

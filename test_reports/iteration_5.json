@@ -1,0 +1,32 @@
+{
+  "summary": "Iteration 5 — Page Builder (ClickFunnels-style section drag-and-drop) verified end-to-end. Backend: 5/5 pytest cases pass (POST /api/funnels persists steps[].sections; GET reloads them intact including nested arrays like features.items; PATCH replaces sections; older funnels without sections default to []; cleanup DELETE returns 200). Frontend Playwright flow verified against https://crm-lead-hub-17.preview.emergentagent.com: (1) edit-page-btn-0 opens pagebuilder-modal with role='dialog' aria-modal='true' aria-labelledby='pb-title'. (2) section-palette visible; all 12 palette items present (palette-hero/features/text/image/video/form/cta/testimonial/pricing/faq/spacer/footer). Clicking palette-hero, palette-features, palette-cta appended sections and section-0/1/2 became visible with success toasts. (3) Canvas selection/toolbar: clicking section-2 selected it, section-move-up-2 moved it up, section-duplicate-0 grew total to 4, section-delete-3 shrunk it to 3. (4) section-props visible; prop-headline input present; typing 'TEST_UI_Headline_XYZ' updated the canvas hero title live. (5) pagebuilder-save-btn closed the modal; save-funnel-btn persisted to backend; after page reload + reopen, section count and edited headline were still there (round-trip through /api/funnels). (6) FunnelPreview integration: preview-funnel-btn shows the same section headline inside funnel-preview-modal (i.e., not the fallback placeholder). (7) Escape and pagebuilder-close-btn both close the modal. Drag-and-drop HTML5 flow between dropzones was intentionally not scripted (flaky in headless) per review note; click-append + move-up/down covers the mandatory path.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_funnel_sections.py",
+    "/app/test_reports/pytest/funnel_sections.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "PageBuilder.jsx deleteSection: setActiveIdx uses `sections.length - 2` from stale closure; on rapid deletes this can point past the new array. Prefer computing new active from post-delete length inside the setter or using functional updater. Not observed in tests but fragile.",
+    "PageBuilder is 585 lines; consider splitting SectionProps (per-type field forms) into its own file to stay under the 700-line guideline as more types are added.",
+    "SectionRenderer video embed does s.url.replace('watch?v=', 'embed/') but doesn't handle youtu.be/… or vimeo URLs — silently renders a broken iframe. Consider validating/normalising or showing an inline warning.",
+    "FunnelStep uses ConfigDict(extra='allow') which is lenient but means typo'd/hostile fields on the step object are persisted verbatim. For sections this is intentional (schema-less); for the step-level fields worth documenting or restricting.",
+    "Palette buttons are draggable and also clickable — good — but the palette container itself is not a landmark; consider role='toolbar' or a heading for screen-reader wayfinding beyond aria-label.",
+    "PageBuilder Escape handler is registered on window with no capture-phase check; if a nested input opens a native picker it may still bubble Escape and close the modal accidentally (minor UX)."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_funnel_sections.py",
+    "/app/test_reports/pytest/funnel_sections.xml"
+  ],
+  "success_rate": {"backend": "100% (5/5)", "frontend": "100% (all scripted assertions pass)"},
+  "test_credentials_used": "Admin: mazonimariano79@gmail.com / Admin1234! (from /app/memory/test_credentials.md)",
+  "seed_data_creation": "Two TEST_ funnels (TEST_SectionsFunnel + TEST_NoSections) created via API and deleted at end of pytest. UI test edited the admin's existing 'Nuovo Funnel' — leaves 3 sections including a TEST_UI_Headline_XYZ hero on step 0 (non-destructive but visible).",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Page Builder feature fully passing. Admin funnel 'Nuovo Funnel' step-0 now contains test sections (hero with TEST_UI_Headline_XYZ, features, cta) as leftover from UI persistence test — main agent may want to reset or ignore. Drag-drop between dropzones was NOT scripted per review note; only click-append + move-up/down + duplicate + delete were verified. Backend sections field round-trips cleanly via POST/GET/PATCH."
+}

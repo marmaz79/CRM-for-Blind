@@ -2,6 +2,7 @@ import React, { useEffect, useCallback } from "react";
 import { X, ChevronLeft, ChevronRight, ExternalLink, Eye, Target, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { SectionRenderer } from "@/components/SectionRenderer";
 
 /**
  * Full-screen funnel preview modal (ClickFunnels-style).
@@ -112,48 +113,60 @@ export default function FunnelPreview({ open, onClose, funnelName, steps, typeIn
           {/* Page body */}
           <div
             data-testid={`preview-step-${idx}`}
-            className="rounded-b-xl border-2 border-t-0 border-slate-800 bg-gradient-to-br from-slate-900 to-slate-950 p-8 md:p-16 min-h-[440px] flex flex-col items-center justify-center text-center"
+            className="rounded-b-xl border-2 border-t-0 bg-gradient-to-br from-slate-900 to-slate-950 min-h-[440px]"
           >
-            <div
-              className="w-20 h-20 rounded-full flex items-center justify-center border-4 mb-6"
-              style={{ borderColor: info.color, background: `${info.color}22` }}
-            >
-              <Icon size={32} style={{ color: info.color }} aria-hidden="true" />
-            </div>
-            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-slate-50">
-              {step.title}
-            </h2>
-            {step.description && (
-              <p className="mt-4 text-slate-300 max-w-xl">{step.description}</p>
+            {Array.isArray(step.sections) && step.sections.length > 0 ? (
+              step.sections.map((sec) => (
+                <SectionRenderer key={sec.id} section={sec} variant="preview" />
+              ))
+            ) : (
+              <div className="p-8 md:p-16 flex flex-col items-center justify-center text-center">
+                <div
+                  className="w-20 h-20 rounded-full flex items-center justify-center border-4 mb-6"
+                  style={{ borderColor: info.color, background: `${info.color}22` }}
+                >
+                  <Icon size={32} style={{ color: info.color }} aria-hidden="true" />
+                </div>
+                <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-slate-50">
+                  {step.title}
+                </h2>
+                {step.description && (
+                  <p className="mt-4 text-slate-300 max-w-xl">{step.description}</p>
+                )}
+                <div className="mt-8 grid grid-cols-3 gap-3 w-full max-w-md">
+                  <div className="rounded-lg border border-slate-800 bg-slate-950 p-3">
+                    <p className="text-[10px] uppercase tracking-widest text-slate-500 flex items-center justify-center gap-1">
+                      <Eye size={11} /> Visite
+                    </p>
+                    <p className="font-mono font-bold text-slate-100 mt-1">{fmtInt(step.visits)}</p>
+                  </div>
+                  <div className="rounded-lg border border-slate-800 bg-slate-950 p-3">
+                    <p className="text-[10px] uppercase tracking-widest text-slate-500 flex items-center justify-center gap-1">
+                      <Target size={11} /> Conv.
+                    </p>
+                    <p className="font-mono font-bold text-slate-100 mt-1">{fmtInt(step.conversions)}</p>
+                  </div>
+                  <div className="rounded-lg border-2 p-3" style={{ borderColor: info.color, background: `${info.color}10` }}>
+                    <p className="text-[10px] uppercase tracking-widest font-bold flex items-center justify-center gap-1" style={{ color: info.color }}>
+                      <TrendingUp size={11} /> Tasso
+                    </p>
+                    <p className="font-mono font-extrabold mt-1" style={{ color: info.color }}>{rate}%</p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  className="mt-10 h-12 px-8 rounded-lg font-bold"
+                  style={{ backgroundColor: info.color, color: "#0b1220" }}
+                  aria-label="CTA di esempio della pagina"
+                >
+                  {step.type === "order" ? "Paga ora →" : step.type === "optin" ? "Voglio saperne di più →" : "Continua →"}
+                </button>
+                <p className="mt-6 text-xs opacity-60 max-w-sm">
+                  Tip: apri l'editor della pagina dal pulsante <b>Modifica</b> sulla card
+                  per costruire il contenuto con drag & drop.
+                </p>
+              </div>
             )}
-            <div className="mt-8 grid grid-cols-3 gap-3 w-full max-w-md">
-              <div className="rounded-lg border border-slate-800 bg-slate-950 p-3">
-                <p className="text-[10px] uppercase tracking-widest text-slate-500 flex items-center justify-center gap-1">
-                  <Eye size={11} /> Visite
-                </p>
-                <p className="font-mono font-bold text-slate-100 mt-1">{fmtInt(step.visits)}</p>
-              </div>
-              <div className="rounded-lg border border-slate-800 bg-slate-950 p-3">
-                <p className="text-[10px] uppercase tracking-widest text-slate-500 flex items-center justify-center gap-1">
-                  <Target size={11} /> Conv.
-                </p>
-                <p className="font-mono font-bold text-slate-100 mt-1">{fmtInt(step.conversions)}</p>
-              </div>
-              <div className="rounded-lg border-2 p-3" style={{ borderColor: info.color, background: `${info.color}10` }}>
-                <p className="text-[10px] uppercase tracking-widest font-bold flex items-center justify-center gap-1" style={{ color: info.color }}>
-                  <TrendingUp size={11} /> Tasso
-                </p>
-                <p className="font-mono font-extrabold mt-1" style={{ color: info.color }}>{rate}%</p>
-              </div>
-            </div>
-            <button
-              type="button"
-              className="mt-10 h-12 px-8 rounded-lg font-bold text-slate-950"
-              style={{ backgroundColor: info.color }}
-              aria-label="CTA di esempio della pagina"
-            >
-              {info.key === "order" ? "Paga ora →" : info.key === "optin" ? "Voglio saperne di più →" : "Continua →"}
-            </button>
           </div>
         </div>
       </div>
