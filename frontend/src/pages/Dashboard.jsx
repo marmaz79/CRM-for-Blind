@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { api } from "@/lib/api";
-import { Users, TrendingUp, Wallet, Target, Trophy, CalendarClock } from "lucide-react";
+import { Users, TrendingUp, Wallet, Target, Trophy, CalendarClock, Gauge, BadgeCheck, CreditCard, Activity } from "lucide-react";
+import { ProgressRing } from "@/components/ProgressRing";
 import {
   BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid,
   PieChart, Pie, Cell, Legend,
@@ -77,6 +78,16 @@ export default function Dashboard() {
       maximumFractionDigits: 0,
     }).format(n || 0);
 
+  const pctOf = (a, b) => (b > 0 ? Math.round((a / b) * 100) : 0);
+  const sc = data.stage_counts;
+  const active = sc.nuovo + sc.qualificato + sc.in_trattativa;
+  const rings = [
+    { label: "Conversione", value: Math.round(data.conversion_rate), sub: `${sc.vinto} vinti su ${data.total_leads}`, color: "#10B981", icon: TrendingUp, testid: "ring-conversion" },
+    { label: "Lead qualificati", value: pctOf(sc.qualificato + sc.in_trattativa, active), sub: `${sc.qualificato + sc.in_trattativa} su ${active} attivi`, color: "#38BDF8", icon: BadgeCheck, testid: "ring-qualified" },
+    { label: "Pipeline chiusa", value: pctOf(data.won_value, data.won_value + data.pipeline_value), sub: `${fmt(data.won_value)} incassati`, color: "#F59E0B", icon: Gauge, testid: "ring-pipeline" },
+    { label: "Pagamenti riscossi", value: pctOf(data.total_paid, data.total_paid + data.total_pending), sub: `${fmt(data.total_pending)} in attesa`, color: "#C084FC", icon: CreditCard, testid: "ring-payments" },
+  ];
+
   return (
     <div data-testid="dashboard-page" className="space-y-8">
       <header>
@@ -98,6 +109,16 @@ export default function Dashboard() {
         <Kpi icon={TrendingUp} label="Tasso Conversione" value={`${data.conversion_rate}%`} accent="#10B981" testid="kpi-conversion" />
         <Kpi icon={Wallet} label="Valore Pipeline" value={fmt(data.pipeline_value)} sub={`Vinto: ${fmt(data.won_value)}`} accent="#C084FC" testid="kpi-pipeline" />
       </div>
+
+      <section aria-label="Indicatori di avanzamento" data-testid="progress-rings">
+        <div className="flex items-center gap-2 mb-4">
+          <Activity size={18} className="text-amber-400" aria-hidden="true" />
+          <h2 className="font-display text-xl font-bold text-slate-100">Avanzamento</h2>
+        </div>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          {rings.map((r) => <ProgressRing key={r.testid} {...r} />)}
+        </div>
+      </section>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <section

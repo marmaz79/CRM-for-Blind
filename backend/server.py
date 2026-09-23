@@ -10,6 +10,7 @@ import uuid
 import bcrypt
 import jwt
 import httpx
+import stripe
 from datetime import datetime, timezone, timedelta
 from typing import List, Optional, Literal
 
@@ -35,6 +36,10 @@ api = APIRouter(prefix="/api")
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("crm")
+
+stripe.api_key = os.environ.get("STRIPE_SECRET_KEY") or "sk_test_emergent"
+STRIPE_WEBHOOK_SECRET = os.environ.get("STRIPE_WEBHOOK_SECRET", "")
+SAAS_TAX_CODE = "txcd_10103001"
 
 
 # --- Helpers ---
@@ -216,6 +221,15 @@ class PaymentIn(BaseModel):
     method: Optional[str] = ""
     due_at: Optional[str] = None
     paid_at: Optional[str] = None
+
+
+class PlanCheckoutIn(BaseModel):
+    lookup_key: str
+    origin_url: str
+
+
+class OriginIn(BaseModel):
+    origin_url: str
 
 
 class BookingIn(BaseModel):
@@ -569,6 +583,149 @@ async def delete_payment(pid: str, user=Depends(get_current_user)):
     return {"ok": True}
 
 
+# --- Stripe Checkout ---
+def _stripe_urls(origin: str):
+    return (f"{origin}/payment/success?session_id={{CHECKOUT_SESSION_ID}}", f"{origin}/payment/cancel")
+
+
+def _create_session(**kwargs):
+    # tax_mode "full": Stripe Managed Payments, fallback to Stripe Tax if ineligible
+    try:
+        return stripe.checkout.Session.create(**kwargs, managed_payments={"enabled": True})
+    except stripe.InvalidRequestError as e:
+        msg = (e.user_message or "").lower()
+        if "managed payments" in msg or "ineligible" in msg:
+            return stripe.checkout.Session.create(
+                **kwargs, automatic_tax={"enabled": True}, billing_address_collection="required",
+            )
+        raise
+
+
+async def _record_tx(session, amount: int, currency: str, user_id: Optional[str], payment_id: Optional[str], lookup_key: Optional[str]):
+    await db.payment_transactions.insert_one({
+        "session_id": session.id, "user_id": user_id, "payment_id": payment_id, "lookup_key": lookup_key,
+        "amount": amount, "currency": currency, "status": "initiated", "payment_status": "pending",
+        "created_at": now_iso(), "updated_at": now_iso(),
+    })
+
+
+async def _mark_tx_paid(session_id: str, payment_status: str, subscription=None, payment_intent=None):
+    res = await db.payment_transactions.update_one(
+        {"session_id": session_id, "payment_status": {"$ne": "paid"}},
+        {"$set": {"status": "completed", "payment_status": payment_status,
+                  "stripe_subscription_id": subscription, "stripe_payment_intent_id": payment_intent,
+                  "updated_at": now_iso()}},
+    )
+    if res.modified_count and payment_status == "paid":
+        tx = await db.payment_transactions.find_one({"session_id": session_id}, {"_id": 0})
+        if tx and tx.get("payment_id"):
+            await db.payments.update_one(
+                {"id": tx["payment_id"]},
+                {"$set": {"status": "paid", "paid_at": now_iso(), "method": "Stripe", "updated_at": now_iso()}},
+            )
+
+
+async def _set_tx_status(query: dict, status_: str):
+    await db.payment_transactions.update_one(
+        query, {"$set": {"status": status_, "payment_status": status_, "updated_at": now_iso()}}
+    )
+    tx = await db.payment_transactions.find_one(query, {"_id": 0})
+    if tx and tx.get("payment_id") and status_ in ("failed", "refunded"):
+        await db.payments.update_one({"id": tx["payment_id"]}, {"$set": {"status": status_, "updated_at": now_iso()}})
+
+
+@api.post("/payments/checkout")
+async def create_plan_checkout(payload: PlanCheckoutIn, request: Request):
+    user_id = None
+    try:
+        user_id = (await get_current_user(request))["id"]
+    except HTTPException:
+        pass
+    prices = stripe.Price.list(lookup_keys=[payload.lookup_key], active=True, limit=1).data
+    if not prices:
+        raise HTTPException(404, "Piano non trovato")
+    price = prices[0]
+    success_url, cancel_url = _stripe_urls(payload.origin_url)
+    session = _create_session(
+        line_items=[{"price": price.id, "quantity": 1}],
+        mode="subscription" if price.recurring else "payment",
+        success_url=success_url, cancel_url=cancel_url,
+        metadata={"user_id": user_id or "", "lookup_key": payload.lookup_key},
+    )
+    await _record_tx(session, price.unit_amount or 0, price.currency, user_id, None, payload.lookup_key)
+    return {"checkout_url": session.url, "session_id": session.id}
+
+
+@api.post("/payments/{pid}/checkout")
+async def create_payment_checkout(pid: str, payload: OriginIn, user=Depends(get_current_user)):
+    p = await db.payments.find_one({"id": pid, "owner_id": user["id"]}, {"_id": 0})
+    if not p:
+        raise HTTPException(404, "Pagamento non trovato")
+    if p.get("status") == "paid":
+        raise HTTPException(400, "Pagamento già incassato")
+    amount = int(round(float(p.get("amount") or 0) * 100))
+    if amount < 50:
+        raise HTTPException(400, "Importo minimo 0,50 €")
+    currency = (p.get("currency") or "EUR").lower()
+    success_url, cancel_url = _stripe_urls(payload.origin_url)
+    session = _create_session(
+        line_items=[{
+            "price_data": {
+                "currency": currency, "unit_amount": amount,
+                "product_data": {"name": p["description"], "tax_code": SAAS_TAX_CODE},
+            },
+            "quantity": 1,
+        }],
+        mode="payment",
+        success_url=success_url, cancel_url=cancel_url,
+        metadata={"user_id": user["id"], "payment_id": pid},
+    )
+    await _record_tx(session, amount, currency, user["id"], pid, None)
+    await db.payments.update_one(
+        {"id": pid},
+        {"$set": {"stripe_session_id": session.id, "checkout_url": session.url, "method": "Stripe", "updated_at": now_iso()}},
+    )
+    return {"checkout_url": session.url, "session_id": session.id}
+
+
+@api.get("/payments/status/{session_id}")
+async def payment_status(session_id: str):
+    record = await db.payment_transactions.find_one({"session_id": session_id}, {"_id": 0})
+    if not record:
+        raise HTTPException(404, "Transazione non trovata")
+    if record.get("payment_status") != "paid":
+        try:
+            s = stripe.checkout.Session.retrieve(session_id)
+            if s.payment_status == "paid" or s.status == "complete":
+                await _mark_tx_paid(session_id, "paid", s.subscription, s.payment_intent)
+                record = await db.payment_transactions.find_one({"session_id": session_id}, {"_id": 0})
+        except stripe.StripeError:
+            pass
+    return {"session_id": record["session_id"], "status": record["status"], "payment_status": record["payment_status"]}
+
+
+@api.post("/stripe/webhook")
+async def stripe_webhook(request: Request):
+    payload = await request.body()
+    sig = request.headers.get("stripe-signature", "")
+    try:
+        event = stripe.Webhook.construct_event(payload, sig, STRIPE_WEBHOOK_SECRET)
+    except stripe.SignatureVerificationError:
+        raise HTTPException(400, "Firma non valida")
+    obj, t = event["data"]["object"], event["type"]
+    if t == "checkout.session.completed":
+        await _mark_tx_paid(obj["id"], obj.get("payment_status", "paid"), obj.get("subscription"), obj.get("payment_intent"))
+    elif t == "checkout.session.async_payment_succeeded":
+        await _mark_tx_paid(obj["id"], "paid", obj.get("subscription"), obj.get("payment_intent"))
+    elif t == "checkout.session.async_payment_failed":
+        await _set_tx_status({"session_id": obj["id"]}, "failed")
+    elif t == "checkout.session.expired":
+        await _set_tx_status({"session_id": obj["id"]}, "expired")
+    elif t == "charge.refunded":
+        await _set_tx_status({"stripe_payment_intent_id": obj.get("payment_intent")}, "refunded")
+    return {"status": "ok"}
+
+
 # --- Bookings (public + admin) ---
 @api.post("/bookings")
 async def create_booking_public(payload: BookingIn):
@@ -685,6 +842,7 @@ async def startup():
     await db.funnels.create_index("owner_id")
     await db.notes.create_index("owner_id")
     await db.payments.create_index("owner_id")
+    await db.payment_transactions.create_index("session_id", unique=True)
 
     admin_email = os.environ.get("ADMIN_EMAIL", "").lower()
     admin_password = os.environ.get("ADMIN_PASSWORD", "")

@@ -13,7 +13,7 @@ import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from "@/components/ui/select";
 import {
-  Plus, Pencil, Trash2, CreditCard, Check, Clock, XCircle, RotateCcw, Wallet, ArrowUpRight,
+  Plus, Pencil, Trash2, CreditCard, Check, Clock, XCircle, RotateCcw, Wallet, ArrowUpRight, Link2, Zap,
 } from "lucide-react";
 
 const STATUS = {
@@ -84,6 +84,19 @@ export default function Payments() {
     await api.patch(`/payments/${p.id}`, { ...p, status: "paid", amount: Number(p.amount) || 0 });
     toast.success("Segnato come pagato.");
     load();
+  };
+
+  const [busy, setBusy] = useState(null);
+  const stripeCheckout = async (p, redirect) => {
+    setBusy(p.id);
+    try {
+      const r = await api.post(`/payments/${p.id}/checkout`, { origin_url: window.location.origin });
+      if (redirect) { window.location.href = r.data.checkout_url; return; }
+      await navigator.clipboard.writeText(r.data.checkout_url);
+      toast.success("Link di pagamento Stripe copiato negli appunti.");
+      load();
+    } catch (e) { toast.error(formatApiError(e.response?.data?.detail)); }
+    finally { setBusy(null); }
   };
 
   const fmt = (n) =>
@@ -183,9 +196,17 @@ export default function Payments() {
                     <p className="text-[10px] uppercase tracking-widest text-slate-500 font-mono">{p.currency || "EUR"}</p>
                   </div>
                   {p.status !== "paid" && (
-                    <Button size="sm" data-testid={`mark-paid-${p.id}`} onClick={() => markPaid(p)} className="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold gap-1">
-                      <ArrowUpRight size={14} /> Incassa
-                    </Button>
+                    <>
+                      <Button size="sm" data-testid={`stripe-pay-${p.id}`} disabled={busy === p.id} onClick={() => stripeCheckout(p, true)} className="bg-[#635BFF] hover:bg-[#7A73FF] text-white font-bold gap-1">
+                        <Zap size={14} /> Paga con Stripe
+                      </Button>
+                      <Button size="sm" variant="outline" data-testid={`stripe-link-${p.id}`} disabled={busy === p.id} onClick={() => stripeCheckout(p, false)} className="border-slate-700 bg-slate-950 text-slate-200 gap-1" aria-label="Copia link di pagamento Stripe">
+                        <Link2 size={14} /> Link
+                      </Button>
+                      <Button size="sm" data-testid={`mark-paid-${p.id}`} onClick={() => markPaid(p)} className="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold gap-1">
+                        <ArrowUpRight size={14} /> Incassa
+                      </Button>
+                    </>
                   )}
                   <Button size="sm" variant="outline" data-testid={`edit-payment-${p.id}`} onClick={() => openEdit(p)} className="border-slate-700 bg-slate-950 text-slate-200" aria-label="Modifica pagamento">
                     <Pencil size={14} />

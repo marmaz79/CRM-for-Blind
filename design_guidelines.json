@@ -37,7 +37,7 @@
       "main": "#090D16",
       "surface": "#111827",
       "elevated": "#1E293B",
-      "card_hover": "#334155",
+      "card_hover": "trasparent",
       "high_contrast_bg": "#000000"
     },
     "text": {
@@ -95,7 +95,7 @@
     {
       "id": "dashboard",
       "name": "Dashboard KPI & Statistiche",
-      "description": "Metriche chiave (Totale Lead, Tasso di Conversione, Valore Pipeline, Lead Qualificati), grafico Recharts delle entrate mensili e della distribuzione del funnel."
+      "description--": "Metriche chiave (Totale Lead, Tasso di Conversione, Valore Pipeline, Lead Qualificati), grafico Recharts delle entrate mensili e della distribuzione del funnel."
     },
     {
       "id": "kanban_leads",

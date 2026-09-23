@@ -14,6 +14,7 @@ import Payments from "@/pages/Payments";
 import Bookings from "@/pages/Bookings";
 import PublicBooking from "@/pages/PublicBooking";
 import AuthCallback from "@/pages/AuthCallback";
+import PaymentResult from "@/pages/PaymentResult";
 
 // Stable at module scope so <Toaster /> doesn't re-render on every parent render.
 const TOASTER_TOAST_OPTIONS = {
@@ -60,6 +61,8 @@ function AppRouter() {
       <Route path="/login" element={<GuestOnly><Login /></GuestOnly>} />
       <Route path="/register" element={<GuestOnly><Register /></GuestOnly>} />
       <Route path="/prenota" element={<PublicBooking />} />
+      <Route path="/payment/success" element={<PaymentResult />} />
+      <Route path="/payment/cancel" element={<PaymentResult cancelled />} />
       <Route
         element={
           <Protected>
