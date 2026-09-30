@@ -5,6 +5,9 @@ ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
 import os
+import asyncio
+import hmac
+import shutil
 import logging
 import uuid
 import bcrypt
@@ -14,8 +17,11 @@ import stripe
 from datetime import datetime, timezone, timedelta
 from typing import List, Optional, Literal
 
-from fastapi import FastAPI, APIRouter, HTTPException, Request, Response, Depends, status
+from fastapi import FastAPI, APIRouter, HTTPException, Request, Response, Depends, status, UploadFile, File, Form, BackgroundTasks
 from starlette.middleware.cors import CORSMiddleware
+import emailer
+import storage
+import social
 from motor.motor_asyncio import AsyncIOMotorClient
 from pydantic import BaseModel, Field, EmailStr, ConfigDict
 
@@ -40,6 +46,10 @@ logger = logging.getLogger("crm")
 stripe.api_key = os.environ.get("STRIPE_SECRET_KEY") or "sk_test_emergent"
 STRIPE_WEBHOOK_SECRET = os.environ.get("STRIPE_WEBHOOK_SECRET", "")
 SAAS_TAX_CODE = "txcd_10103001"
+CONSULTATION_PRICE = float(os.environ.get("CONSULTATION_PRICE_EUR") or 99)
+FRONTEND_URL = (os.environ.get("FRONTEND_URL") or "").strip().strip('"').rstrip("/")
+UPLOAD_DIR = ROOT_DIR / "tmp_uploads"
+REEL_STATUSES = ("bozza", "in_coda", "in_elaborazione", "pubblicato", "fallito")
 
 
 # --- Helpers ---
@@ -239,6 +249,25 @@ class BookingIn(BaseModel):
     topic: str
     scheduled_at: str
     message: Optional[str] = ""
+    origin_url: Optional[str] = None
+
+
+class ReelUpdate(BaseModel):
+    title: Optional[str] = None
+    caption: Optional[str] = Field(default=None, max_length=2200)
+    platforms: Optional[List[str]] = None
+    scheduled_at: Optional[str] = None
+
+
+class UploadInit(BaseModel):
+    filename: str
+    size: int = Field(gt=0, le=300 * 1024 * 1024)
+
+
+class UploadComplete(BaseModel):
+    upload_id: str
+    filename: str
+    total_chunks: int = Field(ge=1)
 
 
 class BookingStatusIn(BaseModel):
@@ -601,12 +630,55 @@ def _create_session(**kwargs):
         raise
 
 
-async def _record_tx(session, amount: int, currency: str, user_id: Optional[str], payment_id: Optional[str], lookup_key: Optional[str]):
+async def _record_tx(session, amount: int, currency: str, user_id: Optional[str], payment_id: Optional[str], lookup_key: Optional[str], booking_id: Optional[str] = None):
     await db.payment_transactions.insert_one({
         "session_id": session.id, "user_id": user_id, "payment_id": payment_id, "lookup_key": lookup_key,
+        "booking_id": booking_id,
         "amount": amount, "currency": currency, "status": "initiated", "payment_status": "pending",
         "created_at": now_iso(), "updated_at": now_iso(),
     })
+
+
+async def _send_booking_email(booking: dict, kind: str):
+    try:
+        if kind == "received":
+            pay_url = f"{FRONTEND_URL}/prenota/paga/{booking['id']}"
+            html = emailer.booking_received_html(booking, pay_url, CONSULTATION_PRICE)
+            subject = f"Richiesta consulenza ricevuta — {emailer.EMAIL_FROM_NAME}"
+        else:
+            html = emailer.booking_paid_html(booking, CONSULTATION_PRICE)
+            subject = f"Consulenza confermata — {emailer.EMAIL_FROM_NAME}"
+        email_id = await emailer.send_email(to=booking["email"], subject=subject, html=html)
+        await db.bookings.update_one({"id": booking["id"]}, {"$push": {"emails_sent": {"kind": kind, "id": email_id, "at": now_iso()}}})
+    except Exception as e:
+        logger.error(f"Booking email ({kind}) failed for {booking.get('id')}: {e}")
+
+
+async def _booking_checkout(booking: dict, origin: str) -> str:
+    admin = await db.users.find_one({"email": os.environ.get("ADMIN_EMAIL", "").lower()}, {"_id": 0, "id": 1})
+    payment_id = None
+    if admin:
+        payment_id = str(uuid.uuid4())
+        await db.payments.insert_one({
+            "id": payment_id, "owner_id": admin["id"], "customer_name": booking["name"],
+            "description": f"Consulenza — {booking['topic']}", "amount": CONSULTATION_PRICE, "currency": "EUR",
+            "status": "pending", "method": "Stripe", "booking_id": booking["id"], "due_at": booking["scheduled_at"],
+            "created_at": now_iso(), "updated_at": now_iso(),
+        })
+    amount = int(round(CONSULTATION_PRICE * 100))
+    session = _create_session(
+        line_items=[{"price_data": {"currency": "eur", "unit_amount": amount,
+                                    "product_data": {"name": f"Consulenza — {booking['topic']}", "tax_code": SAAS_TAX_CODE}},
+                     "quantity": 1}],
+        mode="payment",
+        customer_email=booking["email"],
+        success_url=f"{origin}/payment/success?session_id={{CHECKOUT_SESSION_ID}}&kind=booking",
+        cancel_url=f"{origin}/payment/cancel?kind=booking",
+        metadata={"booking_id": booking["id"], "payment_id": payment_id or ""},
+    )
+    await _record_tx(session, amount, "eur", None, payment_id, None, booking_id=booking["id"])
+    await db.bookings.update_one({"id": booking["id"]}, {"$set": {"stripe_session_id": session.id, "checkout_url": session.url}})
+    return session.url
 
 
 async def _mark_tx_paid(session_id: str, payment_status: str, subscription=None, payment_intent=None):
@@ -623,6 +695,14 @@ async def _mark_tx_paid(session_id: str, payment_status: str, subscription=None,
                 {"id": tx["payment_id"]},
                 {"$set": {"status": "paid", "paid_at": now_iso(), "method": "Stripe", "updated_at": now_iso()}},
             )
+        if tx and tx.get("booking_id"):
+            await db.bookings.update_one(
+                {"id": tx["booking_id"]},
+                {"$set": {"payment_status": "paid", "paid_at": now_iso(), "status": "confirmed"}},
+            )
+            booking = await db.bookings.find_one({"id": tx["booking_id"]}, {"_id": 0})
+            if booking:
+                await _send_booking_email(booking, "paid")
 
 
 async def _set_tx_status(query: dict, status_: str):
@@ -728,15 +808,40 @@ async def stripe_webhook(request: Request):
 
 # --- Bookings (public + admin) ---
 @api.post("/bookings")
-async def create_booking_public(payload: BookingIn):
-    """Public endpoint - anyone can request a consultation."""
+async def create_booking_public(payload: BookingIn, background: BackgroundTasks):
+    """Public endpoint - saves the request, opens Stripe checkout and emails the visitor."""
     doc = payload.model_dump()
+    origin = (doc.pop("origin_url") or FRONTEND_URL).rstrip("/")
     doc["id"] = str(uuid.uuid4())
     doc["status"] = "pending"
+    doc["payment_status"] = "pending"
+    doc["price"] = CONSULTATION_PRICE
     doc["created_at"] = now_iso()
     await db.bookings.insert_one(doc)
     doc.pop("_id", None)
-    return doc
+    checkout_url = await _booking_checkout(doc, origin)
+    background.add_task(_send_booking_email, doc, "received")
+    return {**doc, "checkout_url": checkout_url}
+
+
+@api.get("/bookings/{bid}/pay")
+async def booking_pay_link(bid: str, origin_url: Optional[str] = None):
+    """Public: returns a live Stripe checkout URL for an unpaid booking (used by the email link)."""
+    booking = await db.bookings.find_one({"id": bid}, {"_id": 0})
+    if not booking:
+        raise HTTPException(404, "Prenotazione non trovata")
+    if booking.get("payment_status") == "paid":
+        return {"paid": True, "checkout_url": None}
+    sid = booking.get("stripe_session_id")
+    if sid:
+        try:
+            s = stripe.checkout.Session.retrieve(sid)
+            if s.status == "open":
+                return {"paid": False, "checkout_url": s.url}
+        except stripe.StripeError:
+            pass
+    url = await _booking_checkout(booking, (origin_url or FRONTEND_URL).rstrip("/"))
+    return {"paid": False, "checkout_url": url}
 
 
 @api.get("/bookings")
@@ -760,6 +865,229 @@ async def delete_booking(bid: str, user=Depends(get_current_user)):
     if res.deleted_count == 0:
         raise HTTPException(404, "Prenotazione non trovata")
     return {"ok": True}
+
+
+# --- Reels & Social ---
+VIDEO_TYPES = {"mp4": "video/mp4", "mov": "video/quicktime", "webm": "video/webm", "m4v": "video/x-m4v"}
+
+
+def _ext(filename: str) -> str:
+    ext = filename.rsplit(".", 1)[-1].lower() if "." in filename else ""
+    if ext not in VIDEO_TYPES:
+        raise HTTPException(400, "Formato non supportato. Usa MP4, MOV, WEBM o M4V.")
+    return ext
+
+
+def _media_url(reel: dict) -> str:
+    return f"{FRONTEND_URL}/api/media/{reel['id']}.{reel['ext']}"
+
+
+def _public_reel(reel: dict) -> dict:
+    reel = {k: v for k, v in reel.items() if k not in ("_id", "storage_path")}
+    reel["media_url"] = _media_url(reel)
+    return reel
+
+
+@api.post("/reels/upload/init")
+async def reel_upload_init(payload: UploadInit, user=Depends(get_current_user)):
+    _ext(payload.filename)
+    upload_id = str(uuid.uuid4())
+    (UPLOAD_DIR / upload_id).mkdir(parents=True, exist_ok=True)
+    await db.reel_uploads.insert_one({"upload_id": upload_id, "owner_id": user["id"], "filename": payload.filename,
+                                      "size": payload.size, "created_at": now_iso()})
+    return {"upload_id": upload_id}
+
+
+@api.post("/reels/upload/chunk")
+async def reel_upload_chunk(upload_id: str = Form(...), index: int = Form(...), chunk: UploadFile = File(...), user=Depends(get_current_user)):
+    up = await db.reel_uploads.find_one({"upload_id": upload_id, "owner_id": user["id"]})
+    if not up:
+        raise HTTPException(404, "Upload non trovato")
+    data = await chunk.read()
+    (UPLOAD_DIR / upload_id / f"{index:06d}.part").write_bytes(data)
+    return {"ok": True, "index": index, "size": len(data)}
+
+
+@api.post("/reels/upload/complete")
+async def reel_upload_complete(payload: UploadComplete, user=Depends(get_current_user)):
+    up = await db.reel_uploads.find_one({"upload_id": payload.upload_id, "owner_id": user["id"]})
+    if not up:
+        raise HTTPException(404, "Upload non trovato")
+    folder = UPLOAD_DIR / payload.upload_id
+    parts = sorted(folder.glob("*.part"))
+    if len(parts) != payload.total_chunks:
+        raise HTTPException(400, f"Chunk mancanti: ricevuti {len(parts)} su {payload.total_chunks}")
+    data = b"".join(p.read_bytes() for p in parts)
+    shutil.rmtree(folder, ignore_errors=True)
+    ext = _ext(payload.filename)
+    reel_id = str(uuid.uuid4())
+    path = f"{storage.APP_NAME}/reels/{user['id']}/{reel_id}.{ext}"
+    try:
+        result = await asyncio.to_thread(storage.put_object, path, data, VIDEO_TYPES[ext])
+    except Exception as e:
+        logger.error(f"Storage upload failed: {e}")
+        raise HTTPException(502, "Caricamento sullo storage non riuscito. Riprova.")
+    reel = {
+        "id": reel_id, "owner_id": user["id"], "title": payload.filename.rsplit(".", 1)[0][:80], "caption": "",
+        "platforms": [], "status": "bozza", "scheduled_at": None, "published_at": None,
+        "ayrshare_id": None, "post_ids": [], "error": None,
+        "storage_path": result["path"], "original_filename": payload.filename, "content_type": VIDEO_TYPES[ext],
+        "ext": ext, "size": result.get("size", len(data)), "is_deleted": False,
+        "created_at": now_iso(), "updated_at": now_iso(),
+    }
+    await db.reels.insert_one(reel)
+    await db.reel_uploads.delete_one({"upload_id": payload.upload_id})
+    return _public_reel(reel)
+
+
+@api.get("/media/{reel_id}.{ext}")
+async def serve_media(reel_id: str, ext: str, request: Request):
+    """Public video URL (unguessable id) used by the player and by Ayrshare."""
+    reel = await db.reels.find_one({"id": reel_id, "is_deleted": False})
+    if not reel:
+        raise HTTPException(404, "Video non trovato")
+    try:
+        data, _ = await asyncio.to_thread(storage.get_object, reel["storage_path"])
+    except Exception as e:
+        logger.error(f"Storage read failed: {e}")
+        raise HTTPException(502, "Video non disponibile")
+    total = len(data)
+    headers = {"Accept-Ranges": "bytes", "Cache-Control": "public, max-age=3600"}
+    rng = request.headers.get("range")
+    if rng and rng.startswith("bytes="):
+        start_s, _, end_s = rng[6:].partition("-")
+        start = int(start_s or 0)
+        end = min(int(end_s) if end_s else total - 1, total - 1)
+        if start > end or start >= total:
+            raise HTTPException(416, "Range non valido")
+        headers["Content-Range"] = f"bytes {start}-{end}/{total}"
+        return Response(content=data[start:end + 1], status_code=206, media_type=reel["content_type"], headers=headers)
+    return Response(content=data, media_type=reel["content_type"], headers=headers)
+
+
+@api.get("/reels")
+async def list_reels(user=Depends(get_current_user)):
+    items = await db.reels.find({"owner_id": user["id"], "is_deleted": False}).sort("created_at", -1).to_list(500)
+    return [_public_reel(r) for r in items]
+
+
+@api.patch("/reels/{rid}")
+async def update_reel(rid: str, payload: ReelUpdate, user=Depends(get_current_user)):
+    updates = {k: v for k, v in payload.model_dump().items() if v is not None}
+    if "platforms" in updates:
+        updates["platforms"] = [p for p in updates["platforms"] if p in social.PLATFORMS]
+    if "scheduled_at" in updates and updates["scheduled_at"] == "":
+        updates["scheduled_at"] = None
+    updates["updated_at"] = now_iso()
+    res = await db.reels.update_one({"id": rid, "owner_id": user["id"], "is_deleted": False}, {"$set": updates})
+    if res.matched_count == 0:
+        raise HTTPException(404, "Reel non trovato")
+    return _public_reel(await db.reels.find_one({"id": rid}))
+
+
+@api.delete("/reels/{rid}")
+async def delete_reel(rid: str, user=Depends(get_current_user)):
+    reel = await db.reels.find_one({"id": rid, "owner_id": user["id"], "is_deleted": False})
+    if not reel:
+        raise HTTPException(404, "Reel non trovato")
+    if reel.get("ayrshare_id") and reel.get("status") == "in_coda" and social.configured():
+        try:
+            await social.request("DELETE", "/post", json={"id": reel["ayrshare_id"]})
+        except HTTPException as e:
+            logger.warning(f"Ayrshare delete failed: {e.detail}")
+    await db.reels.update_one({"id": rid}, {"$set": {"is_deleted": True, "updated_at": now_iso()}})
+    return {"ok": True}
+
+
+@api.post("/reels/{rid}/publish")
+async def publish_reel(rid: str, now: bool = False, user=Depends(get_current_user)):
+    reel = await db.reels.find_one({"id": rid, "owner_id": user["id"], "is_deleted": False})
+    if not reel:
+        raise HTTPException(404, "Reel non trovato")
+    if not reel.get("platforms"):
+        raise HTTPException(400, "Seleziona almeno un profilo social.")
+    if reel.get("status") in ("in_coda", "pubblicato"):
+        raise HTTPException(400, "Reel già programmato o pubblicato.")
+    schedule_iso = None
+    if not now and reel.get("scheduled_at"):
+        dt = datetime.fromisoformat(reel["scheduled_at"].replace("Z", "+00:00"))
+        if dt <= datetime.now(timezone.utc):
+            raise HTTPException(422, "La data di programmazione deve essere nel futuro.")
+        schedule_iso = dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    payload = social.build_post_payload(reel, _media_url(reel), schedule_iso)
+    try:
+        result = await social.request("POST", "/post", json=payload)
+    except HTTPException as e:
+        if e.status_code in (502, 503):
+            raise
+        await db.reels.update_one({"id": rid}, {"$set": {"status": "fallito", "error": str(e.detail), "updated_at": now_iso()}})
+        raise
+    status_ = social.map_status(result)
+    updates = {"status": status_, "ayrshare_id": result.get("id"), "post_ids": result.get("postIds", []),
+               "error": None, "updated_at": now_iso(), "last_result": result}
+    if status_ == "pubblicato":
+        updates["published_at"] = now_iso()
+    if status_ == "fallito":
+        errs = result.get("errors") or []
+        updates["error"] = "; ".join(str(e.get("message", e)) for e in errs) or "Errore di pubblicazione"
+    if now:
+        updates["scheduled_at"] = None
+    await db.reels.update_one({"id": rid}, {"$set": updates})
+    return _public_reel(await db.reels.find_one({"id": rid}))
+
+
+@api.get("/social/profiles")
+async def social_profiles(user=Depends(get_current_user)):
+    if not social.configured():
+        return {"configured": False, "accounts": [], "display_names": []}
+    try:
+        data = await social.request("GET", "/user")
+    except HTTPException as e:
+        return {"configured": True, "accounts": [], "display_names": [], "error": str(e.detail)}
+    return {"configured": True, "accounts": data.get("activeSocialAccounts", []),
+            "display_names": data.get("displayNames", []), "title": data.get("title")}
+
+
+async def _sync_reels():
+    if not social.configured():
+        return
+    cursor = db.reels.find({"is_deleted": False, "ayrshare_id": {"$ne": None}, "status": {"$in": ["in_coda", "in_elaborazione"]}})
+    async for reel in cursor:
+        try:
+            hist = await social.request("GET", f"/history/{reel['ayrshare_id']}")
+        except HTTPException:
+            continue
+        st = hist.get("status")
+        updates = {"updated_at": now_iso(), "post_ids": hist.get("postIds", reel.get("post_ids", []))}
+        if st == "success":
+            updates.update(status="pubblicato", published_at=now_iso(), error=None)
+        elif st == "error":
+            errs = hist.get("errors") or []
+            updates.update(status="fallito", error="; ".join(str(e.get("message", e)) for e in errs) or "Errore di pubblicazione")
+        else:
+            continue
+        await db.reels.update_one({"id": reel["id"]}, {"$set": updates})
+
+
+@api.post("/reels/sync")
+async def reels_sync_now(user=Depends(get_current_user)):
+    await _sync_reels()
+    return {"ok": True}
+
+
+@api.post("/cron/reels-sync")
+async def cron_reels_sync(request: Request, background: BackgroundTasks):
+    # Cron endpoints must ack 2xx immediately; enqueue/background the actual work.
+    secret = os.environ.get("WEBHOOK_CRON_SECRET", "")
+    auth = request.headers.get("Authorization", "")
+    token = auth[7:] if auth.startswith("Bearer ") else ""
+    if not secret or not hmac.compare_digest(token, secret):
+        raise HTTPException(401, "Non autorizzato")
+    run_id = request.headers.get("X-Webhook-Id") or str(uuid.uuid4())
+    res = await db.cron_runs.update_one({"run_id": run_id}, {"$setOnInsert": {"run_id": run_id, "at": now_iso()}}, upsert=True)
+    if res.upserted_id is not None:
+        background.add_task(_sync_reels)
+    return {"accepted": True, "run_id": run_id}
 
 
 # --- Stats ---
@@ -843,6 +1171,14 @@ async def startup():
     await db.notes.create_index("owner_id")
     await db.payments.create_index("owner_id")
     await db.payment_transactions.create_index("session_id", unique=True)
+    await db.reels.create_index("owner_id")
+    await db.cron_runs.create_index("run_id", unique=True)
+    UPLOAD_DIR.mkdir(exist_ok=True)
+    try:
+        await asyncio.to_thread(storage.init_storage)
+        logger.info("Storage initialized")
+    except Exception as e:
+        logger.error(f"Storage init failed: {e}")
 
     admin_email = os.environ.get("ADMIN_EMAIL", "").lower()
     admin_password = os.environ.get("ADMIN_PASSWORD", "")

@@ -13,6 +13,7 @@ const MAP = {
   f: "/funnel",
   p: "/pagamenti",
   b: "/prenotazioni",
+  r: "/reel",
 };
 
 function isTypingTarget(el) {

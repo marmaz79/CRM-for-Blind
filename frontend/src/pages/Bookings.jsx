@@ -103,6 +103,17 @@ export default function Bookings() {
                     >
                       {st.label}
                     </Badge>
+                    {b.payment_status && (
+                      <Badge
+                        data-testid={`booking-paid-${b.id}`}
+                        className="border-2 font-bold uppercase tracking-wider text-xs"
+                        style={b.payment_status === "paid"
+                          ? { borderColor: "#10B981", color: "#10B981", background: "#10B98118" }
+                          : { borderColor: "#94A3B8", color: "#94A3B8", background: "#94A3B818" }}
+                      >
+                        {b.payment_status === "paid" ? `Pagata €${b.price ?? 99}` : "Pagamento in attesa"}
+                      </Badge>
+                    )}
                   </div>
                   <p className="text-slate-300 mt-1">{b.topic}</p>
                   <div className="flex flex-wrap gap-x-5 gap-y-1 mt-2 text-sm text-slate-400">

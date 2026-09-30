@@ -16,6 +16,7 @@ const VIEW = {
 export default function PaymentResult({ cancelled = false }) {
   const [params] = useSearchParams();
   const sessionId = params.get("session_id");
+  const isBooking = params.get("kind") === "booking";
   const [state, setState] = useState(cancelled ? "cancel" : "checking");
 
   useEffect(() => {
@@ -44,11 +45,22 @@ export default function PaymentResult({ cancelled = false }) {
           <Icon size={30} style={{ color: v.color }} aria-hidden="true" />
         </div>
         <h1 data-testid="payment-result-title" className="font-display text-3xl font-extrabold text-slate-50 mt-6">{v.title}</h1>
-        <p data-testid="payment-result-text" className="text-slate-300 mt-3">{v.text}</p>
+        <p data-testid="payment-result-text" className="text-slate-300 mt-3">
+          {isBooking && state === "paid" ? "La tua consulenza è confermata: ti abbiamo inviato una mail con tutti i dettagli." : v.text}
+        </p>
         {state === "checking" && <p className="sr-only" aria-live="polite">Verifica in corso</p>}
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Link to="/pagamenti"><Button data-testid="payment-result-back" className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold gap-2">Pagamenti <ArrowRight size={16} /></Button></Link>
-          <Link to="/dashboard"><Button data-testid="payment-result-dashboard" variant="outline" className="border-slate-700 bg-slate-950 text-slate-100 gap-2"><LayoutDashboard size={16} /> Dashboard</Button></Link>
+          {isBooking ? (
+            <>
+              <Link to="/"><Button data-testid="payment-result-home" className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold gap-2">Torna alla home <ArrowRight size={16} /></Button></Link>
+              {state === "cancel" && <Link to="/prenota"><Button data-testid="payment-result-retry" variant="outline" className="border-slate-700 bg-slate-950 text-slate-100">Riprova la prenotazione</Button></Link>}
+            </>
+          ) : (
+            <>
+              <Link to="/pagamenti"><Button data-testid="payment-result-back" className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold gap-2">Pagamenti <ArrowRight size={16} /></Button></Link>
+              <Link to="/dashboard"><Button data-testid="payment-result-dashboard" variant="outline" className="border-slate-700 bg-slate-950 text-slate-100 gap-2"><LayoutDashboard size={16} /> Dashboard</Button></Link>
+            </>
+          )}
         </div>
       </div>
     </main>

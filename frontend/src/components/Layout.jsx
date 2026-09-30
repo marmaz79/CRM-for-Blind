@@ -3,7 +3,7 @@ import { Outlet, NavLink, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import {
   LayoutDashboard, Users, KanbanSquare, GitBranch, CreditCard,
-  CalendarClock, LogOut, Contrast, Menu, X, Keyboard,
+  CalendarClock, LogOut, Contrast, Menu, X, Keyboard, Clapperboard,
 } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/ui/button";
@@ -16,11 +16,12 @@ const nav = [
   { to: "/funnel",       label: "Funnel Builder",icon: GitBranch,       key: "f", testid: "nav-funnel" },
   { to: "/pagamenti",    label: "Pagamenti",     icon: CreditCard,      key: "p", testid: "nav-payments" },
   { to: "/prenotazioni", label: "Consulenze",    icon: CalendarClock,   key: "b", testid: "nav-bookings" },
+  { to: "/reel",         label: "Reel & Social", icon: Clapperboard,    key: "r", testid: "nav-reels" },
 ];
 
 function ShortcutsToast() {
   toast(
-    "Scorciatoie: g+d Dashboard · g+l Lead · g+c Clienti · g+f Funnel · g+p Pagamenti · g+b Consulenze",
+    "Scorciatoie: g+d Dashboard · g+l Lead · g+c Clienti · g+f Funnel · g+p Pagamenti · g+b Consulenze · g+r Reel",
     { duration: 5000, icon: "⌨️" }
   );
 }

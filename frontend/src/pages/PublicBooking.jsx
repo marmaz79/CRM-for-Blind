@@ -30,11 +30,12 @@ export default function PublicBooking() {
     dt.setHours(h, m, 0, 0);
     setLoading(true);
     try {
-      await api.post("/bookings", {
-        name, email, phone, topic, message, scheduled_at: dt.toISOString(),
+      const r = await api.post("/bookings", {
+        name, email, phone, topic, message, scheduled_at: dt.toISOString(), origin_url: window.location.origin,
       });
+      toast.success("Richiesta salvata! Ti reindirizziamo al pagamento…");
+      if (r.data.checkout_url) { window.location.href = r.data.checkout_url; return; }
       setDone(true);
-      toast.success("Richiesta inviata!");
     } catch (e) {
       toast.error(formatApiError(e.response?.data?.detail));
     } finally { setLoading(false); }
@@ -68,8 +69,8 @@ export default function PublicBooking() {
             Prenota una consulenza.
           </h1>
           <p className="text-slate-400 mt-3 max-w-2xl">
-            Compila il modulo qui sotto: ti ricontatteremo entro 24h per confermare
-            data e orario. Modulo interamente accessibile via tastiera e screen reader.
+            Compila il modulo, completa il pagamento di €99 su Stripe e ricevi subito la conferma via email.
+            Modulo interamente accessibile via tastiera e screen reader.
           </p>
         </header>
 
@@ -132,12 +133,14 @@ export default function PublicBooking() {
                 ))}
               </div>
             </div>
-            <div className="pt-4 border-t border-slate-800 flex items-center gap-2 text-xs text-slate-400">
-              <ShieldCheck className="text-emerald-400" size={14} /> I tuoi dati sono trattati in modo sicuro.
+            <div className="pt-4 border-t border-slate-800 flex items-center justify-between gap-2 text-xs text-slate-400">
+              <span className="flex items-center gap-2"><ShieldCheck className="text-emerald-400" size={14} /> Pagamento sicuro con Stripe.</span>
+              <span data-testid="pb-price" className="font-display text-lg font-extrabold text-amber-400">€99</span>
             </div>
             <Button data-testid="pb-submit" type="submit" disabled={loading} className="w-full h-12 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-base gap-2">
-              <Check size={18} /> {loading ? "Invio…" : "Invia richiesta"}
+              <Check size={18} /> {loading ? "Invio…" : "Invia richiesta e paga"}
             </Button>
+            <p className="text-xs text-slate-500 text-center">Riceverai una mail di conferma all'indirizzo indicato.</p>
             <Link to="/login" className="block text-center text-xs text-slate-500 underline underline-offset-4">
               Sei un admin? Accedi
             </Link>
