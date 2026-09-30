@@ -83,7 +83,7 @@ export default function Landing() {
                 <Button
                   data-testid="landing-login-btn"
                   variant="outline"
-                  className="border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-100 gap-2"
+                  className="bg-transparent border-2 border-white hover:bg-white/10 text-white gap-2"
                 >
                   <LogIn size={16} /> Accedi
                 </Button>
@@ -91,7 +91,8 @@ export default function Landing() {
               <Link to="/register" className="hidden sm:inline-block">
                 <Button
                   data-testid="landing-signup-btn"
-                  className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold gap-2"
+                  variant="outline"
+                  className="bg-transparent border-2 border-white hover:bg-white/10 text-white font-bold gap-2"
                 >
                   Prova gratis <ArrowRight size={16} />
                 </Button>
@@ -139,7 +140,8 @@ export default function Landing() {
                 <Link to="/register">
                   <Button
                     data-testid="hero-cta"
-                    className="h-13 px-7 py-3.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-base gap-2 shadow-[0_0_40px_-8px_rgba(245,158,11,0.7)] hover:shadow-[0_0_56px_-6px_rgba(245,158,11,0.9)] hover:-translate-y-0.5 transition-[transform,box-shadow,background-color]"
+                    variant="outline"
+                    className="h-13 px-7 py-3.5 bg-transparent border-2 border-white hover:bg-white/10 text-white font-bold text-base gap-2 hover:-translate-y-0.5 transition-[transform,background-color]"
                   >
                     Inizia gratis <ArrowRight size={18} />
                   </Button>
@@ -148,7 +150,7 @@ export default function Landing() {
                   <Button
                     data-testid="hero-book"
                     variant="outline"
-                    className="h-13 px-7 py-3.5 border-slate-700 bg-slate-900/70 backdrop-blur hover:bg-slate-800 text-slate-100 gap-2 hover:-translate-y-0.5 transition-[transform,background-color]"
+                    className="h-13 px-7 py-3.5 bg-transparent border-2 border-white hover:bg-white/10 text-white gap-2 hover:-translate-y-0.5 transition-[transform,background-color]"
                   >
                     <PhoneCall size={16} /> Parla con noi
                   </Button>
@@ -315,12 +317,12 @@ export default function Landing() {
           </p>
           <div className="relative mt-6 flex flex-wrap justify-center gap-3">
             <Link to="/register">
-              <Button data-testid="cta-signup" className="h-12 px-6 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-base gap-2">
+              <Button data-testid="cta-signup" variant="outline" className="h-12 px-6 bg-transparent border-2 border-white hover:bg-white/10 text-white font-bold text-base gap-2">
                 Inizia gratis <ArrowRight size={18} />
               </Button>
             </Link>
             <Link to="/login">
-              <Button data-testid="cta-login" variant="outline" className="h-12 px-6 border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-100 gap-2">
+              <Button data-testid="cta-login" variant="outline" className="h-12 px-6 bg-transparent border-2 border-white hover:bg-white/10 text-white gap-2">
                 <LogIn size={16} /> Ho già un account
               </Button>
             </Link>
