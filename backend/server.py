@@ -904,6 +904,8 @@ async def reel_upload_chunk(upload_id: str = Form(...), index: int = Form(...), 
     if not up:
         raise HTTPException(404, "Upload non trovato")
     data = await chunk.read()
+    if len(data) > 8 * 1024 * 1024:
+        raise HTTPException(413, "Chunk troppo grande (max 8 MB)")
     (UPLOAD_DIR / upload_id / f"{index:06d}.part").write_bytes(data)
     return {"ok": True, "index": index, "size": len(data)}
 
