@@ -1,0 +1,373 @@
+{
+  "users": [
+    [
+      "marianomazoni@gmail.com",
+      {
+        "id": "admin-user-001",
+        "email": "marianomazoni@gmail.com",
+        "name": "Amministratore Nexus",
+        "password": "Mezzoman-79",
+        "role": "admin",
+        "created_at": "2026-10-02T17:42:42.591Z"
+      }
+    ],
+    [
+      "demo@nexuscrm.it",
+      {
+        "id": "demo-user-001",
+        "email": "demo@nexuscrm.it",
+        "name": "Marco Rossi (Demo)",
+        "password": "demo",
+        "role": "user",
+        "created_at": "2026-10-02T17:42:42.592Z"
+      }
+    ],
+    [
+      "admin@nexuscrm.it",
+      {
+        "id": "google_admin_nexuscrm_it",
+        "email": "admin@nexuscrm.it",
+        "name": "Nexus Admin",
+        "role": "admin",
+        "picture": "",
+        "created_at": "2026-10-02T19:28:02.158Z"
+      }
+    ]
+  ],
+  "customers": [
+    [
+      "cust-1",
+      {
+        "id": "cust-1",
+        "owner_id": "admin-user-001",
+        "name": "Rossi Impianti Srl",
+        "email": "info@rossiimpianti.it",
+        "phone": "+39 02 8912345",
+        "company": "Rossi Impianti Srl",
+        "address": "Via Dante 12, Milano",
+        "tags": [
+          "Impianti",
+          "B2B",
+          "VIP"
+        ],
+        "notes": "Cliente storico, interessato ad ampliamento contrattuale.",
+        "created_at": "2026-08-10T10:00:00.000Z",
+        "updated_at": "2026-09-12T14:30:00.000Z"
+      }
+    ],
+    [
+      "cust-2",
+      {
+        "id": "cust-2",
+        "owner_id": "admin-user-001",
+        "name": "Studio Legale Bianchi",
+        "email": "segreteria@studiobianchi.it",
+        "phone": "+39 06 6789123",
+        "company": "Studio Legale Bianchi & Associati",
+        "address": "Corso Vittorio Emanuele 45, Roma",
+        "tags": [
+          "Servizi",
+          "Legale"
+        ],
+        "notes": "Hanno richiesto digitalizzazione archivio.",
+        "created_at": "2026-08-25T11:20:00.000Z",
+        "updated_at": "2026-09-20T09:15:00.000Z"
+      }
+    ],
+    [
+      "cust-3",
+      {
+        "id": "cust-3",
+        "owner_id": "admin-user-001",
+        "name": "Verdi E-Commerce Lab",
+        "email": "contatto@verdiecom.com",
+        "phone": "+39 051 456789",
+        "company": "Verdi Digital Srl",
+        "address": "Via Indipendenza 8, Bologna",
+        "tags": [
+          "E-commerce",
+          "SaaS"
+        ],
+        "notes": "Integrazione funnel di vendita attiva.",
+        "created_at": "2026-09-01T08:00:00.000Z",
+        "updated_at": "2026-09-28T16:00:00.000Z"
+      }
+    ]
+  ],
+  "leads": [
+    [
+      "lead-1",
+      {
+        "id": "lead-1",
+        "owner_id": "admin-user-001",
+        "title": "Nuovo impianto fotovoltaico 50kW",
+        "customer_id": "cust-1",
+        "customer_name": "Rossi Impianti Srl",
+        "email": "info@rossiimpianti.it",
+        "phone": "+39 02 8912345",
+        "value": 14500,
+        "stage": "nuovo",
+        "source": "Sito Web",
+        "notes": "Inviata brochure iniziale.",
+        "created_at": "2026-09-15T09:00:00.000Z",
+        "updated_at": "2026-09-15T09:00:00.000Z"
+      }
+    ],
+    [
+      "lead-2",
+      {
+        "id": "lead-2",
+        "owner_id": "admin-user-001",
+        "title": "Software gestionale pratiche",
+        "customer_id": "cust-2",
+        "customer_name": "Studio Legale Bianchi",
+        "email": "segreteria@studiobianchi.it",
+        "phone": "+39 06 6789123",
+        "value": 8200,
+        "stage": "qualificato",
+        "source": "Referral",
+        "notes": "Budget confermato e requisiti definiti.",
+        "created_at": "2026-09-18T10:30:00.000Z",
+        "updated_at": "2026-09-20T11:00:00.000Z"
+      }
+    ],
+    [
+      "lead-3",
+      {
+        "id": "lead-3",
+        "owner_id": "admin-user-001",
+        "title": "Automazione funnel di conversione",
+        "customer_id": "cust-3",
+        "customer_name": "Verdi E-Commerce Lab",
+        "email": "contatto@verdiecom.com",
+        "phone": "+39 051 456789",
+        "value": 12000,
+        "stage": "in_trattativa",
+        "source": "Campagna Meta",
+        "notes": "Bozza contratto inviata, in attesa di firma.",
+        "created_at": "2026-09-05T14:00:00.000Z",
+        "updated_at": "2026-09-27T15:20:00.000Z"
+      }
+    ],
+    [
+      "lead-4",
+      {
+        "id": "lead-4",
+        "owner_id": "admin-user-001",
+        "title": "Consulenza strategica Q4",
+        "customer_id": "cust-1",
+        "customer_name": "Rossi Impianti Srl",
+        "email": "info@rossiimpianti.it",
+        "phone": "+39 02 8912345",
+        "value": 6500,
+        "stage": "vinto",
+        "source": "Cliente esistente",
+        "notes": "Accordo chiuso, acconto ricevuto!",
+        "created_at": "2026-09-02T16:00:00.000Z",
+        "updated_at": "2026-09-25T17:00:00.000Z"
+      }
+    ],
+    [
+      "lead-5",
+      {
+        "id": "lead-5",
+        "owner_id": "admin-user-001",
+        "title": "Restyling logo e brochure",
+        "customer_id": null,
+        "customer_name": "Startup Alpha",
+        "email": "alpha@startup.it",
+        "phone": "+39 333 1122334",
+        "value": 1800,
+        "stage": "perso",
+        "source": "Instagram",
+        "notes": "Progetto rimandato al prossimo anno.",
+        "created_at": "2026-08-15T12:00:00.000Z",
+        "updated_at": "2026-08-30T10:00:00.000Z"
+      }
+    ]
+  ],
+  "funnels": [
+    [
+      "funnel-1",
+      {
+        "id": "funnel-1",
+        "owner_id": "admin-user-001",
+        "name": "Lead Magnet & Consulenza Strategica",
+        "description": "Funnel ad alta conversione per l'acquisizione di lead qualificati B2B.",
+        "steps": [
+          {
+            "id": "step-1",
+            "title": "Landing Page & Opt-in",
+            "type": "optin",
+            "description": "Pagina con guida PDF gratuita e form di contatto rapido.",
+            "url": "/f/guida-b2b",
+            "visits": 1240,
+            "conversions": 320,
+            "sections": [
+              {
+                "id": "sec-1",
+                "type": "hero",
+                "title": "Scarica la Guida 2026 al CRM Accessibile",
+                "subtitle": "Aumenta la produttività del tuo team commerciale del 35%."
+              },
+              {
+                "id": "sec-2",
+                "type": "features",
+                "items": [
+                  "Design ad alto contrasto",
+                  "Pipeline Kanban fluida",
+                  "Integrazione pagamenti"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "step-2",
+            "title": "Prenotazione Call 1-to-1",
+            "type": "call",
+            "description": "Calendario pubblico per fissare l'audit commerciale.",
+            "url": "/f/prenota-audit",
+            "visits": 320,
+            "conversions": 84,
+            "sections": [
+              {
+                "id": "sec-3",
+                "type": "calendar",
+                "title": "Scegli data e orario per la tua consulenza"
+              }
+            ]
+          },
+          {
+            "id": "step-3",
+            "title": "Pagamento Acconto & Ringraziamento",
+            "type": "thankyou",
+            "description": "Conferma appuntamento con riepilogo e ricevuta fiscale.",
+            "url": "/f/grazie",
+            "visits": 84,
+            "conversions": 78,
+            "sections": [
+              {
+                "id": "sec-4",
+                "type": "summary",
+                "title": "Consulenza confermata! Ti abbiamo inviato una email."
+              }
+            ]
+          }
+        ],
+        "created_at": "2026-09-01T12:00:00.000Z",
+        "updated_at": "2026-09-28T18:00:00.000Z"
+      }
+    ]
+  ],
+  "notes": [
+    [
+      "note-1",
+      {
+        "id": "note-1",
+        "owner_id": "google_admin_nexuscrm_it",
+        "customer_id": "cust-1",
+        "lead_id": "lead-4",
+        "kind": "call",
+        "content": "Telefonata di allineamento: cliente molto soddisfatto delle tempistiche previste.",
+        "due_at": null,
+        "created_at": "2026-09-26T11:30:00.000Z"
+      }
+    ]
+  ],
+  "payments": [
+    [
+      "pay-1",
+      {
+        "id": "pay-1",
+        "owner_id": "admin-user-001",
+        "customer_id": "cust-1",
+        "customer_name": "Rossi Impianti Srl",
+        "lead_id": "lead-4",
+        "description": "Acconto Consulenza Strategica Q4",
+        "amount": 3250,
+        "currency": "EUR",
+        "status": "paid",
+        "method": "Bonifico Bancario",
+        "paid_at": "2026-09-26T10:00:00.000Z",
+        "created_at": "2026-09-25T17:00:00.000Z",
+        "updated_at": "2026-09-26T10:00:00.000Z"
+      }
+    ],
+    [
+      "pay-2",
+      {
+        "id": "pay-2",
+        "owner_id": "admin-user-001",
+        "customer_id": "cust-2",
+        "customer_name": "Studio Legale Bianchi",
+        "lead_id": "lead-2",
+        "description": "Setup Software & Licenza Annuale",
+        "amount": 4100,
+        "currency": "EUR",
+        "status": "pending",
+        "method": "Stripe",
+        "due_at": "2026-10-15T00:00:00.000Z",
+        "created_at": "2026-09-28T11:00:00.000Z",
+        "updated_at": "2026-09-28T11:00:00.000Z"
+      }
+    ]
+  ],
+  "bookings": [
+    [
+      "book-1",
+      {
+        "id": "book-1",
+        "name": "Dott. Stefano Moretti",
+        "email": "s.moretti@morettigroup.it",
+        "phone": "+39 340 9876543",
+        "topic": "Audit architettura CRM e funnel vendite",
+        "scheduled_at": "2026-10-08T15:00:00.000Z",
+        "message": "Vorremmo valutare il passaggio dal vecchio gestionale.",
+        "status": "confirmed",
+        "payment_status": "paid",
+        "price": 99,
+        "paid_at": "2026-09-30T14:20:00.000Z",
+        "created_at": "2026-09-30T14:00:00.000Z"
+      }
+    ],
+    [
+      "book-2",
+      {
+        "id": "book-2",
+        "name": "Elena Ferri",
+        "email": "elena.ferri@brandagency.com",
+        "phone": "+39 347 1234567",
+        "topic": "Consulenza marketing e automazione reel",
+        "scheduled_at": "2026-10-12T10:30:00.000Z",
+        "message": "Pianificazione calendario social Q4.",
+        "status": "pending",
+        "payment_status": "pending",
+        "price": 99,
+        "created_at": "2026-10-01T09:30:00.000Z"
+      }
+    ]
+  ],
+  "reels": [
+    [
+      "reel-1",
+      {
+        "id": "reel-1",
+        "owner_id": "admin-user-001",
+        "title": "Come raddoppiare le conversioni con i funnel accessibili",
+        "caption": "3 consigli pratici per migliorare l'esperienza utente e chiudere più lead senza attrito. #CRM #B2B #Vendite",
+        "platforms": [
+          "instagram",
+          "linkedin",
+          "tiktok"
+        ],
+        "status": "pubblicato",
+        "scheduled_at": "2026-09-25T18:00:00.000Z",
+        "published_at": "2026-09-25T18:00:00.000Z",
+        "original_filename": "reel_conversioni.mp4",
+        "created_at": "2026-09-24T12:00:00.000Z",
+        "updated_at": "2026-09-25T18:00:00.000Z"
+      }
+    ]
+  ],
+  "saved_at": "2026-10-02T19:28:02.158Z"
+}

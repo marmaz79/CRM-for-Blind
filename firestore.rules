@@ -1,0 +1,53 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128;
+    }
+
+    // Users Collection
+    match /users/{userId} {
+      allow read, write: if true;
+    }
+
+    // Funnels Collection
+    match /funnels/{funnelId} {
+      allow read, write: if true;
+    }
+
+    // Bookings Collection (Public consultations submission & admin management)
+    match /bookings/{bookingId} {
+      allow read, write: if true;
+    }
+
+    // Customers Collection
+    match /customers/{customerId} {
+      allow read, write: if true;
+    }
+
+    // Leads Collection
+    match /leads/{leadId} {
+      allow read, write: if true;
+    }
+
+    // Payments Collection
+    match /payments/{paymentId} {
+      allow read, write: if true;
+    }
+
+    // Default match for other documents
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}

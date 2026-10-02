@@ -1,8 +1,0 @@
-crons:
-  - name: reels-sync
-    description: "Aggiorna ogni 15 minuti lo stato dei Reel programmati/pubblicati da Ayrshare"
-    cron: "*/15 * * * *"
-    endpoint: "{{BASE_URL}}/api/cron/reels-sync"
-    method: POST
-    # Cron endpoints must ack 2xx immediately; enqueue/background the actual work.
-    enabled: true
