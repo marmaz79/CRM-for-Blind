@@ -73,7 +73,7 @@ export default function Reels() {
   const counts = useMemo(() => reels.reduce((a, r) => ({ ...a, [r.status]: (a[r.status] || 0) + 1 }), {}), [reels]);
 
   return (
-    <div data-testid="reels-page" className="space-y-6">
+    <div data-testid="reels-page" className="space-y-6 w-full max-w-7xl mx-auto">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-xs uppercase tracking-[0.3em] text-amber-500 font-semibold">Social</p>

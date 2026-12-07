@@ -17,6 +17,9 @@ import AuthCallback from "@/pages/AuthCallback";
 import PaymentResult from "@/pages/PaymentResult";
 import BookingPay from "@/pages/BookingPay";
 import Reels from "@/pages/Reels";
+import EmailMarketing from "@/pages/EmailMarketing";
+import GoogleAccountChooser from "@/pages/GoogleAccountChooser";
+import ShortcutsGuide from "@/pages/ShortcutsGuide";
 
 // Stable at module scope so <Toaster /> doesn't re-render on every parent render.
 const TOASTER_TOAST_OPTIONS = {
@@ -60,8 +63,10 @@ function AppRouter() {
   return (
     <Routes>
       <Route path="/" element={<Landing />} />
-      <Route path="/login" element={<GuestOnly><Login /></GuestOnly>} />
-      <Route path="/register" element={<GuestOnly><Register /></GuestOnly>} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/login/google" element={<GoogleAccountChooser />} />
+      <Route path="/auth/google" element={<GoogleAccountChooser />} />
+      <Route path="/register" element={<Register />} />
       <Route path="/prenota" element={<PublicBooking />} />
       <Route path="/prenota/paga/:id" element={<BookingPay />} />
       <Route path="/payment/success" element={<PaymentResult />} />
@@ -76,10 +81,12 @@ function AppRouter() {
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/clienti" element={<Customers />} />
         <Route path="/lead" element={<Leads />} />
+        <Route path="/email-marketing" element={<EmailMarketing />} />
         <Route path="/funnel" element={<FunnelBuilder />} />
         <Route path="/pagamenti" element={<Payments />} />
         <Route path="/prenotazioni" element={<Bookings />} />
         <Route path="/reel" element={<Reels />} />
+        <Route path="/scorciatoie" element={<ShortcutsGuide />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

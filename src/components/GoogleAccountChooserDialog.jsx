@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   Dialog,
   DialogContent,
@@ -14,6 +15,7 @@ import { toast } from "sonner";
 import { UserPlus, ArrowRight, ShieldCheck, ExternalLink, Loader2 } from "lucide-react";
 
 export default function GoogleAccountChooserDialog({ open, onOpenChange }) {
+  const navigate = useNavigate();
   const { loginWithGoogle, loginWithGoogleAccount } = useAuth();
   const [loading, setLoading] = useState(false);
   const [showCustomInput, setShowCustomInput] = useState(false);
@@ -46,6 +48,7 @@ export default function GoogleAccountChooserDialog({ open, onOpenChange }) {
       if (res.ok) {
         toast.success(`Accesso effettuato come ${acc.name} (${acc.email})`);
         onOpenChange(false);
+        navigate("/dashboard", { replace: true });
       } else {
         setPopupError(res.error || "Impossibile completare l'accesso con questo account.");
       }
@@ -71,6 +74,7 @@ export default function GoogleAccountChooserDialog({ open, onOpenChange }) {
       if (res?.ok) {
         toast.success("Accesso effettuato con Google!");
         onOpenChange(false);
+        navigate("/dashboard", { replace: true });
       } else if (res?.error) {
         setPopupError(res.error);
       }

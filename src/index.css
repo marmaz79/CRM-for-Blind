@@ -9,7 +9,7 @@
 html,
 body {
     background-color: #090d16;
-    color: #f8fafc;
+    color: #000000;
     font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
         sans-serif;
     -webkit-font-smoothing: antialiased;
@@ -29,6 +29,12 @@ body {
 
 code {
     font-family: "Fira Code", Menlo, Monaco, Consolas, monospace;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #000000 !important;
+    opacity: 0.75 !important;
 }
 
 @layer base {
@@ -90,7 +96,7 @@ code {
 .high-contrast body,
 .high-contrast html {
     background-color: #000000 !important;
-    color: #ffffff !important;
+    color: #000000 !important;
 }
 .high-contrast .surface,
 .high-contrast .bg-slate-900,
@@ -101,7 +107,7 @@ code {
 .high-contrast .text-slate-300,
 .high-contrast .text-slate-400,
 .high-contrast .text-muted-foreground {
-    color: #ffffff !important;
+    color: #000000 !important;
 }
 
 /* Kanban / funnel drag states */
@@ -153,36 +159,35 @@ code {
 }
 
 /* ============================================================
-   MONOCHROME WHITE OVERRIDE
-   Testo, icone e bordi in bianco su tutto il progetto.
-   Gli sfondi restano invariati per garantire leggibilità.
+   MONOCHROME BLACK TEXT OVERRIDE
+   Tutti i testi in nero su tutto il progetto.
    ============================================================ */
 
-/* CSS variables — foreground and borders to white */
+/* CSS variables — foreground to black */
 :root,
 .dark {
-    --foreground: 0 0% 100%;
-    --card-foreground: 0 0% 100%;
-    --popover-foreground: 0 0% 100%;
-    --primary-foreground: 0 0% 100%;
-    --secondary-foreground: 0 0% 100%;
-    --muted-foreground: 0 0% 100%;
-    --accent-foreground: 0 0% 100%;
-    --destructive-foreground: 0 0% 100%;
+    --foreground: 0 0% 0%;
+    --card-foreground: 0 0% 0%;
+    --popover-foreground: 0 0% 0%;
+    --primary-foreground: 0 0% 0%;
+    --secondary-foreground: 0 0% 0%;
+    --muted-foreground: 0 0% 0%;
+    --accent-foreground: 0 0% 0%;
+    --destructive-foreground: 0 0% 0%;
 }
 
-/* Force every element's text color to white. Borders keep their own colors. */
+/* Force every element's text color to black. */
 html,
 body,
 *,
 *::before,
 *::after {
-    color: #ffffff !important;
+    color: #000000 !important;
 }
 
-/* Lucide/SVG icons inherit currentColor -> white */
+/* Lucide/SVG icons inherit currentColor -> black */
 svg {
-    color: #ffffff !important;
+    color: #000000 !important;
 }
 svg [stroke]:not([stroke="none"]) {
     stroke: currentColor !important;
@@ -191,23 +196,23 @@ svg [fill]:not([fill="none"]):not([fill="transparent"]) {
     fill: currentColor !important;
 }
 
-/* Placeholders remain visible but softer than pure white */
+/* Placeholders in black */
 ::placeholder {
-    color: rgba(255, 255, 255, 0.55) !important;
+    color: rgba(0, 0, 0, 0.7) !important;
     opacity: 1 !important;
 }
 
-/* Keep interactive underlines / decorations white too */
+/* Keep interactive underlines / decorations black too */
 a,
 a:hover,
 a:focus {
-    text-decoration-color: #ffffff !important;
+    text-decoration-color: #000000 !important;
 }
 
-/* Selection color: white text on a subtle white overlay */
+/* Selection color */
 ::selection {
-    color: #ffffff !important;
-    background: rgba(255, 255, 255, 0.25);
+    color: #000000 !important;
+    background: rgba(255, 255, 255, 0.35);
 }
 
 /* Focus ring stays amber for WCAG compliance (ring != border-color) */
@@ -363,3 +368,212 @@ a:focus {
     mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 100%);
     -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 100%);
 }
+
+/* ============================================================
+   VERSIONE MIN 780PX — CENTRATURA CONTENUTI
+   ============================================================ */
+@media (min-width: 780px) {
+    /* Centratura contenitori principali del layout e delle pagine */
+    main,
+    [role="main"],
+    #main,
+    .layout-content-wrapper,
+    .content-center-780,
+    .max-w-7xl,
+    .max-w-6xl,
+    .max-w-5xl,
+    .max-w-4xl,
+    .max-w-3xl,
+    .max-w-2xl,
+    .max-w-xl,
+    .max-w-lg,
+    .max-w-md {
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    .layout-content-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+    }
+
+    /* Allineamento e centratura blocchi informativi e sezioni */
+    .section-center-780 {
+        text-align: center;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    /* Form e card centrali su tablet e desktop */
+    .form-wrapper-780 {
+        margin-left: auto !important;
+        margin-right: auto !important;
+        display: flex;
+        justify-content: center;
+    }
+}
+
+/* ============================================================
+   RINASCITA CIECA — EDITORIAL BOOK LANDING AESTHETIC
+   Contrasto WCAG AAA (>10.5:1) su blu notte profondo #091523
+   ============================================================ */
+.font-serif-cover {
+    font-family: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+}
+
+.font-serif-editorial {
+    font-family: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+}
+
+.rinascita-page {
+    background-color: #08121e;
+}
+
+.hero-rinascita {
+    background-color: #091523;
+    background-image:
+        radial-gradient(ellipse 52% 58% at 74% 52%, rgba(108, 146, 182, 0.22) 0%, rgba(28, 52, 78, 0.14) 42%, transparent 72%),
+        radial-gradient(ellipse 46% 42% at 14% 92%, rgba(223, 196, 146, 0.08) 0%, transparent 65%),
+        linear-gradient(180deg, #081320 0%, #0b1827 52%, #09121e 100%);
+}
+
+.rinascita-page .hero-ivory,
+.hero-rinascita .hero-ivory {
+    color: #000000 !important;
+}
+
+.rinascita-page .hero-gold,
+.hero-rinascita .hero-gold {
+    color: #000000 !important;
+}
+
+.rinascita-page .hero-body,
+.hero-rinascita .hero-body {
+    color: #000000 !important;
+}
+
+.rinascita-page .hero-muted,
+.hero-rinascita .hero-muted {
+    color: #000000 !important;
+}
+
+.rinascita-page .hero-rule,
+.hero-rinascita .hero-rule {
+    background: linear-gradient(90deg, transparent 0%, rgba(229, 204, 155, 0.65) 100%);
+}
+
+.rinascita-page .hero-rule-right,
+.hero-rinascita .hero-rule-right {
+    background: linear-gradient(90deg, rgba(229, 204, 155, 0.65) 0%, transparent 100%);
+}
+
+.rinascita-page svg.hero-arcs-svg,
+.hero-rinascita svg.hero-arcs-svg {
+    color: rgba(229, 204, 155, 0.36) !important;
+}
+
+.rinascita-page svg.hero-arcs-svg path,
+.hero-rinascita svg.hero-arcs-svg path {
+    stroke: rgba(229, 204, 155, 0.36) !important;
+    fill: none !important;
+}
+
+.rinascita-page .hero-gold-icon,
+.rinascita-page .hero-gold-icon svg {
+    color: #000000 !important;
+}
+
+.rinascita-page .hero-cta-primary,
+.hero-rinascita .hero-cta-primary {
+    background-color: #e5cc9b !important;
+    border-color: #e5cc9b !important;
+    color: #000000 !important;
+}
+
+.rinascita-page .hero-cta-primary:hover,
+.hero-rinascita .hero-cta-primary:hover {
+    background-color: #f2dfb6 !important;
+    border-color: #f2dfb6 !important;
+}
+
+.rinascita-page .hero-cta-primary,
+.rinascita-page .hero-cta-primary *,
+.rinascita-page .hero-cta-primary svg,
+.hero-rinascita .hero-cta-primary,
+.hero-rinascita .hero-cta-primary *,
+.hero-rinascita .hero-cta-primary svg {
+    color: #000000 !important;
+}
+
+.rinascita-page .hero-cta-secondary,
+.hero-rinascita .hero-cta-secondary {
+    background-color: rgba(9, 21, 35, 0.6) !important;
+    border-color: rgba(229, 204, 155, 0.72) !important;
+    color: #000000 !important;
+}
+
+.rinascita-page .hero-cta-secondary:hover,
+.hero-rinascita .hero-cta-secondary:hover {
+    background-color: rgba(229, 204, 155, 0.14) !important;
+    border-color: #e5cc9b !important;
+}
+
+.rinascita-page .hero-cta-secondary svg,
+.hero-rinascita .hero-cta-secondary svg {
+    color: #000000 !important;
+}
+
+.rinascita-page .chapter-tab-active {
+    background-color: rgba(229, 204, 155, 0.14) !important;
+    border-color: #e5cc9b !important;
+}
+
+.rinascita-page .chapter-tab-active .chapter-num {
+    color: #000000 !important;
+}
+
+/* Portrait + Lighthouse + Golden Arcs exact crop from wraparound cover (3803x2775) */
+.hero-cover-portrait-frame {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    aspect-ratio: 1165 / 1000;
+    overflow: hidden;
+    -webkit-mask-image: radial-gradient(ellipse 49% 47% at 50% 51%, #000 66%, rgba(0, 0, 0, 0.75) 80%, transparent 99%);
+    mask-image: radial-gradient(ellipse 49% 47% at 50% 51%, #000 66%, rgba(0, 0, 0, 0.75) 80%, transparent 99%);
+}
+
+.hero-cover-portrait-img {
+    position: absolute;
+    width: 267.38%;
+    max-width: none !important;
+    height: auto;
+    left: -151.87%;
+    top: -80.91%;
+    user-select: none;
+    pointer-events: none;
+}
+
+/* High contrast mode compatibility */
+.high-contrast .rinascita-page,
+.high-contrast .hero-rinascita {
+    background: #000000 !important;
+}
+
+.high-contrast .rinascita-page .hero-ivory,
+.high-contrast .rinascita-page .hero-body,
+.high-contrast .rinascita-page .hero-muted,
+.high-contrast .hero-rinascita .hero-ivory,
+.high-contrast .hero-rinascita .hero-body,
+.high-contrast .hero-rinascita .hero-muted {
+    color: #000000 !important;
+}
+
+.high-contrast .rinascita-page .hero-gold,
+.high-contrast .hero-rinascita .hero-gold {
+    color: #000000 !important;
+}
+
+

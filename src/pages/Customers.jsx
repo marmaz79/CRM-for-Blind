@@ -74,7 +74,7 @@ export default function Customers() {
   };
 
   return (
-    <div data-testid="customers-page" className="space-y-6">
+    <div data-testid="customers-page" className="space-y-6 w-full max-w-7xl mx-auto">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-xs uppercase tracking-[0.3em] text-amber-500 font-semibold">Rubrica</p>

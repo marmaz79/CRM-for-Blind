@@ -105,7 +105,7 @@ export default function Payments() {
   const filtered = filter === "all" ? items : items.filter((p) => p.status === filter);
 
   return (
-    <div data-testid="payments-page" className="space-y-6">
+    <div data-testid="payments-page" className="space-y-6 w-full max-w-7xl mx-auto">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-xs uppercase tracking-[0.3em] text-amber-500 font-semibold">Fatturazione</p>

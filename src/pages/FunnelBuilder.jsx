@@ -240,7 +240,7 @@ export default function FunnelBuilder() {
   const active = steps[activeIdx];
 
   return (
-    <div data-testid="funnel-page" className="space-y-5">
+    <div data-testid="funnel-page" className="space-y-5 w-full max-w-7xl mx-auto">
       <div aria-live="polite" className="sr-only">{live}</div>
 
       {/* Top toolbar */}

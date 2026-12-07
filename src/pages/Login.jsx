@@ -1,39 +1,41 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { LogIn, Lock, Mail, ShieldCheck } from "lucide-react";
-import GoogleAccountChooserDialog from "@/components/GoogleAccountChooserDialog";
+import { LogIn, Lock, Mail, ShieldCheck, Sparkles } from "lucide-react";
 
 export default function Login() {
-  const { login, error, refresh } = useAuth();
+  const navigate = useNavigate();
+  const { login, loginWithGoogle, error } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
-  const [isGoogleChooserOpen, setIsGoogleChooserOpen] = useState(false);
+  const [googleLoading, setGoogleLoading] = useState(false);
 
   const submit = async (e) => {
     e.preventDefault();
     setLoading(true);
     const ok = await login(email, password);
     setLoading(false);
-    if (ok) toast.success("Accesso effettuato. Benvenuto!");
+    if (ok) {
+      toast.success("Accesso effettuato. Benvenuto!");
+      navigate("/dashboard", { replace: true });
+    }
   };
 
-  const handleQuickLogin = async (quickEmail, quickPassword) => {
-    setEmail(quickEmail);
-    setPassword(quickPassword);
-    setLoading(true);
-    const ok = await login(quickEmail, quickPassword);
-    setLoading(false);
-    if (ok) toast.success("Accesso effettuato!");
-  };
-
-  const handleGoogleLogin = () => {
-    setIsGoogleChooserOpen(true);
+  const handleGoogleLogin = async () => {
+    setGoogleLoading(true);
+    const res = await loginWithGoogle();
+    setGoogleLoading(false);
+    if (res?.ok) {
+      toast.success("Accesso effettuato con Google!");
+      navigate("/dashboard", { replace: true });
+    } else if (res?.error) {
+      toast.error(res.error, { duration: 6000 });
+    }
   };
 
   return (
@@ -45,9 +47,9 @@ export default function Login() {
       >
         ← Torna alla home
       </Link>
-      <div className="relative z-10 min-h-screen grid lg:grid-cols-2">
+      <div className="relative z-10 min-h-screen grid md:grid-cols-2 max-w-7xl mx-auto">
         <aside
-          className="hidden lg:flex flex-col justify-between p-12 border-r-2 border-slate-800 bg-gradient-to-br from-slate-900 via-slate-950 to-slate-900"
+          className="hidden md:flex flex-col justify-between p-8 lg:p-12 border-r-2 border-slate-800 bg-gradient-to-br from-slate-900 via-slate-950 to-slate-900"
           aria-hidden="true"
         >
           <div>
@@ -85,7 +87,7 @@ export default function Login() {
 
         <div className="flex items-center justify-center p-6 lg:p-12">
           <div className="w-full max-w-md">
-            <div className="mb-8 lg:hidden text-center">
+            <div className="mb-8 md:hidden text-center">
               <p className="font-display text-xs uppercase tracking-[0.4em] text-amber-500">
                 Nexus
               </p>
@@ -119,7 +121,7 @@ export default function Login() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="tu@azienda.it"
-                      className="pl-10 bg-slate-950 border-slate-700 text-slate-100"
+                      className="pl-10 bg-slate-950 border border-white text-slate-100 placeholder:text-white placeholder:text-opacity-90 focus-visible:ring-white focus-visible:border-white"
                     />
                   </div>
                 </div>
@@ -141,7 +143,7 @@ export default function Login() {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="La tua password"
-                      className="pl-10 bg-slate-950 border-slate-700 text-slate-100"
+                      className="pl-10 bg-slate-950 border border-white text-slate-100 placeholder:text-white placeholder:text-opacity-90 focus-visible:ring-white focus-visible:border-white"
                     />
                   </div>
                 </div>
@@ -181,7 +183,7 @@ export default function Login() {
                 <Button
                   type="button"
                   variant="outline"
-                  disabled={loading}
+                  disabled={loading || googleLoading}
                   data-testid="google-login-btn"
                   onClick={handleGoogleLogin}
                   className="w-full h-11 bg-transparent border-2 border-white text-white hover:bg-white/10 font-bold gap-2 transition-colors"
@@ -189,29 +191,8 @@ export default function Login() {
                   <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
                     <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.6 3.8-5.5 3.8-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.8 1.4l2.6-2.5C16.9 3.5 14.7 2.5 12 2.5 6.8 2.5 2.5 6.8 2.5 12S6.8 21.5 12 21.5c6.9 0 9.6-4.8 9.6-8.6 0-.6-.1-1-.1-1.5H12z"/>
                   </svg>
-                  Continua con Google
+                  {googleLoading ? "Connessione a Google…" : "Continua con Google"}
                 </Button>
-
-                <div className="grid grid-cols-2 gap-2 mt-4">
-                  <Button
-                    type="button"
-                    variant="outline"
-                    disabled={loading}
-                    onClick={() => handleQuickLogin("demo@nexuscrm.it", "demo")}
-                    className="border-amber-500/40 text-amber-400 hover:bg-amber-500/10 text-xs h-10 font-semibold"
-                  >
-                    ⚡ Accedi come Demo
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    disabled={loading}
-                    onClick={() => handleQuickLogin("admin@nexuscrm.it", "adminpassword")}
-                    className="border-sky-500/40 text-sky-400 hover:bg-sky-500/10 text-xs h-10 font-semibold"
-                  >
-                    👑 Accedi come Admin
-                  </Button>
-                </div>
               </form>
 
               <p className="text-sm text-slate-400 mt-6 text-center">
@@ -228,11 +209,6 @@ export default function Login() {
           </div>
         </div>
       </div>
-
-      <GoogleAccountChooserDialog
-        open={isGoogleChooserOpen}
-        onOpenChange={setIsGoogleChooserOpen}
-      />
     </div>
   );
 }

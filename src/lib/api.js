@@ -12,6 +12,28 @@ export const api = axios.create({
   headers: { "Content-Type": "application/json" },
 });
 
+api.interceptors.request.use((config) => {
+  if (typeof window !== "undefined" && window.localStorage) {
+    const token = localStorage.getItem("nexus_token");
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+  }
+  return config;
+});
+
+api.interceptors.response.use(
+  (response) => {
+    if (response?.data?.access_token && typeof window !== "undefined" && window.localStorage) {
+      localStorage.setItem("nexus_token", response.data.access_token);
+    }
+    return response;
+  },
+  (error) => {
+    return Promise.reject(error);
+  }
+);
+
 export function formatApiError(detail) {
   if (detail == null) return "Qualcosa è andato storto. Riprova.";
   if (typeof detail === "string") return detail;

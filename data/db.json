@@ -1,261 +1,228 @@
 {
   "users": [
     [
-      "marianomazoni@gmail.com",
+      "mazonimariano79@gmail.com",
       {
-        "id": "admin-user-001",
-        "email": "marianomazoni@gmail.com",
-        "name": "Amministratore Nexus",
+        "id": "KorhPmPb2EWOQ6aWgjSgdchzveB3",
+        "email": "mazonimariano79@gmail.com",
+        "name": "Mariano Mazoni",
         "password": "Mezzoman-79",
         "role": "admin",
+        "picture": "",
         "created_at": "2026-10-02T17:42:42.591Z"
       }
     ],
     [
-      "demo@nexuscrm.it",
+      "marianomazoni@gmail.com",
       {
-        "id": "demo-user-001",
-        "email": "demo@nexuscrm.it",
-        "name": "Marco Rossi (Demo)",
-        "password": "demo",
-        "role": "user",
-        "created_at": "2026-10-02T17:42:42.592Z"
-      }
-    ],
-    [
-      "admin@nexuscrm.it",
-      {
-        "id": "google_admin_nexuscrm_it",
-        "email": "admin@nexuscrm.it",
-        "name": "Nexus Admin",
+        "id": "usr_mariano",
+        "email": "marianomazoni@gmail.com",
+        "name": "Mariano Mazoni",
+        "password": "Mezzoman-79",
         "role": "admin",
         "picture": "",
-        "created_at": "2026-10-02T19:28:02.158Z"
+        "created_at": "2026-10-02T17:42:42.591Z"
       }
     ]
   ],
   "customers": [
     [
-      "cust-1",
+      "cust-omnia",
       {
-        "id": "cust-1",
-        "owner_id": "admin-user-001",
-        "name": "Rossi Impianti Srl",
-        "email": "info@rossiimpianti.it",
-        "phone": "+39 02 8912345",
-        "company": "Rossi Impianti Srl",
-        "address": "Via Dante 12, Milano",
+        "id": "cust-omnia",
+        "owner_id": "KorhPmPb2EWOQ6aWgjSgdchzveB3",
+        "name": "Omnia Tech Solutions Srl",
+        "email": "r.galli@omniatech.it",
+        "phone": "+39 02 8765432",
+        "company": "Omnia Tech Solutions Srl",
+        "address": "Via della Moscova 18, Milano",
         "tags": [
-          "Impianti",
-          "B2B",
-          "VIP"
+          "Enterprise",
+          "Accessibilità",
+          "WCAG AAA",
+          "B2B"
         ],
-        "notes": "Cliente storico, interessato ad ampliamento contrattuale.",
-        "created_at": "2026-08-10T10:00:00.000Z",
-        "updated_at": "2026-09-12T14:30:00.000Z"
+        "notes": "Contratto di consulenza per adeguamento CRM agli standard di accessibilità e automazione pipeline commerciale.",
+        "created_at": "2026-09-10T09:00:00.000Z",
+        "updated_at": "2026-10-01T14:30:00.000Z"
       }
     ],
     [
-      "cust-2",
+      "cust-nexis",
       {
-        "id": "cust-2",
-        "owner_id": "admin-user-001",
-        "name": "Studio Legale Bianchi",
-        "email": "segreteria@studiobianchi.it",
-        "phone": "+39 06 6789123",
-        "company": "Studio Legale Bianchi & Associati",
-        "address": "Corso Vittorio Emanuele 45, Roma",
+        "id": "cust-nexis",
+        "owner_id": "KorhPmPb2EWOQ6aWgjSgdchzveB3",
+        "name": "Nexis Consulting Group",
+        "email": "f.moretti@nexisgroup.eu",
+        "phone": "+39 06 4567890",
+        "company": "Nexis Consulting Group SpA",
+        "address": "Piazza di Spagna 35, Roma",
         "tags": [
-          "Servizi",
-          "Legale"
+          "Consulenza",
+          "Direzionale",
+          "Funnel"
         ],
-        "notes": "Hanno richiesto digitalizzazione archivio.",
-        "created_at": "2026-08-25T11:20:00.000Z",
-        "updated_at": "2026-09-20T09:15:00.000Z"
+        "notes": "Riorganizzazione processi di vendita e formazione commerciale sul nuovo portale funnel.",
+        "created_at": "2026-09-15T11:00:00.000Z",
+        "updated_at": "2026-10-03T16:20:00.000Z"
       }
     ],
     [
-      "cust-3",
+      "cust-aura",
       {
-        "id": "cust-3",
-        "owner_id": "admin-user-001",
-        "name": "Verdi E-Commerce Lab",
-        "email": "contatto@verdiecom.com",
-        "phone": "+39 051 456789",
-        "company": "Verdi Digital Srl",
-        "address": "Via Indipendenza 8, Bologna",
+        "id": "cust-aura",
+        "owner_id": "KorhPmPb2EWOQ6aWgjSgdchzveB3",
+        "name": "Aura Digital Health SpA",
+        "email": "v.serra@auradigital.it",
+        "phone": "+39 051 345678",
+        "company": "Aura Digital Health SpA",
+        "address": "Via Indipendenza 42, Bologna",
         "tags": [
-          "E-commerce",
-          "SaaS"
+          "Healthcare",
+          "SaaS",
+          "Integrazione API"
         ],
-        "notes": "Integrazione funnel di vendita attiva.",
-        "created_at": "2026-09-01T08:00:00.000Z",
-        "updated_at": "2026-09-28T16:00:00.000Z"
+        "notes": "Integrazione del sistema di prenotazione consulenze mediche e follow-up automatico dei lead.",
+        "created_at": "2026-09-22T08:30:00.000Z",
+        "updated_at": "2026-10-04T10:15:00.000Z"
       }
     ]
   ],
   "leads": [
     [
-      "lead-1",
+      "lead-audit-crm",
       {
-        "id": "lead-1",
-        "owner_id": "admin-user-001",
-        "title": "Nuovo impianto fotovoltaico 50kW",
-        "customer_id": "cust-1",
-        "customer_name": "Rossi Impianti Srl",
-        "email": "info@rossiimpianti.it",
-        "phone": "+39 02 8912345",
-        "value": 14500,
-        "stage": "nuovo",
-        "source": "Sito Web",
-        "notes": "Inviata brochure iniziale.",
-        "created_at": "2026-09-15T09:00:00.000Z",
-        "updated_at": "2026-09-15T09:00:00.000Z"
-      }
-    ],
-    [
-      "lead-2",
-      {
-        "id": "lead-2",
-        "owner_id": "admin-user-001",
-        "title": "Software gestionale pratiche",
-        "customer_id": "cust-2",
-        "customer_name": "Studio Legale Bianchi",
-        "email": "segreteria@studiobianchi.it",
-        "phone": "+39 06 6789123",
-        "value": 8200,
-        "stage": "qualificato",
-        "source": "Referral",
-        "notes": "Budget confermato e requisiti definiti.",
-        "created_at": "2026-09-18T10:30:00.000Z",
-        "updated_at": "2026-09-20T11:00:00.000Z"
-      }
-    ],
-    [
-      "lead-3",
-      {
-        "id": "lead-3",
-        "owner_id": "admin-user-001",
-        "title": "Automazione funnel di conversione",
-        "customer_id": "cust-3",
-        "customer_name": "Verdi E-Commerce Lab",
-        "email": "contatto@verdiecom.com",
-        "phone": "+39 051 456789",
-        "value": 12000,
+        "id": "lead-audit-crm",
+        "owner_id": "KorhPmPb2EWOQ6aWgjSgdchzveB3",
+        "title": "Audit Architettura CRM e Pipeline B2B",
+        "customer_id": "cust-nexis",
+        "customer_name": "Nexis Consulting Group",
+        "email": "f.moretti@nexisgroup.eu",
+        "phone": "+39 06 4567890",
+        "value": 4500,
         "stage": "in_trattativa",
-        "source": "Campagna Meta",
-        "notes": "Bozza contratto inviata, in attesa di firma.",
-        "created_at": "2026-09-05T14:00:00.000Z",
-        "updated_at": "2026-09-27T15:20:00.000Z"
+        "source": "Consulenza Diretta",
+        "notes": "Bozza accordo per analisi architettura dati e workflow operativi; approvazione budget in corso.",
+        "created_at": "2026-09-20T10:00:00.000Z",
+        "updated_at": "2026-10-04T15:00:00.000Z"
       }
     ],
     [
-      "lead-4",
+      "lead-wcag-aaa",
       {
-        "id": "lead-4",
-        "owner_id": "admin-user-001",
-        "title": "Consulenza strategica Q4",
-        "customer_id": "cust-1",
-        "customer_name": "Rossi Impianti Srl",
-        "email": "info@rossiimpianti.it",
-        "phone": "+39 02 8912345",
-        "value": 6500,
+        "id": "lead-wcag-aaa",
+        "owner_id": "KorhPmPb2EWOQ6aWgjSgdchzveB3",
+        "title": "Adeguamento Accessibilità Web & Funnel WCAG AAA",
+        "customer_id": "cust-omnia",
+        "customer_name": "Omnia Tech Solutions Srl",
+        "email": "r.galli@omniatech.it",
+        "phone": "+39 02 8765432",
+        "value": 6800,
+        "stage": "qualificato",
+        "source": "Sito Web",
+        "notes": "Richiesta validazione contrasto cromatico, navigazione screen reader e pipeline per operatori non vedenti.",
+        "created_at": "2026-09-25T14:30:00.000Z",
+        "updated_at": "2026-10-02T11:45:00.000Z"
+      }
+    ],
+    [
+      "lead-followup-auto",
+      {
+        "id": "lead-followup-auto",
+        "owner_id": "KorhPmPb2EWOQ6aWgjSgdchzveB3",
+        "title": "Integrazione Automazioni Follow-up & Gestione Lead",
+        "customer_id": "cust-aura",
+        "customer_name": "Aura Digital Health SpA",
+        "email": "v.serra@auradigital.it",
+        "phone": "+39 051 345678",
+        "value": 3200,
+        "stage": "nuovo",
+        "source": "Referral Partner",
+        "notes": "Configurazione sequenze email nurturing e notifiche in tempo reale al team commerciale.",
+        "created_at": "2026-10-01T09:15:00.000Z",
+        "updated_at": "2026-10-01T09:15:00.000Z"
+      }
+    ],
+    [
+      "lead-scaling-q4",
+      {
+        "id": "lead-scaling-q4",
+        "owner_id": "KorhPmPb2EWOQ6aWgjSgdchzveB3",
+        "title": "Consulenza Strategica & Scaling Commerciale Q4",
+        "customer_id": "cust-nexis",
+        "customer_name": "Nexis Consulting Group",
+        "email": "f.moretti@nexisgroup.eu",
+        "phone": "+39 06 4567890",
+        "value": 5000,
         "stage": "vinto",
-        "source": "Cliente esistente",
-        "notes": "Accordo chiuso, acconto ricevuto!",
-        "created_at": "2026-09-02T16:00:00.000Z",
-        "updated_at": "2026-09-25T17:00:00.000Z"
-      }
-    ],
-    [
-      "lead-5",
-      {
-        "id": "lead-5",
-        "owner_id": "admin-user-001",
-        "title": "Restyling logo e brochure",
-        "customer_id": null,
-        "customer_name": "Startup Alpha",
-        "email": "alpha@startup.it",
-        "phone": "+39 333 1122334",
-        "value": 1800,
-        "stage": "perso",
-        "source": "Instagram",
-        "notes": "Progetto rimandato al prossimo anno.",
-        "created_at": "2026-08-15T12:00:00.000Z",
-        "updated_at": "2026-08-30T10:00:00.000Z"
+        "source": "Cliente Fidelizzato",
+        "notes": "Accordo chiuso! Acconto ricevuto, inizio attività programmato.",
+        "created_at": "2026-09-12T16:00:00.000Z",
+        "updated_at": "2026-09-30T17:30:00.000Z"
       }
     ]
   ],
   "funnels": [
     [
-      "funnel-1",
+      "funnel-consulenza-crm",
       {
-        "id": "funnel-1",
-        "owner_id": "admin-user-001",
-        "name": "Lead Magnet & Consulenza Strategica",
-        "description": "Funnel ad alta conversione per l'acquisizione di lead qualificati B2B.",
+        "id": "funnel-consulenza-crm",
+        "owner_id": "KorhPmPb2EWOQ6aWgjSgdchzveB3",
+        "name": "Audit CRM & Consulenza Strategica 2026",
+        "description": "Funnel ad alta conversione per l'acquisizione di audit commerciali e progetti di trasformazione digitale accessibile.",
         "steps": [
           {
             "id": "step-1",
-            "title": "Landing Page & Opt-in",
+            "title": "Presentazione Audit & Diagnosi CRM",
             "type": "optin",
-            "description": "Pagina con guida PDF gratuita e form di contatto rapido.",
-            "url": "/f/guida-b2b",
-            "visits": 1240,
-            "conversions": 320,
+            "description": "Panoramica sulle criticità della gestione lead e benchmark di efficienza del team.",
+            "url": "/f/audit-strategico",
+            "visits": 890,
+            "conversions": 215,
             "sections": [
               {
                 "id": "sec-1",
                 "type": "hero",
-                "title": "Scarica la Guida 2026 al CRM Accessibile",
-                "subtitle": "Aumenta la produttività del tuo team commerciale del 35%."
-              },
-              {
-                "id": "sec-2",
-                "type": "features",
-                "items": [
-                  "Design ad alto contrasto",
-                  "Pipeline Kanban fluida",
-                  "Integrazione pagamenti"
-                ]
+                "title": "Richiedi l'Audit del tuo Ecosistema CRM",
+                "subtitle": "Elimina le dispersioni nei follow-up e struttura pipeline ad alto rendimento."
               }
             ]
           },
           {
             "id": "step-2",
-            "title": "Prenotazione Call 1-to-1",
+            "title": "Sessione 1-to-1 con Mariano Mazoni",
             "type": "call",
-            "description": "Calendario pubblico per fissare l'audit commerciale.",
-            "url": "/f/prenota-audit",
-            "visits": 320,
-            "conversions": 84,
+            "description": "Prenotazione guidata per fissare la call operativa di diagnosi.",
+            "url": "/f/prenota-sessione",
+            "visits": 215,
+            "conversions": 62,
             "sections": [
               {
-                "id": "sec-3",
+                "id": "sec-2",
                 "type": "calendar",
-                "title": "Scegli data e orario per la tua consulenza"
+                "title": "Seleziona la data disponibile per la tua sessione"
               }
             ]
           },
           {
             "id": "step-3",
-            "title": "Pagamento Acconto & Ringraziamento",
+            "title": "Conferma & Attivazione Consulenza",
             "type": "thankyou",
-            "description": "Conferma appuntamento con riepilogo e ricevuta fiscale.",
-            "url": "/f/grazie",
-            "visits": 84,
-            "conversions": 78,
+            "description": "Riepilogo appuntamento, ricevuta acconto e questionario preliminare.",
+            "url": "/f/conferma",
+            "visits": 62,
+            "conversions": 59,
             "sections": [
               {
-                "id": "sec-4",
+                "id": "sec-3",
                 "type": "summary",
-                "title": "Consulenza confermata! Ti abbiamo inviato una email."
+                "title": "Consulenza confermata con successo!"
               }
             ]
           }
         ],
-        "created_at": "2026-09-01T12:00:00.000Z",
-        "updated_at": "2026-09-28T18:00:00.000Z"
+        "created_at": "2026-09-15T10:00:00.000Z",
+        "updated_at": "2026-10-04T18:00:00.000Z"
       }
     ]
   ],
@@ -264,86 +231,119 @@
       "note-1",
       {
         "id": "note-1",
-        "owner_id": "google_admin_nexuscrm_it",
-        "customer_id": "cust-1",
-        "lead_id": "lead-4",
+        "owner_id": "KorhPmPb2EWOQ6aWgjSgdchzveB3",
+        "customer_id": "cust-omnia",
+        "lead_id": "lead-wcag-aaa",
         "kind": "call",
-        "content": "Telefonata di allineamento: cliente molto soddisfatto delle tempistiche previste.",
+        "content": "Telefonata di allineamento con Ing. Galli: approvata la roadmap per l'audit di accessibilità WCAG AAA e contrasto elevato.",
         "due_at": null,
-        "created_at": "2026-09-26T11:30:00.000Z"
+        "created_at": "2026-10-02T11:30:00.000Z"
+      }
+    ],
+    [
+      "note-2",
+      {
+        "id": "note-2",
+        "owner_id": "KorhPmPb2EWOQ6aWgjSgdchzveB3",
+        "customer_id": "cust-nexis",
+        "lead_id": "lead-scaling-q4",
+        "kind": "meeting",
+        "content": "Meeting direzionale con Francesca Moretti: confermato l'acconto e programmata la prima sessione di formazione commerciale per il 15 ottobre.",
+        "due_at": "2026-10-15T09:00:00.000Z",
+        "created_at": "2026-10-03T16:00:00.000Z"
       }
     ]
   ],
   "payments": [
     [
-      "pay-1",
+      "pay-mariano-booking",
       {
-        "id": "pay-1",
-        "owner_id": "admin-user-001",
-        "customer_id": "cust-1",
-        "customer_name": "Rossi Impianti Srl",
-        "lead_id": "lead-4",
-        "description": "Acconto Consulenza Strategica Q4",
-        "amount": 3250,
+        "id": "pay-mariano-booking",
+        "owner_id": "KorhPmPb2EWOQ6aWgjSgdchzveB3",
+        "customer_id": "cust-nexis",
+        "customer_name": "Mariano Mazoni",
+        "lead_id": "lead-audit-crm",
+        "description": "Acconto Consulenza Strategica e Audit Architettura CRM",
+        "amount": 99,
         "currency": "EUR",
         "status": "paid",
-        "method": "Bonifico Bancario",
-        "paid_at": "2026-09-26T10:00:00.000Z",
-        "created_at": "2026-09-25T17:00:00.000Z",
-        "updated_at": "2026-09-26T10:00:00.000Z"
+        "method": "Carta di Credito / Stripe",
+        "booking_id": "book_1790963482225_xbyga",
+        "paid_at": "2026-10-02T17:51:22.226Z",
+        "created_at": "2026-10-02T17:51:22.226Z",
+        "updated_at": "2026-10-02T17:51:22.226Z"
       }
     ],
     [
-      "pay-2",
+      "pay-nexis-anticipo",
       {
-        "id": "pay-2",
-        "owner_id": "admin-user-001",
-        "customer_id": "cust-2",
-        "customer_name": "Studio Legale Bianchi",
-        "lead_id": "lead-2",
-        "description": "Setup Software & Licenza Annuale",
-        "amount": 4100,
+        "id": "pay-nexis-anticipo",
+        "owner_id": "KorhPmPb2EWOQ6aWgjSgdchzveB3",
+        "customer_id": "cust-nexis",
+        "customer_name": "Nexis Consulting Group",
+        "lead_id": "lead-scaling-q4",
+        "description": "Anticipo 50% Progetto Consulenza Direzionale Q4",
+        "amount": 2500,
+        "currency": "EUR",
+        "status": "paid",
+        "method": "Bonifico Bancario",
+        "paid_at": "2026-10-01T11:00:00.000Z",
+        "created_at": "2026-09-30T17:30:00.000Z",
+        "updated_at": "2026-10-01T11:00:00.000Z"
+      }
+    ],
+    [
+      "pay-omnia-tranche",
+      {
+        "id": "pay-omnia-tranche",
+        "owner_id": "KorhPmPb2EWOQ6aWgjSgdchzveB3",
+        "customer_id": "cust-omnia",
+        "customer_name": "Omnia Tech Solutions Srl",
+        "lead_id": "lead-wcag-aaa",
+        "description": "Prima Tranche Implementazione Standard Accessibilità WCAG AAA",
+        "amount": 3400,
         "currency": "EUR",
         "status": "pending",
-        "method": "Stripe",
-        "due_at": "2026-10-15T00:00:00.000Z",
-        "created_at": "2026-09-28T11:00:00.000Z",
-        "updated_at": "2026-09-28T11:00:00.000Z"
+        "method": "Bonifico Bancario",
+        "due_at": "2026-10-20T00:00:00.000Z",
+        "created_at": "2026-10-02T12:00:00.000Z",
+        "updated_at": "2026-10-02T12:00:00.000Z"
       }
     ]
   ],
   "bookings": [
     [
-      "book-1",
+      "book_1790963482225_xbyga",
       {
-        "id": "book-1",
-        "name": "Dott. Stefano Moretti",
-        "email": "s.moretti@morettigroup.it",
-        "phone": "+39 340 9876543",
+        "id": "book_1790963482225_xbyga",
+        "name": "Mariano Mazoni",
+        "email": "mazonimariano79@gmail.com",
+        "phone": "+39 349 2255885",
         "topic": "Audit architettura CRM e funnel vendite",
         "scheduled_at": "2026-10-08T15:00:00.000Z",
-        "message": "Vorremmo valutare il passaggio dal vecchio gestionale.",
+        "message": "Verifica configurazione database Firebase e pipeline commerciale.",
         "status": "confirmed",
         "payment_status": "paid",
         "price": 99,
-        "paid_at": "2026-09-30T14:20:00.000Z",
-        "created_at": "2026-09-30T14:00:00.000Z"
+        "paid_at": "2026-10-02T17:51:22.226Z",
+        "created_at": "2026-10-02T17:51:22.226Z"
       }
     ],
     [
-      "book-2",
+      "book-galli-omnia",
       {
-        "id": "book-2",
-        "name": "Elena Ferri",
-        "email": "elena.ferri@brandagency.com",
-        "phone": "+39 347 1234567",
-        "topic": "Consulenza marketing e automazione reel",
-        "scheduled_at": "2026-10-12T10:30:00.000Z",
-        "message": "Pianificazione calendario social Q4.",
-        "status": "pending",
-        "payment_status": "pending",
+        "id": "book-galli-omnia",
+        "name": "Ing. Roberto Galli",
+        "email": "r.galli@omniatech.it",
+        "phone": "+39 02 8765432",
+        "topic": "Revisione roadmap conformità WCAG AAA",
+        "scheduled_at": "2026-10-12T11:00:00.000Z",
+        "message": "Sessione di verifica congiunta sui componenti accessibili e contrasto.",
+        "status": "confirmed",
+        "payment_status": "paid",
         "price": 99,
-        "created_at": "2026-10-01T09:30:00.000Z"
+        "paid_at": "2026-10-04T10:00:00.000Z",
+        "created_at": "2026-10-04T09:30:00.000Z"
       }
     ]
   ],
@@ -352,22 +352,67 @@
       "reel-1",
       {
         "id": "reel-1",
-        "owner_id": "admin-user-001",
-        "title": "Come raddoppiare le conversioni con i funnel accessibili",
-        "caption": "3 consigli pratici per migliorare l'esperienza utente e chiudere più lead senza attrito. #CRM #B2B #Vendite",
+        "owner_id": "KorhPmPb2EWOQ6aWgjSgdchzveB3",
+        "title": "Come eliminare le dispersioni nei lead con funnel accessibili e conformi WCAG AAA",
+        "caption": "Tre best practice concrete per rendere i tuoi funnel accessibili a qualsiasi utente e convertire il 35% in più di lead commerciali. #NexusCRM #Accessibilità #B2B",
         "platforms": [
-          "instagram",
           "linkedin",
+          "instagram",
           "tiktok"
         ],
         "status": "pubblicato",
-        "scheduled_at": "2026-09-25T18:00:00.000Z",
-        "published_at": "2026-09-25T18:00:00.000Z",
-        "original_filename": "reel_conversioni.mp4",
-        "created_at": "2026-09-24T12:00:00.000Z",
-        "updated_at": "2026-09-25T18:00:00.000Z"
+        "scheduled_at": "2026-10-01T18:00:00.000Z",
+        "published_at": "2026-10-01T18:00:00.000Z",
+        "original_filename": "reel_funnel_accessibili.mp4",
+        "created_at": "2026-10-01T10:00:00.000Z",
+        "updated_at": "2026-10-01T18:00:00.000Z"
       }
     ]
   ],
-  "saved_at": "2026-10-02T19:28:02.158Z"
+  "emailSequences": [
+    [
+      "seq-1-KorhPmPb2EWOQ6aWgjSgdchzveB3",
+      {
+        "id": "seq-1-KorhPmPb2EWOQ6aWgjSgdchzveB3",
+        "owner_id": "KorhPmPb2EWOQ6aWgjSgdchzveB3",
+        "name": "Nurturing Lead & Diagnosi Efficienza CRM",
+        "description": "Sequenza automatica strategica per accompagnare i nuovi contatti verso la sessione di audit 1-to-1.",
+        "trigger": "lead_created",
+        "status": "active",
+        "subscribers_count": 42,
+        "open_rate": 64.2,
+        "click_rate": 31,
+        "steps": [
+          {
+            "id": "step-1-1",
+            "step_number": 1,
+            "delay_days": 0,
+            "subject": "Benvenuto {nome}! Roadmap operativa per il tuo ecosistema CRM",
+            "preview_text": "Framework strategico per ottimizzare la gestione commerciale",
+            "sent_count": 42,
+            "open_rate": 73.8,
+            "click_rate": 40.5,
+            "body": "Gentile {nome},\n\nGrazie per il contatto. Valorizzare ogni singola opportunità commerciale è l'obiettivo centrale del nostro metodo.\n\nResto a tua disposizione per qualsiasi confronto operativo!\n\nA presto,\nMariano Mazoni"
+          },
+          {
+            "id": "step-1-2",
+            "step_number": 2,
+            "delay_days": 2,
+            "subject": "{nome}, come prevenire i colli di bottiglia nel passaggio di consegne lead",
+            "preview_text": "Processi standardizzati e tracciamento puntuale delle note",
+            "sent_count": 36,
+            "open_rate": 58.3,
+            "click_rate": 27.8,
+            "body": "Ciao {nome},\n\nUna pipeline efficace elimina la dispersione delle informazioni e garantisce follow-up tempestivi entro 24 ore.\n\nQual è la tua attuale priorità commerciale?"
+          }
+        ],
+        "created_at": "2026-09-18T10:00:00.000Z",
+        "updated_at": "2026-10-04T12:00:00.000Z"
+      }
+    ]
+  ],
+  "emailCampaigns": [],
+  "emailSubscribers": [],
+  "emailLogs": [],
+  "saved_at": "2026-10-05T15:33:55.418Z"
 }

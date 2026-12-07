@@ -110,7 +110,7 @@ export default function Leads() {
   const fmt = (n) => new Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(Number(n) || 0);
 
   return (
-    <div data-testid="leads-page" className="space-y-6">
+    <div data-testid="leads-page" className="space-y-6 w-full max-w-7xl mx-auto">
       <div aria-live="polite" className="sr-only" data-testid="kanban-live-region">{live}</div>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>

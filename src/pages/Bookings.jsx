@@ -101,7 +101,7 @@ export default function Bookings() {
   const filtered = filter === "all" ? items : items.filter((b) => b.status === filter);
 
   return (
-    <div data-testid="bookings-page" className="space-y-6">
+    <div data-testid="bookings-page" className="space-y-6 w-full max-w-7xl mx-auto">
       <div>
         <p className="text-xs uppercase tracking-[0.3em] text-amber-500 font-semibold">Consulenze</p>
         <h1 className="font-display text-4xl font-extrabold text-slate-50 mt-1">Prenotazioni.</h1>
