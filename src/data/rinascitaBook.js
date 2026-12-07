@@ -8,7 +8,7 @@ export const BOOK_STATS = [
   { value: "14", label: "Capitoli tra storia e pratica" },
   { value: "2", label: "Parti: racconto e strumenti" },
   { value: "8", label: "Esercizi pratici guidati" },
-  { value: "AAA", label: "Accessibilità WCAG" },
+  { value: "170", label: "Pagine" },
 ];
 
 export const EDITORIAL_MEDIA = {

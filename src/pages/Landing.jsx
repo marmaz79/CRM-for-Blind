@@ -72,7 +72,7 @@ import {
   Facebook,
 } from "lucide-react";
 
-const STAT_ICONS = [BookOpen, Layers, ListChecks, Accessibility];
+const STAT_ICONS = [BookOpen, Layers, ListChecks, FileText];
 const PILLAR_ICONS = [MessageSquareQuote, Anchor, Wrench];
 const STORY_ICONS = [
   Sun,
