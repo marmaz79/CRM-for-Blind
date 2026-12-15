@@ -23,9 +23,14 @@ export default function PublicBooking() {
   const [time, setTime] = useState("10:00");
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
+  const [gdprConsent, setGdprConsent] = useState(false);
 
   const submit = async (e) => {
     e.preventDefault();
+    if (!gdprConsent) {
+      toast.error("Per procedere è necessario accettare l'Informativa sulla Privacy (GDPR).");
+      return;
+    }
     if (!date) { toast.error("Seleziona una data."); return; }
     const dt = new Date(date);
     const [h, m] = time.split(":").map(Number);
@@ -48,6 +53,9 @@ export default function PublicBooking() {
         status: "pending",
         payment_status: "pending",
         price: 99,
+        gdpr_consent: true,
+        gdpr_consent_at: new Date().toISOString(),
+        gdpr_policy_version: "2026-01",
         created_at: new Date().toISOString(),
       });
     } catch (fsErr) {
@@ -170,6 +178,30 @@ export default function PublicBooking() {
               <span className="flex items-center gap-2"><ShieldCheck className="text-emerald-400" size={14} /> Pagamento sicuro con Stripe.</span>
               <span data-testid="pb-price" className="font-display text-lg font-extrabold text-amber-400">€99</span>
             </div>
+            <label
+              htmlFor="pb-gdpr"
+              className="flex items-start gap-2.5 text-xs text-slate-300 leading-relaxed cursor-pointer pt-1"
+            >
+              <input
+                id="pb-gdpr"
+                type="checkbox"
+                required
+                checked={gdprConsent}
+                onChange={(e) => setGdprConsent(e.target.checked)}
+                data-testid="pb-gdpr-checkbox"
+                className="mt-0.5 h-4 w-4 rounded border-slate-600 accent-amber-500 shrink-0"
+              />
+              <span>
+                Dichiaro di aver letto e compreso l&apos;
+                <Link
+                  to="/privacy"
+                  className="text-amber-400 underline underline-offset-2 font-semibold"
+                >
+                  Informativa sulla Privacy (GDPR)
+                </Link>{" "}
+                e acconsento al trattamento dei miei dati personali per la gestione della consulenza. *
+              </span>
+            </label>
             <Button data-testid="pb-submit" type="submit" disabled={loading} className="w-full h-12 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-base gap-2">
               <Check size={18} /> {loading ? "Invio…" : "Invia richiesta e paga"}
             </Button>

@@ -1,7 +1,11 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import useReveal from "@/hooks/useReveal";
+import { useThemeMode } from "@/contexts/ThemeContext";
+import { useConsent } from "@/contexts/ConsentContext";
+import BookMockup3D from "@/components/BookMockup3D";
+import BookOrderDialog from "@/components/BookOrderDialog";
 import {
   BOOK_PDF_URL,
   COVER_IMAGE_URL,
@@ -33,19 +37,15 @@ import {
   Hash,
   FileText,
   Mail,
-  Contrast,
-  KeyRound,
-  Accessibility,
-  ShieldCheck,
   ChevronRight,
   ExternalLink,
-  Heart,
   Layers,
   ListChecks,
   MessageSquareQuote,
   Anchor,
   Wrench,
   Sun,
+  Moon,
   CloudRain,
   Wind,
   Headphones,
@@ -70,6 +70,9 @@ import {
   Keyboard,
   Instagram,
   Facebook,
+  ShoppingBag,
+  Menu,
+  X,
 } from "lucide-react";
 
 const STAT_ICONS = [BookOpen, Layers, ListChecks, FileText];
@@ -98,29 +101,6 @@ const EXERCISE_ICONS = {
   coaching: [Flame, Target, Scale, RefreshCw],
 };
 
-const A11Y = [
-  {
-    icon: Contrast,
-    label: "Contrasto > 7:1 (WCAG AAA)",
-    desc: "Palette calibrata su blu notte profondo per una lettura riposante e nitida.",
-  },
-  {
-    icon: KeyRound,
-    label: "Navigazione 100% da tastiera",
-    desc: "Scorciatoie globali, ordine logico del focus e anello ad alta visibilità.",
-  },
-  {
-    icon: Accessibility,
-    label: "Compatibile con Screen Reader",
-    desc: "Struttura semantica, regioni aria-live e alternative testuali complete.",
-  },
-  {
-    icon: ShieldCheck,
-    label: "Zero distrazioni",
-    desc: "Tipografia chiara e gerarchia pulita ispirata all'impaginato editoriale.",
-  },
-];
-
 function EditorialFigure({
   src,
   alt,
@@ -135,7 +115,7 @@ function EditorialFigure({
   return (
     <figure className={`m-0 ${className}`}>
       <div
-        className={`relative overflow-hidden rounded-xl border border-[#e5cc9b]/25 bg-[#0a1625] ${aspectClass}`}
+        className={`relative overflow-hidden rounded-xl border rc-border rc-surface-elevated ${aspectClass}`}
       >
         {!failed ? (
           <img
@@ -147,8 +127,8 @@ function EditorialFigure({
             className="w-full h-full object-cover transition-transform duration-500 ease-out hover:scale-[1.03]"
           />
         ) : (
-          <div className="w-full h-full flex flex-col items-center justify-center gap-3 p-6 bg-gradient-to-br from-[#0e1f34] via-[#091523] to-[#132842] text-center">
-            <span className="w-11 h-11 rounded-lg bg-[#e5cc9b] border border-[#e5cc9b] flex items-center justify-center">
+          <div className="w-full h-full flex flex-col items-center justify-center gap-3 p-6 rc-surface-elevated text-center">
+            <span className="rc-icon-tile w-11 h-11 rounded-lg flex items-center justify-center">
               <FallbackIcon size={20} aria-hidden="true" />
             </span>
             <span className="font-serif-editorial italic text-lg hero-gold">
@@ -168,6 +148,10 @@ function EditorialFigure({
 
 export default function Landing() {
   useReveal();
+  const { isNightMode, toggleNightMode } = useThemeMode();
+  const { openPreferences } = useConsent();
+  const [isOrderOpen, setIsOrderOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [coverImgFailed, setCoverImgFailed] = useState(false);
   const [activeChapterIdx, setActiveChapterIdx] = useState(0);
   const [exerciseTrack, setExerciseTrack] = useState("mindfulness");
@@ -204,98 +188,315 @@ export default function Landing() {
     );
   };
 
+  // Close mobile off-canvas drawer on Escape key
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape" && isMobileMenuOpen) {
+        setIsMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isMobileMenuOpen]);
+
+  // Lock body scroll when mobile off-canvas drawer is open
+  useEffect(() => {
+    if (isMobileMenuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isMobileMenuOpen]);
+
   return (
-    <div className="rinascita-page min-h-screen text-slate-100 grain overflow-x-hidden">
+    <div className="rinascita-page min-h-screen grain overflow-x-clip">
       <div className="relative z-10">
         {/* Nav */}
         <header
           role="banner"
-          className="sticky top-0 z-40 backdrop-blur bg-[#08121e]/88 border-b border-[#e5cc9b]/15"
+          className="rc-header sticky top-0 z-40 backdrop-blur border-b"
         >
-          <div className="max-w-7xl mx-auto px-4 md:px-8 py-4 flex items-center justify-between gap-4">
-            <Link
-              to="/"
-              data-testid="landing-logo"
-              className="flex items-baseline gap-2 whitespace-nowrap shrink-0"
-              aria-label="Rinascita Cieca — Home"
-            >
-              <span className="font-serif-cover text-xl sm:text-2xl font-normal hero-ivory">
-                Rinascita
-              </span>
-              <span className="font-serif-editorial italic text-xl sm:text-2xl font-normal hero-gold">
-                Cieca
-              </span>
-            </Link>
-
-            <nav
-              aria-label="Navigazione principale"
-              className="hidden md:flex items-center gap-6 text-sm"
-            >
-              <a
-                href="#storia"
-                data-testid="nav-story"
-                className="hero-muted hover:hero-gold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-400 rounded px-1"
-              >
-                La Storia
-              </a>
-              <a
-                href="#strumenti"
-                data-testid="nav-tools"
-                className="hero-muted hover:hero-gold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-400 rounded px-1"
-              >
-                Gli Strumenti
-              </a>
-              <a
-                href="#esercizi"
-                data-testid="nav-exercises"
-                className="hero-muted hover:hero-gold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-400 rounded px-1"
-              >
-                Esercizi
-              </a>
-              <a
-                href="#contatti"
-                data-testid="nav-contacts"
-                className="hero-muted hover:hero-gold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-400 rounded px-1"
-              >
-                Contatti
-              </a>
+          <div className="max-w-7xl mx-auto px-4 md:px-8 py-4 flex items-center justify-between gap-4 lg:grid lg:grid-cols-12 lg:items-center lg:gap-12">
+            <div className="lg:col-span-7 flex items-center justify-between gap-4 min-w-0">
               <Link
-                to="/prenota"
-                data-testid="nav-book"
-                className="hero-muted hover:hero-gold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-400 rounded px-1"
+                to="/"
+                data-testid="landing-logo"
+                className="flex items-baseline gap-2 whitespace-nowrap shrink-0"
+                aria-label="Rinascita Cieca — Home"
               >
-                Consulenza
+                <span className="font-serif-cover text-xl sm:text-2xl lg:text-xl xl:text-2xl font-normal hero-ivory">
+                  Rinascita
+                </span>
+                <span className="font-serif-editorial italic text-xl sm:text-2xl lg:text-xl xl:text-2xl font-normal hero-gold">
+                  Cieca
+                </span>
               </Link>
-            </nav>
 
-            <div className="flex items-center gap-2 shrink-0">
-              <Link to="/login">
+              <nav
+                aria-label="Navigazione principale"
+                className="hidden lg:flex items-center gap-3.5 xl:gap-6 text-sm"
+              >
+                <a
+                  href="#storia"
+                  data-testid="nav-story"
+                  className="hero-muted hover:hero-gold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-400 rounded px-1"
+                >
+                  La Storia
+                </a>
+                <a
+                  href="#strumenti"
+                  data-testid="nav-tools"
+                  className="hero-muted hover:hero-gold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-400 rounded px-1"
+                >
+                  Gli Strumenti
+                </a>
+                <a
+                  href="#esercizi"
+                  data-testid="nav-exercises"
+                  className="hero-muted hover:hero-gold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-400 rounded px-1"
+                >
+                  Esercizi
+                </a>
+                <a
+                  href="#contatti"
+                  data-testid="nav-contacts"
+                  className="hero-muted hover:hero-gold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-400 rounded px-1"
+                >
+                  Contatti
+                </a>
+                <Link
+                  to="/prenota"
+                  data-testid="nav-book"
+                  className="hero-muted hover:hero-gold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-400 rounded px-1"
+                >
+                  Consulenza
+                </Link>
+              </nav>
+            </div>
+
+            <div className="lg:col-span-5 flex items-center justify-end gap-1.5 xl:gap-2 shrink-0 lg:-mr-2.5 xl:-mr-3">
+              {/* Pulsante modalità notte: senza bordi, icona pulita direttamente nella header */}
+              <Button
+                type="button"
+                variant="ghost"
+                onClick={toggleNightMode}
+                aria-pressed={isNightMode}
+                aria-label={
+                  isNightMode
+                    ? "Disattiva modalità notte e torna alla modalità giorno"
+                    : "Attiva modalità notte"
+                }
+                title={
+                  isNightMode ? "Passa alla modalità giorno" : "Attiva modalità notte"
+                }
+                data-testid="night-mode-toggle"
+                className="border-0 shadow-none bg-transparent hover:bg-[#e5cc9b]/20 dark:hover:bg-slate-800/60 text-foreground gap-1.5 xl:gap-2 whitespace-nowrap shrink-0 px-2 sm:px-2.5 xl:px-3 h-10 rounded-lg text-sm lg:text-xs xl:text-sm"
+              >
+                {isNightMode ? (
+                  <>
+                    <Sun size={18} aria-hidden="true" />
+                    <span className="hidden sm:inline">Modalità giorno</span>
+                  </>
+                ) : (
+                  <>
+                    <Moon size={18} aria-hidden="true" />
+                    <span className="hidden sm:inline">Modalità notte</span>
+                  </>
+                )}
+              </Button>
+
+              {/* Pulsante Acquista libro (tablet e desktop) senza bordi che apre la pagina Linkfree */}
+              <Link to="/acquista" className="hidden sm:inline-flex">
+                <Button
+                  data-testid="header-buy-btn"
+                  variant="outline"
+                  className="hero-cta-primary border-0 shadow-none font-bold gap-1.5 xl:gap-2 whitespace-nowrap h-10 px-3 xl:px-4 rounded-lg text-sm lg:text-xs xl:text-sm"
+                >
+                  <ShoppingBag size={16} aria-hidden="true" /> Acquista libro
+                </Button>
+              </Link>
+
+              {/* Pulsante Accedi (tablet e desktop) senza bordi */}
+              <Link to="/login" className="hidden sm:inline-flex">
                 <Button
                   data-testid="landing-login-btn"
-                  variant="outline"
-                  className="hero-cta-secondary border-2 gap-2 whitespace-nowrap"
+                  variant="ghost"
+                  className="border-0 shadow-none bg-transparent hover:bg-[#e5cc9b]/20 dark:hover:bg-slate-800/60 text-foreground gap-1.5 xl:gap-2 whitespace-nowrap h-10 px-2.5 xl:px-3 rounded-lg text-sm lg:text-xs xl:text-sm"
                 >
                   <LogIn size={16} aria-hidden="true" /> Accedi
                 </Button>
               </Link>
-              <Link to="/register" className="hidden sm:inline-block">
-                <Button
-                  data-testid="landing-signup-btn"
-                  variant="outline"
-                  className="hero-cta-primary border-2 font-bold gap-2 whitespace-nowrap"
-                >
-                  Registrati <ArrowRight size={16} aria-hidden="true" />
-                </Button>
-              </Link>
+
+              {/* Pulsante Off-Canvas Mobile Menu (mobile < lg) senza bordi */}
+              <Button
+                type="button"
+                variant="ghost"
+                onClick={() => setIsMobileMenuOpen(true)}
+                data-testid="mobile-menu-toggle"
+                aria-label="Apri menu di navigazione"
+                aria-expanded={isMobileMenuOpen}
+                aria-controls="mobile-offcanvas-menu"
+                className="lg:hidden border-0 shadow-none bg-transparent hover:bg-[#e5cc9b]/20 dark:hover:bg-slate-800/60 text-foreground p-2 h-10 w-10 flex items-center justify-center rounded-lg shrink-0"
+              >
+                <Menu size={22} aria-hidden="true" />
+              </Button>
             </div>
           </div>
         </header>
 
+        {/* Backdrop overlay per menu off-canvas mobile */}
+        {isMobileMenuOpen && (
+          <div
+            className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs transition-opacity lg:hidden"
+            onClick={() => setIsMobileMenuOpen(false)}
+            aria-hidden="true"
+          />
+        )}
+
+        {/* Drawer off-canvas per menu mobile */}
+        <aside
+          id="mobile-offcanvas-menu"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu di navigazione mobile"
+          className={`fixed top-0 right-0 z-50 h-full w-full max-w-[320px] rc-surface border-l rc-border shadow-2xl flex flex-col justify-between transition-transform duration-300 ease-out lg:hidden ${
+            isMobileMenuOpen ? "translate-x-0" : "translate-x-full"
+          }`}
+        >
+          {/* Drawer Header */}
+          <div className="p-5 border-b rc-border flex items-center justify-between">
+            <Link
+              to="/"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="flex items-baseline gap-1.5"
+            >
+              <span className="font-serif-cover text-xl font-normal hero-ivory">
+                Rinascita
+              </span>
+              <span className="font-serif-editorial italic text-xl font-normal hero-gold">
+                Cieca
+              </span>
+            </Link>
+            <button
+              type="button"
+              data-testid="close-mobile-menu-btn"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="p-2 rounded-lg rc-surface-card border rc-border text-foreground hover:rc-border-strong focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-400"
+              aria-label="Chiudi menu"
+            >
+              <X size={20} aria-hidden="true" />
+            </button>
+          </div>
+
+          {/* Drawer Links */}
+          <nav className="flex-1 overflow-y-auto p-5 space-y-1.5" aria-label="Menu mobile">
+            <p className="text-[11px] uppercase font-mono tracking-widest hero-gold px-3 mb-2 font-semibold">
+              Esplora il libro
+            </p>
+            <a
+              href="#storia"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="flex items-center gap-3 px-3 py-3 rounded-lg text-base font-medium hero-ivory hover:rc-surface-card hover:hero-gold transition-colors"
+            >
+              <BookOpen size={18} className="hero-gold shrink-0" aria-hidden="true" />
+              <span>La Storia (10 Capitoli)</span>
+            </a>
+            <a
+              href="#strumenti"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="flex items-center gap-3 px-3 py-3 rounded-lg text-base font-medium hero-ivory hover:rc-surface-card hover:hero-gold transition-colors"
+            >
+              <Compass size={18} className="hero-gold shrink-0" aria-hidden="true" />
+              <span>Gli Strumenti (Parte 2)</span>
+            </a>
+            <a
+              href="#esercizi"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="flex items-center gap-3 px-3 py-3 rounded-lg text-base font-medium hero-ivory hover:rc-surface-card hover:hero-gold transition-colors"
+            >
+              <ListChecks size={18} className="hero-gold shrink-0" aria-hidden="true" />
+              <span>Gli 8 Esercizi Pratici</span>
+            </a>
+            <a
+              href="#contatti"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="flex items-center gap-3 px-3 py-3 rounded-lg text-base font-medium hero-ivory hover:rc-surface-card hover:hero-gold transition-colors"
+            >
+              <Mail size={18} className="hero-gold shrink-0" aria-hidden="true" />
+              <span>Contatti dell&apos;Autore</span>
+            </a>
+            <Link
+              to="/prenota"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="flex items-center gap-3 px-3 py-3 rounded-lg text-base font-medium hero-ivory hover:rc-surface-card hover:hero-gold transition-colors"
+            >
+              <PhoneCall size={18} className="hero-gold shrink-0" aria-hidden="true" />
+              <span>Prenota Consulenza</span>
+            </Link>
+
+            <div className="pt-3 border-t rc-border mt-3 space-y-1.5">
+              <p className="text-[11px] uppercase font-mono tracking-widest hero-gold px-3 mb-2 font-semibold">
+                Area Riservata & Accessibilità
+              </p>
+              <Link
+                to="/login"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm hero-muted hover:hero-ivory"
+              >
+                <LogIn size={16} aria-hidden="true" />
+                <span>Accedi all&apos;account</span>
+              </Link>
+              <Link
+                to="/scorciatoie"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm hero-muted hover:hero-ivory"
+              >
+                <Keyboard size={16} aria-hidden="true" />
+                <span>Guida scorciatoie da tastiera</span>
+              </Link>
+            </div>
+          </nav>
+
+          {/* Drawer Footer with Purchase CTA */}
+          <div className="p-5 border-t rc-border rc-surface-card space-y-3">
+            <Link
+              to="/acquista"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="block"
+            >
+              <Button
+                type="button"
+                className="w-full hero-cta-primary h-12 font-bold text-base gap-2"
+              >
+                <ShoppingBag size={18} aria-hidden="true" /> Ordina la tua copia
+              </Button>
+            </Link>
+            <a
+              href={BOOK_PDF_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="block"
+            >
+              <Button
+                type="button"
+                variant="outline"
+                className="w-full hero-cta-secondary h-11 text-sm font-semibold gap-2"
+              >
+                <FileText size={16} aria-hidden="true" /> Anteprima PDF (170 pp.)
+              </Button>
+            </a>
+          </div>
+        </aside>
+
         <main id="main">
-          {/* Hero — Rinascita Cieca */}
+          {/* Hero — Invito ad acquistare il libro Rinascita Cieca */}
           <section
-            aria-label="Presentazione — Rinascita Cieca di Gian Luca Mazoni"
-            className="hero-rinascita relative overflow-hidden border-b border-[#e5cc9b]/15"
+            aria-label="Invito all'acquisto — Rinascita Cieca di Gian Luca Mazoni"
+            className="hero-rinascita relative overflow-hidden border-b"
           >
             {/* Decorative sweeping double golden arcs (bottom-left cover motif) */}
             <svg
@@ -307,173 +508,138 @@ export default function Landing() {
               <path d="M -35 210 Q 165 72 315 225" strokeWidth="1" />
             </svg>
 
-            {/* Subtle vertical spine hairline on desktop */}
-            <div
-              aria-hidden="true"
-              className="hidden lg:block pointer-events-none absolute top-12 bottom-32 left-1/2 -translate-x-1/2 w-px bg-gradient-to-b from-transparent via-[#e5cc9b]/20 to-transparent"
-            />
-
-            <div className="relative max-w-7xl mx-auto px-4 md:px-8 pt-10 sm:pt-12 lg:pt-16 pb-12 lg:pb-16">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-                {/* Front-cover focal column */}
-                <div className="lg:col-span-6 lg:col-start-7 lg:row-start-1 flex flex-col items-center text-center">
+            <div className="relative max-w-7xl mx-auto px-4 md:px-8 pt-[10px] pb-12 lg:pb-16">
+              {/* Subtle vertical spine hairline aligned to the desktop 7/5 column gutter */}
+              <div
+                aria-hidden="true"
+                className="hidden lg:block pointer-events-none absolute top-[10px] bottom-12 left-[58.333%] w-px bg-gradient-to-b from-transparent via-[#e5cc9b]/35 to-transparent"
+              />
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center lg:items-start">
+                {/* Left Column: Purchase invitation, pitch, highlights & actions */}
+                <div className="lg:col-span-7 text-center lg:text-left">
                   <p
-                    className="hero-fade font-display text-xs sm:text-sm uppercase tracking-[0.34em] hero-ivory font-medium"
-                    style={{ "--d": "0ms" }}
+                    className="hero-fade font-display text-xs sm:text-sm uppercase tracking-[0.32em] hero-gold font-semibold"
+                    style={{ "--d": "80ms" }}
                   >
                     Gian Luca Mazoni
                   </p>
 
                   <h1
                     data-testid="hero-title"
-                    className="mt-3 sm:mt-4 leading-[0.94] tracking-tight"
+                    className="mt-2 leading-[0.94] tracking-tight"
                   >
                     <span
-                      className="hero-word font-serif-cover font-normal hero-ivory block text-5xl sm:text-6xl lg:text-[4.65rem]"
-                      style={{ "--d": "100ms" }}
+                      className="hero-word font-serif-cover font-normal hero-ivory block text-5xl sm:text-6xl lg:text-[4.5rem]"
+                      style={{ "--d": "140ms" }}
                     >
                       Rinascita
                     </span>
                     <span
-                      className="hero-word font-serif-editorial italic font-normal hero-gold block text-5xl sm:text-6xl lg:text-[4.85rem] -mt-1"
+                      className="hero-word font-serif-editorial italic font-normal hero-gold block text-5xl sm:text-6xl lg:text-[4.75rem] -mt-1"
                       style={{ "--d": "220ms" }}
                     >
                       Cieca
                     </span>
                   </h1>
 
-                  {/* Portrait + Lighthouse + Concentric Golden Arcs from attached cover */}
-                  <div
-                    className="hero-fade relative my-3 sm:my-4 w-full flex items-center justify-center"
-                    style={{ "--d": "340ms" }}
+                  <p
+                    className="hero-fade font-serif-cover font-bold hero-gold text-xl sm:text-2xl lg:text-[1.55rem] leading-snug mt-3 max-w-xl mx-auto lg:mx-0"
+                    style={{ "--d": "300ms", textWrap: "balance" }}
                   >
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute w-[320px] sm:w-[400px] h-[300px] sm:h-[360px] rounded-full bg-[radial-gradient(circle,rgba(130,170,210,0.22)_0%,rgba(28,52,78,0.08)_48%,transparent_72%)]"
+                    Abbracciare il buio con resilienza e successo
+                  </p>
+
+                  {/* Visualizzazione libro su versione mobile: posizionata subito dopo il titolo */}
+                  <div
+                    className="lg:hidden my-6 flex flex-col items-center"
+                    data-reveal
+                    style={{ "--d": "320ms" }}
+                  >
+                    <BookMockup3D
+                      coverUrl={COVER_IMAGE_URL}
+                      alt="Mockup 3D del libro Rinascita Cieca di Gian Luca Mazoni"
                     />
-                    {!coverImgFailed ? (
-                      <figure className="hero-cover-portrait-frame m-0">
-                        <img
-                          src={COVER_IMAGE_URL}
-                          alt="Ritratto di Gian Luca Mazoni con occhiali da sole riflettenti davanti a un faro in pietra sul mare, incorniciato da doppi archi dorati"
-                          referrerPolicy="no-referrer"
-                          onError={() => setCoverImgFailed(true)}
-                          className="hero-cover-portrait-img"
-                        />
-                      </figure>
-                    ) : (
-                      <div className="hero-cover-portrait-frame flex items-center justify-center rounded-full border border-[#e5cc9b]/30 bg-[#0d1d30]">
-                        <span className="font-serif-editorial italic text-2xl hero-gold px-6">
-                          Rinascita Cieca
-                        </span>
-                      </div>
-                    )}
+                    <div className="mt-3 p-3 rounded-xl rc-surface border rc-border max-w-xs text-center">
+                      <p className="font-serif-editorial italic hero-gold text-sm leading-snug">
+                        «Non possiamo dirigere il vento, ma possiamo orientare le vele.»
+                      </p>
+                      <p className="text-[10px] uppercase tracking-widest hero-muted mt-1 font-mono">
+                        170 Pagine · Edizione Ufficiale Bookness
+                      </p>
+                    </div>
                   </div>
 
                   <p
-                    className="hero-fade font-serif-cover font-bold hero-gold text-xl sm:text-2xl lg:text-[1.65rem] leading-snug max-w-md"
-                    style={{ "--d": "460ms", textWrap: "balance" }}
+                    className="hero-fade hero-body text-base sm:text-[1.0625rem] leading-relaxed mt-4 max-w-2xl mx-auto lg:mx-0"
+                    style={{ "--d": "360ms" }}
                   >
-                    Abbracciare il buio
-                    <br />
-                    con resilienza e successo
+                    «Cosa posso fare adesso?» — La storia vera di una rinascita dopo
+                    la perdita improvvisa della vista e la guida pratica in 8 esercizi
+                    per riscoprire le tue risorse interiori, superare l&apos;incertezza e
+                    costruire la tua autonomia.
                   </p>
+
+                  {/* CTA buttons */}
+                  <div
+                    className="hero-fade mt-7"
+                    style={{ "--d": "440ms" }}
+                  >
+                    <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                      <Link to="/acquista" className="inline-block">
+                        <Button
+                          data-testid="hero-buy-book-btn"
+                          variant="outline"
+                          className="hero-cta-primary h-14 px-8 border-2 font-bold text-base sm:text-lg gap-2.5 whitespace-nowrap shadow-lg hover:-translate-y-0.5 transition-[transform,background-color]"
+                        >
+                          <ShoppingBag size={20} aria-hidden="true" /> Ordina la tua copia
+                        </Button>
+                      </Link>
+
+                      <a href="#social" className="inline-block">
+                        <Button
+                          data-testid="hero-social-btn"
+                          variant="outline"
+                          className="hero-cta-secondary h-14 px-6 border-2 font-semibold text-base gap-2.5 whitespace-nowrap hover:-translate-y-0.5 transition-[transform,background-color]"
+                        >
+                          <Instagram size={18} aria-hidden="true" /> Seguimi sui social
+                        </Button>
+                      </a>
+                    </div>
+                  </div>
                 </div>
 
-                {/* Back-cover editorial narrative & CTAs column */}
-                <div className="lg:col-span-6 lg:col-start-1 lg:row-start-1 max-w-xl mx-auto lg:mx-0 text-center lg:text-left">
-                  <p
-                    className="hero-fade hero-body text-base sm:text-[1.0625rem] leading-relaxed"
-                    style={{ "--d": "260ms" }}
-                  >
-                    Ci sono notizie che dividono la vita in un prima e un dopo. A
-                    diciannove anni, Gian Luca Mazoni riceve la diagnosi di
-                    retinite pigmentosa. Dopo sette anni di rabbia e rifiuto, una
-                    domanda cambia la sua prospettiva:
-                  </p>
+                {/* Right Column (desktop): Interactive 3D Book Mockup & Book edition showcase */}
+                <div
+                  className="hidden lg:flex lg:col-span-5 flex-col items-center justify-start text-center"
+                  data-reveal
+                  style={{ "--d": "200ms" }}
+                >
+                  <BookMockup3D
+                    coverUrl={COVER_IMAGE_URL}
+                    alt="Mockup 3D interattivo del libro Rinascita Cieca di Gian Luca Mazoni"
+                    className="[&_.book3d-stage]:lg:pt-2"
+                  />
 
-                  <blockquote
-                    className="hero-fade my-5 sm:my-6 font-serif-editorial italic hero-gold text-3xl sm:text-[2.15rem] leading-tight"
-                    style={{ "--d": "380ms" }}
-                  >
-                    «Cosa posso fare adesso?»
-                  </blockquote>
-
-                  <p
-                    className="hero-fade hero-body text-base sm:text-[1.0625rem] leading-relaxed"
-                    style={{ "--d": "480ms" }}
-                  >
-                    Un racconto di rinascita, autonomia e crescita personale,
-                    accompagnato da riflessioni ed esercizi di mindfulness,
-                    coaching e PNL per riscoprire le proprie risorse.
-                  </p>
-
-                  {/* Hairline L'AUTORE divider matching the cover */}
-                  <div
-                    className="hero-fade flex items-center gap-4 my-6 sm:my-7"
-                    style={{ "--d": "580ms" }}
-                  >
-                    <span className="h-px flex-1 hero-rule" aria-hidden="true" />
-                    <span className="font-display text-xs uppercase tracking-[0.32em] hero-gold font-semibold shrink-0">
-                      L&apos;Autore
-                    </span>
-                    <span
-                      className="h-px flex-1 hero-rule-right"
-                      aria-hidden="true"
-                    />
+                  {/* Reader quotation & specifications card */}
+                  <div className="mt-4 p-4 rounded-xl rc-surface border rc-border max-w-sm text-center">
+                    <p className="font-serif-editorial italic hero-gold text-base leading-snug">
+                      «Non possiamo dirigere il vento, ma possiamo orientare le vele.»
+                    </p>
+                    <p className="text-[11px] uppercase tracking-widest hero-muted mt-2 font-mono">
+                      Formato 15×21 cm · 170 Pagine · Bookness
+                    </p>
                   </div>
-
-                  <p
-                    className="hero-fade hero-muted text-sm sm:text-[0.95rem] leading-relaxed"
-                    style={{ "--d": "660ms" }}
-                  >
-                    <strong className="hero-ivory font-semibold">
-                      Gian Luca Mazoni
-                    </strong>{" "}
-                    ha ricostruito la propria autonomia dopo la perdita della
-                    vista. Ha conseguito il diploma di ragioneria, lavorato come
-                    centralinista e maturato esperienze come docente. Appassionato
-                    di crescita personale, condivide in questo libro gli strumenti
-                    che hanno accompagnato il suo percorso.
-                  </p>
-
-                  <div
-                    className="hero-fade mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-3"
-                    style={{ "--d": "760ms" }}
-                  >
-                    <Link to="/register">
-                      <Button
-                        data-testid="hero-cta"
-                        variant="outline"
-                        className="hero-cta-primary h-12 px-7 py-3 border-2 font-bold text-base gap-2 whitespace-nowrap hover:-translate-y-0.5 transition-[transform,background-color]"
-                      >
-                        Registrati gratis <ArrowRight size={18} aria-hidden="true" />
-                      </Button>
-                    </Link>
-                    <Link to="/prenota">
-                      <Button
-                        data-testid="hero-book"
-                        variant="outline"
-                        className="hero-cta-secondary h-12 px-7 py-3 border-2 font-semibold text-base gap-2 whitespace-nowrap hover:-translate-y-0.5 transition-[transform,background-color]"
-                      >
-                        <PhoneCall size={16} aria-hidden="true" /> Prenota consulenza
-                      </Button>
-                    </Link>
-                  </div>
-
-                  <p
-                    className="hero-fade mt-6 text-xs sm:text-sm hero-muted tracking-wide"
-                    style={{ "--d": "860ms" }}
-                  >
-                    Pubblicato con Bookness · 170 pagine · Accessibilità WCAG AAA
-                  </p>
                 </div>
               </div>
             </div>
 
+            {/* Book key metrics strip */}
             <div className="relative max-w-7xl mx-auto px-4 md:px-8 pb-14">
+              <p className="font-display text-xs sm:text-sm uppercase tracking-[0.28em] hero-gold font-semibold text-center mb-5">
+                Cosa troverai all&apos;interno del libro
+              </p>
               <dl
-                className="grid grid-cols-2 md:grid-cols-4 gap-px rounded-2xl overflow-hidden border border-[#e5cc9b]/25 bg-[#e5cc9b]/15"
+                className="grid grid-cols-2 md:grid-cols-4 gap-px rounded-2xl overflow-hidden border rc-border bg-[#e5cc9b]/25"
                 data-testid="hero-stats"
               >
                 {BOOK_STATS.map((s, i) => {
@@ -481,11 +647,11 @@ export default function Landing() {
                   return (
                     <div
                       key={s.label}
-                      className="bg-[#091523]/95 p-5 md:p-6 text-center md:text-left flex flex-col md:flex-row items-center md:items-start gap-3.5"
+                      className="rc-surface p-5 md:p-6 text-center md:text-left flex flex-col md:flex-row items-center md:items-start gap-3.5"
                       data-reveal
                       style={{ "--d": `${i * 100}ms` }}
                     >
-                      <span className="w-10 h-10 rounded-lg bg-[#e5cc9b] border border-[#e5cc9b] flex items-center justify-center shrink-0">
+                      <span className="rc-icon-tile w-10 h-10 rounded-lg flex items-center justify-center shrink-0">
                         <StatIcon size={18} aria-hidden="true" />
                       </span>
                       <div>
@@ -503,34 +669,14 @@ export default function Landing() {
             </div>
           </section>
 
-          {/* Sezione 1 — Dedica & Introduzione */}
+          {/* Sezione 1 — Introduzione */}
           <section
             id="introduzione"
-            aria-label="Dedica e introduzione del libro"
+            aria-label="Introduzione del libro"
             className="relative max-w-7xl mx-auto px-4 md:px-8 py-16 lg:py-24"
           >
-            {/* Dedica */}
-            <div
-              className="max-w-2xl mx-auto text-center pb-14 border-b border-[#e5cc9b]/15"
-              data-reveal
-            >
-              <div className="flex items-center justify-center gap-4">
-                <span className="h-px w-14 hero-rule" aria-hidden="true" />
-                <span className="w-9 h-9 rounded-full bg-[#e5cc9b] border border-[#e5cc9b] flex items-center justify-center shrink-0">
-                  <Heart size={16} aria-hidden="true" />
-                </span>
-                <span className="h-px w-14 hero-rule-right" aria-hidden="true" />
-              </div>
-              <p className="mt-4 font-display text-xs uppercase tracking-[0.34em] hero-gold font-semibold">
-                Dedica
-              </p>
-              <p className="mt-3 font-serif-editorial italic hero-ivory text-2xl sm:text-3xl lg:text-[2.1rem] leading-relaxed">
-                «Mamma, questo libro è dedicato a te. Grazie di tutto.»
-              </p>
-            </div>
-
             {/* Introduzione */}
-            <div className="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
               <div className="lg:col-span-6 text-center lg:text-left" data-reveal>
                 <p className="font-display text-xs uppercase tracking-[0.32em] hero-gold font-semibold">
                   Introduzione · pp. 9–15
@@ -552,7 +698,7 @@ export default function Landing() {
                   perdita di <em>tutte</em> le possibilità.
                 </p>
 
-                <blockquote className="mt-6 py-4 border-y border-[#e5cc9b]/25 text-left font-serif-editorial italic hero-gold text-xl sm:text-2xl leading-relaxed">
+                <blockquote className="mt-6 py-4 border-y rc-border text-left font-serif-editorial italic hero-gold text-xl sm:text-2xl leading-relaxed">
                   «Qualche volta è necessario attraversare il buio e scoprire
                   che, invece di adattarci ad esso, possiamo diventare noi
                   stessi una luce.»
@@ -578,10 +724,10 @@ export default function Landing() {
                       key={item.num}
                       data-reveal
                       style={{ "--d": `${idx * 100}ms` }}
-                      className="rounded-xl border border-[#e5cc9b]/20 bg-[#0b1827]/85 p-6 text-left"
+                      className="rc-surface-card rounded-xl border p-6 text-left"
                     >
                       <div className="flex items-start gap-4">
-                        <span className="w-11 h-11 rounded-lg bg-[#e5cc9b] border border-[#e5cc9b] flex items-center justify-center shrink-0 mt-0.5">
+                        <span className="rc-icon-tile w-11 h-11 rounded-lg flex items-center justify-center shrink-0 mt-0.5">
                           <PillarIcon size={20} aria-hidden="true" />
                         </span>
                         <div className="min-w-0">
@@ -609,7 +755,7 @@ export default function Landing() {
           <section
             id="storia"
             aria-label="Parte 1 — La mia storia: i dieci capitoli"
-            className="border-y border-[#e5cc9b]/15 bg-[#0a1625]/70 py-16 lg:py-24"
+            className="rc-section-alt border-y py-16 lg:py-24"
           >
             <div className="max-w-7xl mx-auto px-4 md:px-8">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -668,17 +814,11 @@ export default function Landing() {
                         className={`w-full text-left rounded-lg border px-4 py-3 transition-colors flex items-center justify-between gap-3 ${
                           isActive
                             ? "chapter-tab-active"
-                            : "border-[#e5cc9b]/15 bg-[#091523]/70 hover:border-[#e5cc9b]/45"
+                            : "rc-surface hover:rc-border-strong"
                         }`}
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          <span
-                            className={`w-9 h-9 rounded-md flex items-center justify-center shrink-0 border transition-colors ${
-                              isActive
-                                ? "bg-[#e5cc9b] border-[#e5cc9b]"
-                                : "bg-[#e5cc9b]/85 border-[#e5cc9b]/60"
-                            }`}
-                          >
+                          <span className="rc-icon-tile w-9 h-9 rounded-md flex items-center justify-center shrink-0">
                             <ChapterIcon size={16} aria-hidden="true" />
                           </span>
                           <div className="min-w-0">
@@ -708,12 +848,12 @@ export default function Landing() {
                   id="chapter-reader-panel"
                   role="tabpanel"
                   aria-live="polite"
-                  className="lg:col-span-7 rounded-2xl border border-[#e5cc9b]/30 bg-[#091523] p-7 sm:p-10 text-left flex flex-col justify-between min-h-[440px]"
+                  className="lg:col-span-7 rc-surface rounded-2xl border p-7 sm:p-10 text-left flex flex-col justify-between min-h-[440px]"
                 >
                   <div>
-                    <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#e5cc9b]/15">
+                    <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b rc-border">
                       <div className="flex items-center gap-3">
-                        <span className="w-10 h-10 rounded-lg bg-[#e5cc9b] border border-[#e5cc9b] flex items-center justify-center shrink-0">
+                        <span className="rc-icon-tile w-10 h-10 rounded-lg flex items-center justify-center shrink-0">
                           <ActiveChapterIcon size={19} aria-hidden="true" />
                         </span>
                         <span className="font-display text-xs uppercase tracking-[0.26em] hero-gold font-semibold">
@@ -733,17 +873,17 @@ export default function Landing() {
                       {activeChapter.summary}
                     </p>
 
-                    <blockquote className="mt-7 py-4 border-y border-[#e5cc9b]/25 font-serif-editorial italic hero-gold text-2xl leading-snug flex items-start gap-3">
-                      <span className="w-8 h-8 rounded-md bg-[#e5cc9b] flex items-center justify-center shrink-0 mt-0.5">
+                    <blockquote className="mt-7 py-4 border-y rc-border font-serif-editorial italic hero-gold text-2xl leading-snug flex items-start gap-3">
+                      <span className="rc-icon-tile w-8 h-8 rounded-md flex items-center justify-center shrink-0 mt-0.5">
                         <Quote size={15} aria-hidden="true" />
                       </span>
                       <span>{activeChapter.quote}</span>
                     </blockquote>
 
                     {/* End-of-chapter Fermati e rifletti prompt */}
-                    <div className="mt-7 rounded-xl border border-[#e5cc9b]/20 bg-[#0c1b2d] p-5">
+                    <div className="mt-7 rc-surface-elevated rounded-xl border p-5">
                       <div className="flex items-center gap-2.5">
-                        <span className="w-7 h-7 rounded-md bg-[#e5cc9b] flex items-center justify-center shrink-0">
+                        <span className="rc-icon-tile w-7 h-7 rounded-md flex items-center justify-center shrink-0">
                           <Lightbulb size={15} aria-hidden="true" />
                         </span>
                         <p className="font-display text-xs uppercase tracking-[0.26em] hero-gold font-semibold">
@@ -756,7 +896,7 @@ export default function Landing() {
                     </div>
                   </div>
 
-                  <div className="mt-8 pt-5 border-t border-[#e5cc9b]/15 flex items-center justify-between gap-3">
+                  <div className="mt-8 pt-5 border-t rc-border flex items-center justify-between gap-3">
                     <Button
                       type="button"
                       variant="outline"
@@ -819,7 +959,7 @@ export default function Landing() {
                     data-testid={`tool-chapter-${idx}`}
                     data-reveal
                     style={{ "--d": `${idx * 100}ms` }}
-                    className="rounded-2xl border border-[#e5cc9b]/22 bg-[#0b1827]/90 p-6 sm:p-7 text-left flex flex-col justify-between"
+                    className="rc-surface-card rounded-2xl border p-6 sm:p-7 text-left flex flex-col justify-between"
                   >
                     <div>
                       {/* Bespoke 4:3 Editorial Still-Life Image per Tool */}
@@ -834,7 +974,7 @@ export default function Landing() {
                       />
 
                       <div className="flex items-center gap-3.5">
-                        <span className="w-11 h-11 rounded-lg bg-[#e5cc9b] border border-[#e5cc9b] flex items-center justify-center shrink-0">
+                        <span className="rc-icon-tile w-11 h-11 rounded-lg flex items-center justify-center shrink-0">
                           <Icon size={20} aria-hidden="true" />
                         </span>
                         <div>
@@ -855,7 +995,7 @@ export default function Landing() {
                         {tool.desc}
                       </p>
 
-                      <blockquote className="mt-5 py-3.5 border-y border-[#e5cc9b]/22 font-serif-editorial italic hero-ivory text-lg leading-snug">
+                      <blockquote className="mt-5 py-3.5 border-y rc-border font-serif-editorial italic hero-ivory text-lg leading-snug">
                         {tool.quote}
                       </blockquote>
 
@@ -865,7 +1005,7 @@ export default function Landing() {
                             key={point}
                             className="hero-muted text-sm flex items-start gap-2.5"
                           >
-                            <span className="w-5 h-5 rounded-full bg-[#e5cc9b] flex items-center justify-center shrink-0 mt-0.5">
+                            <span className="rc-icon-tile w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-0.5">
                               <CheckCircle2 size={13} aria-hidden="true" />
                             </span>
                             <span>{point}</span>
@@ -874,7 +1014,7 @@ export default function Landing() {
                       </ul>
                     </div>
 
-                    <p className="mt-5 pt-4 border-t border-[#e5cc9b]/10 text-xs hero-muted leading-relaxed">
+                    <p className="mt-5 pt-4 border-t rc-border text-xs hero-muted leading-relaxed">
                       {tool.note}
                     </p>
                   </article>
@@ -887,7 +1027,7 @@ export default function Landing() {
           <section
             id="esercizi"
             aria-label="Dalla consapevolezza alla pratica — Gli otto esercizi del libro"
-            className="border-y border-[#e5cc9b]/15 bg-[#0a1625]/70 py-16 lg:py-24"
+            className="rc-section-alt border-y py-16 lg:py-24"
           >
             <div className="max-w-7xl mx-auto px-4 md:px-8">
               <div className="max-w-3xl mx-auto text-center" data-reveal>
@@ -958,11 +1098,11 @@ export default function Landing() {
                   return (
                     <article
                       key={`${exerciseTrack}-${ex.num}`}
-                      className="rounded-2xl border border-[#e5cc9b]/22 bg-[#091523] p-6 sm:p-7 text-left"
+                      className="rc-surface rounded-2xl border p-6 sm:p-7 text-left"
                     >
-                      <div className="flex items-center justify-between gap-4 pb-4 border-b border-[#e5cc9b]/15">
+                      <div className="flex items-center justify-between gap-4 pb-4 border-b rc-border">
                         <div className="flex items-center gap-3">
-                          <span className="w-10 h-10 rounded-lg bg-[#e5cc9b] border border-[#e5cc9b] flex items-center justify-center shrink-0">
+                          <span className="rc-icon-tile w-10 h-10 rounded-lg flex items-center justify-center shrink-0">
                             <ExIcon size={18} aria-hidden="true" />
                           </span>
                           <span className="font-serif-cover text-2xl font-bold hero-gold tabular-nums">
@@ -1001,138 +1141,69 @@ export default function Landing() {
             </div>
           </section>
 
-          {/* Sezione 5 — Fermati e Rifletti & Accessibilità */}
+          {/* Sezione 5 — Fermati e Rifletti */}
           <section
             id="riflessioni"
-            aria-label="Domande di riflessione e accessibilità"
-            className="max-w-7xl mx-auto px-4 md:px-8 py-16 lg:py-24"
+            aria-label="Domande di riflessione"
+            className="max-w-4xl mx-auto px-4 md:px-8 py-16 lg:py-24"
           >
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-              {/* Fermati e rifletti interactive card */}
-              <div
-                className="lg:col-span-6 rounded-2xl border border-[#e5cc9b]/30 bg-[#0b1827] p-7 sm:p-9 flex flex-col justify-between text-left"
-                data-reveal
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      <span className="w-10 h-10 rounded-lg bg-[#e5cc9b] border border-[#e5cc9b] flex items-center justify-center shrink-0">
-                        <Feather size={18} aria-hidden="true" />
-                      </span>
-                      <p className="font-display text-xs uppercase tracking-[0.3em] hero-gold font-semibold">
-                        Fermati e rifletti
-                      </p>
-                    </div>
-                    <span className="font-mono text-xs hero-muted tabular-nums">
-                      {reflectionIdx + 1} / {REFLECTION_PROMPTS.length}
+            {/* Fermati e rifletti interactive card */}
+            <div
+              className="rc-surface-card rounded-2xl border p-7 sm:p-10 flex flex-col justify-between text-left"
+              data-reveal
+            >
+              <div>
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <span className="rc-icon-tile w-10 h-10 rounded-lg flex items-center justify-center shrink-0">
+                      <Feather size={18} aria-hidden="true" />
                     </span>
-                  </div>
-                  <p className="hero-muted text-sm mt-3">
-                    Al termine dei capitoli autobiografici il libro lascia uno
-                    spazio silenzioso per ascoltare la propria storia.
-                  </p>
-
-                  <div
-                    aria-live="polite"
-                    className="mt-7 py-6 border-y border-[#e5cc9b]/20"
-                  >
-                    <p className="font-mono text-xs uppercase tracking-wider hero-gold flex items-center gap-2">
-                      <span className="w-6 h-6 rounded bg-[#e5cc9b] inline-flex items-center justify-center shrink-0">
-                        <BookMarked size={13} aria-hidden="true" />
-                      </span>
-                      <span>{activeReflection.source}</span>
-                    </p>
-                    <p className="mt-4 font-serif-editorial italic hero-ivory text-2xl sm:text-[1.75rem] leading-snug">
-                      «{activeReflection.question}»
+                    <p className="font-display text-xs uppercase tracking-[0.3em] hero-gold font-semibold">
+                      Fermati e rifletti
                     </p>
                   </div>
+                  <span className="font-mono text-xs hero-muted tabular-nums">
+                    {reflectionIdx + 1} / {REFLECTION_PROMPTS.length}
+                  </span>
                 </div>
+                <p className="hero-muted text-sm mt-3">
+                  Al termine dei capitoli autobiografici il libro lascia uno
+                  spazio silenzioso per ascoltare la propria storia.
+                </p>
 
-                <div className="mt-6 flex items-center justify-between gap-3">
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={handlePrevReflection}
-                    className="hero-cta-secondary border gap-2 whitespace-nowrap"
-                  >
-                    <ArrowLeft size={16} aria-hidden="true" /> Precedente
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={handleNextReflection}
-                    className="hero-cta-secondary border gap-2 whitespace-nowrap"
-                  >
-                    Prossima domanda <ArrowRight size={16} aria-hidden="true" />
-                  </Button>
+                <div
+                  aria-live="polite"
+                  className="mt-7 py-6 border-y rc-border"
+                >
+                  <p className="font-mono text-xs uppercase tracking-wider hero-gold flex items-center gap-2">
+                    <span className="rc-icon-tile w-6 h-6 rounded inline-flex items-center justify-center shrink-0">
+                      <BookMarked size={13} aria-hidden="true" />
+                    </span>
+                    <span>{activeReflection.source}</span>
+                  </p>
+                  <p className="mt-4 font-serif-editorial italic hero-ivory text-2xl sm:text-[1.75rem] leading-snug">
+                    «{activeReflection.question}»
+                  </p>
                 </div>
               </div>
 
-              {/* Accessibilità & Autonomia digitale */}
-              <div
-                id="a11y"
-                className="lg:col-span-6 rounded-2xl border border-[#e5cc9b]/25 bg-[#091523] p-7 sm:p-9 text-left flex flex-col justify-between"
-                data-reveal
-              >
-                <div>
-                  <div className="flex items-center gap-3">
-                    <span className="w-10 h-10 rounded-lg bg-[#e5cc9b] border border-[#e5cc9b] flex items-center justify-center shrink-0">
-                      <Accessibility size={18} aria-hidden="true" />
-                    </span>
-                    <p className="font-display text-xs uppercase tracking-[0.3em] hero-gold font-semibold">
-                      Accessibilità e autonomia
-                    </p>
-                  </div>
-                  <h2 className="font-serif-cover text-2xl sm:text-3xl font-normal hero-ivory mt-3">
-                    Pensato per{" "}
-                    <span className="font-serif-editorial italic hero-gold">
-                      essere vissuto da tutti.
-                    </span>
-                  </h2>
-                  <p className="hero-muted text-sm sm:text-base mt-3 leading-relaxed">
-                    Come nel percorso raccontato nel libro — dagli screen reader
-                    al computer fino all&apos;autonomia digitale — ogni sezione
-                    rispetta il contrasto WCAG AAA, la lettura vocale e la
-                    navigazione da tastiera.
-                  </p>
-
-                  <ul className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {A11Y.map((a) => (
-                      <li
-                        key={a.label}
-                        className="flex items-start gap-3 p-3.5 rounded-lg bg-[#0c1b2d] border border-[#e5cc9b]/15"
-                      >
-                        <span className="w-8 h-8 rounded-md bg-[#e5cc9b] border border-[#e5cc9b] flex items-center justify-center shrink-0 mt-0.5">
-                          <a.icon size={16} aria-hidden="true" />
-                        </span>
-                        <span className="hero-body text-sm leading-snug">
-                          {a.label}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="mt-6 pt-5 border-t border-[#e5cc9b]/15 flex flex-wrap items-center justify-between gap-3 text-sm">
-                  <span className="hero-muted inline-flex items-center gap-2">
-                    <span className="w-6 h-6 rounded bg-[#e5cc9b] inline-flex items-center justify-center shrink-0">
-                      <Keyboard size={14} aria-hidden="true" />
-                    </span>
-                    <span>
-                      Premi{" "}
-                      <kbd className="font-mono bg-[#e5cc9b] border border-[#e5cc9b] rounded px-1.5 py-0.5">
-                        ?
-                      </kbd>{" "}
-                      per le scorciatoie da tastiera.
-                    </span>
-                  </span>
-                  <Link
-                    to="/scorciatoie"
-                    className="hero-gold hover:underline font-semibold inline-flex items-center gap-1"
-                  >
-                    Guida scorciatoie <ArrowRight size={14} aria-hidden="true" />
-                  </Link>
-                </div>
+              <div className="mt-6 flex items-center justify-between gap-3">
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={handlePrevReflection}
+                  className="hero-cta-secondary border gap-2 whitespace-nowrap"
+                >
+                  <ArrowLeft size={16} aria-hidden="true" /> Precedente
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={handleNextReflection}
+                  className="hero-cta-secondary border gap-2 whitespace-nowrap"
+                >
+                  Prossima domanda <ArrowRight size={16} aria-hidden="true" />
+                </Button>
               </div>
             </div>
           </section>
@@ -1141,7 +1212,7 @@ export default function Landing() {
           <section
             id="contatti"
             aria-label="Conclusioni e contatti dell'autore"
-            className="relative overflow-hidden border-t border-[#e5cc9b]/20 bg-gradient-to-b from-[#0b1827] via-[#091523] to-[#08121e] py-16 lg:py-24"
+            className="rc-conclusions relative overflow-hidden border-t py-16 lg:py-24"
           >
             <svg
               aria-hidden="true"
@@ -1154,15 +1225,11 @@ export default function Landing() {
 
             <div className="relative max-w-6xl mx-auto px-4 md:px-8">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-                {/* Authentic full book cover edition plate */}
+                {/* Interactive 3D book mockup built from the authentic wraparound cover */}
                 <div className="lg:col-span-5" data-reveal>
-                  <EditorialFigure
-                    src={COVER_IMAGE_URL}
+                  <BookMockup3D
+                    coverUrl={COVER_IMAGE_URL}
                     alt={EDITORIAL_MEDIA.coverShowcase.alt}
-                    caption={EDITORIAL_MEDIA.coverShowcase.caption}
-                    aspectClass="aspect-[4/3]"
-                    fallbackTitle="Rinascita Cieca — Copertina"
-                    FallbackIcon={BookOpen}
                   />
                 </div>
 
@@ -1185,50 +1252,41 @@ export default function Landing() {
                     Tu, magari, puoi farlo prima.
                   </p>
 
-                  {/* Primary conversion & PDF actions */}
+                  {/* Primary conversion action */}
                   <div className="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-3">
-                    <a
-                      href={BOOK_PDF_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      data-testid="book-pdf-link"
-                    >
+                    <Link to="/acquista" className="inline-block">
                       <Button
                         variant="outline"
-                        className="hero-cta-primary h-12 px-7 border-2 font-bold text-base gap-2 whitespace-nowrap"
+                        data-testid="bottom-order-btn"
+                        className="hero-cta-primary h-14 px-8 border-2 font-bold text-base gap-2.5 whitespace-nowrap shadow-md hover:-translate-y-0.5 transition-transform"
                       >
-                        <FileText size={17} aria-hidden="true" /> Apri l&apos;impaginato PDF
-                      </Button>
-                    </a>
-                    <Link to="/prenota">
-                      <Button
-                        data-testid="cta-book"
-                        variant="outline"
-                        className="hero-cta-secondary h-12 px-7 border-2 font-semibold text-base gap-2 whitespace-nowrap"
-                      >
-                        <PhoneCall size={16} aria-hidden="true" /> Prenota consulenza
-                      </Button>
-                    </Link>
-                    <Link to="/register">
-                      <Button
-                        data-testid="cta-signup"
-                        variant="outline"
-                        className="hero-cta-secondary h-12 px-7 border-2 font-semibold text-base gap-2 whitespace-nowrap"
-                      >
-                        Registrati <ArrowRight size={16} aria-hidden="true" />
+                        <ShoppingBag size={18} aria-hidden="true" /> Ordina la tua copia
                       </Button>
                     </Link>
                   </div>
                 </div>
               </div>
 
-              {/* Authentic contact details from pages 2 & 167 */}
-              <div className="mt-14 pt-10 border-t border-[#e5cc9b]/15 grid grid-cols-1 sm:grid-cols-3 gap-5 text-left">
+              {/* Authentic contact & social details from pages 2 & 167 */}
+              <div
+                id="social"
+                className="mt-14 pt-10 border-t rc-border scroll-mt-24"
+              >
+                <div className="mb-6 text-center">
+                  <p className="font-display text-xs uppercase tracking-[0.32em] hero-gold font-semibold">
+                    Canali ufficiali
+                  </p>
+                  <h3 className="font-serif-cover text-2xl font-normal hero-ivory mt-1">
+                    Segui Gian Luca Mazoni sui social
+                  </h3>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 text-left">
                 <a
                   href={`mailto:${AUTHOR_CONTACTS.email}`}
-                  className="rounded-xl border border-[#e5cc9b]/20 bg-[#091523]/90 p-5 hover:border-[#e5cc9b]/60 transition-colors flex items-start gap-4"
+                  className="rc-surface rounded-xl border p-5 hover:rc-border-strong transition-colors flex items-start gap-4"
                 >
-                  <span className="w-10 h-10 rounded-lg bg-[#e5cc9b] border border-[#e5cc9b] flex items-center justify-center shrink-0">
+                  <span className="rc-icon-tile w-10 h-10 rounded-lg flex items-center justify-center shrink-0">
                     <Mail size={18} aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
@@ -1245,9 +1303,9 @@ export default function Landing() {
                   href={AUTHOR_CONTACTS.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-xl border border-[#e5cc9b]/20 bg-[#091523]/90 p-5 hover:border-[#e5cc9b]/60 transition-colors flex items-start gap-4"
+                  className="rc-surface rounded-xl border p-5 hover:rc-border-strong transition-colors flex items-start gap-4"
                 >
-                  <span className="w-10 h-10 rounded-lg bg-[#e5cc9b] border border-[#e5cc9b] flex items-center justify-center shrink-0">
+                  <span className="rc-icon-tile w-10 h-10 rounded-lg flex items-center justify-center shrink-0">
                     <Instagram size={18} aria-hidden="true" />
                   </span>
                   <div className="min-w-0 flex-1">
@@ -1265,9 +1323,9 @@ export default function Landing() {
                   href={AUTHOR_CONTACTS.facebookUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-xl border border-[#e5cc9b]/20 bg-[#091523]/90 p-5 hover:border-[#e5cc9b]/60 transition-colors flex items-start gap-4"
+                  className="rc-surface rounded-xl border p-5 hover:rc-border-strong transition-colors flex items-start gap-4"
                 >
-                  <span className="w-10 h-10 rounded-lg bg-[#e5cc9b] border border-[#e5cc9b] flex items-center justify-center shrink-0">
+                  <span className="rc-icon-tile w-10 h-10 rounded-lg flex items-center justify-center shrink-0">
                     <Facebook size={18} aria-hidden="true" />
                   </span>
                   <div className="min-w-0 flex-1">
@@ -1282,14 +1340,12 @@ export default function Landing() {
                 </a>
               </div>
             </div>
-          </section>
+          </div>
+        </section>
         </main>
 
-        <footer
-          role="contentinfo"
-          className="border-t border-[#e5cc9b]/15 bg-[#07101b]"
-        >
-          <div className="max-w-7xl mx-auto px-4 md:px-8 py-8 flex flex-wrap items-center justify-between gap-4 text-sm">
+        <footer role="contentinfo" className="rc-footer border-t">
+          <div className="max-w-7xl mx-auto px-4 md:px-8 py-8 flex flex-col items-center justify-center text-center gap-3 text-sm">
             <p className="hero-muted">
               Copyright © Gian Luca Mazoni ·{" "}
               <span className="hero-ivory">Rinascita Cieca</span> · Pubblicato
@@ -1303,23 +1359,41 @@ export default function Landing() {
                 {AUTHOR_CONTACTS.publisherName}
               </a>
             </p>
-            <div className="flex flex-wrap gap-5">
-              <Link to="/prenota" className="hero-muted hover:hero-gold">
-                Prenota consulenza
+            <nav
+              aria-label="Informative legali e GDPR"
+              className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs hero-muted"
+            >
+              <Link
+                to="/privacy"
+                data-testid="footer-privacy-link"
+                className="hover:hero-gold underline-offset-4 hover:underline transition-colors"
+              >
+                Privacy Policy
               </Link>
-              <Link to="/scorciatoie" className="hero-muted hover:hero-gold">
-                Scorciatoie
+              <span aria-hidden="true">·</span>
+              <Link
+                to="/cookie-policy"
+                data-testid="footer-cookie-link"
+                className="hover:hero-gold underline-offset-4 hover:underline transition-colors"
+              >
+                Cookie Policy
               </Link>
-              <Link to="/login" className="hero-muted hover:hero-gold">
-                Accedi
-              </Link>
-              <Link to="/register" className="hero-muted hover:hero-gold">
-                Registrati
-              </Link>
-            </div>
+              <span aria-hidden="true">·</span>
+              <button
+                type="button"
+                onClick={openPreferences}
+                data-testid="footer-manage-cookies-btn"
+                className="hover:hero-gold underline-offset-4 hover:underline transition-colors bg-transparent border-0 p-0 cursor-pointer text-inherit font-inherit"
+              >
+                Gestisci cookie
+              </button>
+            </nav>
           </div>
         </footer>
       </div>
+
+      {/* Book purchase direct order dialog */}
+      <BookOrderDialog open={isOrderOpen} onOpenChange={setIsOrderOpen} />
     </div>
   );
 }

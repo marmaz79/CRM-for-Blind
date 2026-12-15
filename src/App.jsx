@@ -2,6 +2,9 @@ import React from "react";
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { Toaster } from "sonner";
 import { AuthProvider, useAuth } from "@/contexts/AuthContext";
+import { ThemeProvider, useThemeMode } from "@/contexts/ThemeContext";
+import { ConsentProvider } from "@/contexts/ConsentContext";
+import CookieConsent from "@/components/CookieConsent";
 import Layout from "@/components/Layout";
 import Landing from "@/pages/Landing";
 import Login from "@/pages/Login";
@@ -20,13 +23,23 @@ import Reels from "@/pages/Reels";
 import EmailMarketing from "@/pages/EmailMarketing";
 import GoogleAccountChooser from "@/pages/GoogleAccountChooser";
 import ShortcutsGuide from "@/pages/ShortcutsGuide";
+import BookLinks from "@/pages/BookLinks";
+import PrivacyPolicy from "@/pages/PrivacyPolicy";
+import CookiePolicy from "@/pages/CookiePolicy";
 
-// Stable at module scope so <Toaster /> doesn't re-render on every parent render.
-const TOASTER_TOAST_OPTIONS = {
+const LIGHT_TOASTER_OPTIONS = {
   style: {
-    background: "#111827",
-    color: "#F8FAFC",
-    border: "1px solid #334155",
+    background: "#FFFFFF",
+    color: "#000000",
+    border: "1px solid #C8B080",
+  },
+};
+
+const DARK_TOASTER_OPTIONS = {
+  style: {
+    background: "#0B1827",
+    color: "#FFFFFF",
+    border: "1px solid rgba(229, 204, 155, 0.35)",
   },
 };
 
@@ -38,7 +51,7 @@ function Protected({ children }) {
     return (
       <div
         data-testid="auth-loading"
-        className="min-h-screen flex items-center justify-center text-slate-300"
+        className="min-h-screen flex items-center justify-center text-foreground"
       >
         Verifica sessione…
       </div>
@@ -63,6 +76,11 @@ function AppRouter() {
   return (
     <Routes>
       <Route path="/" element={<Landing />} />
+      <Route path="/acquista" element={<BookLinks />} />
+      <Route path="/links" element={<BookLinks />} />
+      <Route path="/ordina" element={<BookLinks />} />
+      <Route path="/privacy" element={<PrivacyPolicy />} />
+      <Route path="/cookie-policy" element={<CookiePolicy />} />
       <Route path="/login" element={<Login />} />
       <Route path="/login/google" element={<GoogleAccountChooser />} />
       <Route path="/auth/google" element={<GoogleAccountChooser />} />
@@ -93,20 +111,32 @@ function AppRouter() {
   );
 }
 
+function AppShell() {
+  const { isNightMode } = useThemeMode();
+  return (
+    <BrowserRouter>
+      <a href="#main" className="skip-link">
+        Salta al contenuto principale
+      </a>
+      <Toaster
+        position="top-right"
+        theme={isNightMode ? "dark" : "light"}
+        toastOptions={isNightMode ? DARK_TOASTER_OPTIONS : LIGHT_TOASTER_OPTIONS}
+      />
+      <AppRouter />
+      <CookieConsent />
+    </BrowserRouter>
+  );
+}
+
 export default function App() {
   return (
-    <AuthProvider>
-      <BrowserRouter>
-        <a href="#main" className="skip-link">
-          Salta al contenuto principale
-        </a>
-        <Toaster
-          position="top-right"
-          theme="dark"
-          toastOptions={TOASTER_TOAST_OPTIONS}
-        />
-        <AppRouter />
-      </BrowserRouter>
-    </AuthProvider>
+    <ConsentProvider>
+      <ThemeProvider>
+        <AuthProvider>
+          <AppShell />
+        </AuthProvider>
+      </ThemeProvider>
+    </ConsentProvider>
   );
 }

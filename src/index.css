@@ -3,19 +3,92 @@
 @tailwind utilities;
 
 :root {
+    color-scheme: light;
+    --rc-page-bg: #faf7f0;
+    --rc-section-alt-bg: #f2ece0;
+    --rc-header-bg: rgba(250, 247, 240, 0.94);
+    --rc-surface: #ffffff;
+    --rc-surface-elevated: #f6f1e6;
+    --rc-surface-card: #ffffff;
+    --rc-footer-bg: #efe8d8;
+    --rc-border: rgba(138, 106, 46, 0.28);
+    --rc-border-strong: rgba(138, 106, 46, 0.58);
+    --rc-text-ivory: #000000;
+    --rc-text-body: #000000;
+    --rc-text-muted: #1f1f1f;
+    --rc-text-gold: #000000;
+    --rc-hero-bg: #f7f2e7;
+    --rc-hero-gradient:
+        radial-gradient(ellipse 52% 58% at 74% 52%, rgba(206, 174, 114, 0.16) 0%, rgba(206, 174, 114, 0.05) 45%, transparent 72%),
+        linear-gradient(180deg, #faf7f0 0%, #f5efe2 55%, #f2eadb 100%);
+    --rc-conclusions-gradient: linear-gradient(180deg, #f3ede0 0%, #f8f4eb 55%, #efe8d8 100%);
+    --rc-cta-primary-bg: #e5cc9b;
+    --rc-cta-primary-hover: #d8b97c;
+    --rc-cta-primary-fg: #000000;
+    --rc-cta-secondary-bg: #ffffff;
+    --rc-cta-secondary-hover: #f2e8d2;
+    --rc-cta-secondary-fg: #000000;
+    --rc-icon-tile-bg: #e5cc9b;
+    --rc-icon-tile-fg: #000000;
+    --rc-tab-active-bg: #efe2c4;
+    --rc-arc-stroke: rgba(138, 106, 46, 0.32);
+    --rc-rule-color: rgba(138, 106, 46, 0.55);
+    --rc-kbd-bg: #efe2c4;
+    --rc-kbd-fg: #000000;
+}
+
+html.dark,
+html.night-mode {
     color-scheme: dark;
+    --rc-page-bg: #08121e;
+    --rc-section-alt-bg: rgba(10, 22, 37, 0.85);
+    --rc-header-bg: rgba(8, 18, 30, 0.90);
+    --rc-surface: #091523;
+    --rc-surface-elevated: #0c1b2d;
+    --rc-surface-card: rgba(11, 24, 39, 0.92);
+    --rc-footer-bg: #07101b;
+    --rc-border: rgba(229, 204, 155, 0.22);
+    --rc-border-strong: rgba(229, 204, 155, 0.65);
+    --rc-text-ivory: #ffffff;
+    --rc-text-body: #ffffff;
+    --rc-text-muted: #ffffff;
+    --rc-text-gold: #ffffff;
+    --rc-hero-bg: #091523;
+    --rc-hero-gradient:
+        radial-gradient(ellipse 52% 58% at 74% 52%, rgba(108, 146, 182, 0.22) 0%, rgba(28, 52, 78, 0.14) 42%, transparent 72%),
+        radial-gradient(ellipse 46% 42% at 14% 92%, rgba(223, 196, 146, 0.08) 0%, transparent 65%),
+        linear-gradient(180deg, #081320 0%, #0b1827 52%, #09121e 100%);
+    --rc-conclusions-gradient: linear-gradient(180deg, #0b1827 0%, #091523 55%, #08121e 100%);
+    --rc-cta-primary-bg: #1b3858;
+    --rc-cta-primary-hover: #254a73;
+    --rc-cta-primary-fg: #ffffff;
+    --rc-cta-secondary-bg: rgba(9, 21, 35, 0.78);
+    --rc-cta-secondary-hover: rgba(255, 255, 255, 0.12);
+    --rc-cta-secondary-fg: #ffffff;
+    --rc-icon-tile-bg: #152c47;
+    --rc-icon-tile-fg: #ffffff;
+    --rc-tab-active-bg: rgba(255, 255, 255, 0.12);
+    --rc-arc-stroke: rgba(229, 204, 155, 0.36);
+    --rc-rule-color: rgba(229, 204, 155, 0.65);
+    --rc-kbd-bg: #0c1b2d;
+    --rc-kbd-fg: #ffffff;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 html,
 body {
-    background-color: #090d16;
-    color: #000000;
+    background-color: var(--rc-page-bg);
+    color: var(--rc-text-ivory);
     font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
         sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     margin: 0;
     min-height: 100vh;
+    transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .font-display {
@@ -33,43 +106,65 @@ code {
 
 input::placeholder,
 textarea::placeholder {
-    color: #000000 !important;
-    opacity: 0.75 !important;
+    color: var(--rc-text-muted);
+    opacity: 0.75;
 }
 
 @layer base {
-    :root,
-    .dark {
-        --background: 222 47% 6%;
-        --foreground: 210 40% 98%;
-        --card: 222 39% 11%;
-        --card-foreground: 210 40% 98%;
-        --popover: 222 39% 11%;
-        --popover-foreground: 210 40% 98%;
+    :root {
+        --background: 40 33% 97%;
+        --foreground: 0 0% 0%;
+        --card: 0 0% 100%;
+        --card-foreground: 0 0% 0%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 0 0% 0%;
         --primary: 38 92% 50%;
-        --primary-foreground: 222 47% 6%;
-        --secondary: 217 33% 17%;
-        --secondary-foreground: 210 40% 98%;
-        --muted: 217 33% 17%;
-        --muted-foreground: 215 20% 65%;
-        --accent: 199 89% 60%;
-        --accent-foreground: 222 47% 6%;
-        --destructive: 349 89% 60%;
-        --destructive-foreground: 210 40% 98%;
-        --border: 217 33% 22%;
-        --input: 217 33% 22%;
+        --primary-foreground: 0 0% 0%;
+        --secondary: 38 26% 91%;
+        --secondary-foreground: 0 0% 0%;
+        --muted: 38 24% 93%;
+        --muted-foreground: 0 0% 18%;
+        --accent: 38 55% 75%;
+        --accent-foreground: 0 0% 0%;
+        --destructive: 349 89% 50%;
+        --destructive-foreground: 0 0% 100%;
+        --border: 38 30% 78%;
+        --input: 38 30% 78%;
         --ring: 38 92% 50%;
         --radius: 0.75rem;
         --chart-1: 38 92% 50%;
-        --chart-2: 199 89% 60%;
-        --chart-3: 160 84% 39%;
-        --chart-4: 269 91% 71%;
-        --chart-5: 349 89% 60%;
+        --chart-2: 199 89% 45%;
+        --chart-3: 160 84% 35%;
+        --chart-4: 269 71% 55%;
+        --chart-5: 349 89% 55%;
+    }
+    .dark,
+    .night-mode {
+        --background: 222 47% 6%;
+        --foreground: 0 0% 100%;
+        --card: 222 39% 11%;
+        --card-foreground: 0 0% 100%;
+        --popover: 222 39% 11%;
+        --popover-foreground: 0 0% 100%;
+        --primary: 38 92% 50%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 217 33% 17%;
+        --secondary-foreground: 0 0% 100%;
+        --muted: 217 33% 17%;
+        --muted-foreground: 0 0% 100%;
+        --accent: 199 89% 60%;
+        --accent-foreground: 0 0% 100%;
+        --destructive: 349 89% 60%;
+        --destructive-foreground: 0 0% 100%;
+        --border: 217 33% 22%;
+        --input: 217 33% 22%;
+        --ring: 38 92% 50%;
     }
     .high-contrast {
         --background: 0 0% 0%;
         --foreground: 0 0% 100%;
         --card: 0 0% 4%;
+        --card-foreground: 0 0% 100%;
         --border: 38 92% 50%;
         --input: 38 92% 50%;
         --ring: 38 92% 50%;
@@ -89,32 +184,32 @@ textarea::placeholder {
     input,
     textarea,
     select {
-        @apply focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950;
+        @apply focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-background;
     }
 }
 
 .high-contrast body,
 .high-contrast html {
     background-color: #000000 !important;
-    color: #000000 !important;
+    color: #ffffff !important;
 }
 .high-contrast .surface,
 .high-contrast .bg-slate-900,
 .high-contrast .bg-slate-950 {
-    background-color: #000 !important;
+    background-color: #000000 !important;
     border-color: #f59e0b !important;
 }
 .high-contrast .text-slate-300,
 .high-contrast .text-slate-400,
 .high-contrast .text-muted-foreground {
-    color: #000000 !important;
+    color: #ffffff !important;
 }
 
 /* Kanban / funnel drag states */
 .drag-over {
     outline: 3px dashed #f59e0b;
     outline-offset: -6px;
-    background: rgba(245, 158, 11, 0.06);
+    background: rgba(245, 158, 11, 0.08);
 }
 .dragging {
     opacity: 0.55;
@@ -128,11 +223,19 @@ textarea::placeholder {
     inset: 0;
     pointer-events: none;
     background-image: radial-gradient(
-        rgba(255, 255, 255, 0.025) 1px,
+        rgba(0, 0, 0, 0.02) 1px,
         transparent 1px
     );
     background-size: 3px 3px;
     z-index: 0;
+}
+
+html.dark .grain::before,
+html.night-mode .grain::before {
+    background-image: radial-gradient(
+        rgba(255, 255, 255, 0.025) 1px,
+        transparent 1px
+    );
     mix-blend-mode: overlay;
 }
 
@@ -158,64 +261,10 @@ textarea::placeholder {
     }
 }
 
-/* ============================================================
-   MONOCHROME BLACK TEXT OVERRIDE
-   Tutti i testi in nero su tutto il progetto.
-   ============================================================ */
-
-/* CSS variables — foreground to black */
-:root,
-.dark {
-    --foreground: 0 0% 0%;
-    --card-foreground: 0 0% 0%;
-    --popover-foreground: 0 0% 0%;
-    --primary-foreground: 0 0% 0%;
-    --secondary-foreground: 0 0% 0%;
-    --muted-foreground: 0 0% 0%;
-    --accent-foreground: 0 0% 0%;
-    --destructive-foreground: 0 0% 0%;
-}
-
-/* Force every element's text color to black. */
-html,
-body,
-*,
-*::before,
-*::after {
-    color: #000000 !important;
-}
-
-/* Lucide/SVG icons inherit currentColor -> black */
-svg {
-    color: #000000 !important;
-}
-svg [stroke]:not([stroke="none"]) {
-    stroke: currentColor !important;
-}
-svg [fill]:not([fill="none"]):not([fill="transparent"]) {
-    fill: currentColor !important;
-}
-
-/* Placeholders in black */
-::placeholder {
-    color: rgba(0, 0, 0, 0.7) !important;
-    opacity: 1 !important;
-}
-
-/* Keep interactive underlines / decorations black too */
-a,
-a:hover,
-a:focus {
-    text-decoration-color: #000000 !important;
-}
-
-/* Selection color */
 ::selection {
-    color: #000000 !important;
-    background: rgba(255, 255, 255, 0.35);
+    color: #000000;
+    background: rgba(229, 204, 155, 0.55);
 }
-
-/* Focus ring stays amber for WCAG compliance (ring != border-color) */
 
 /* ============================================================
    MOTION — landing reveal + hero
@@ -362,8 +411,8 @@ a:focus {
 
 .hero-grid {
     background-image:
-        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+        linear-gradient(rgba(138, 106, 46, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(138, 106, 46, 0.08) 1px, transparent 1px);
     background-size: 56px 56px;
     mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 100%);
     -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 100%);
@@ -373,7 +422,6 @@ a:focus {
    VERSIONE MIN 780PX — CENTRATURA CONTENUTI
    ============================================================ */
 @media (min-width: 780px) {
-    /* Centratura contenitori principali del layout e delle pagine */
     main,
     [role="main"],
     #main,
@@ -399,14 +447,12 @@ a:focus {
         width: 100%;
     }
 
-    /* Allineamento e centratura blocchi informativi e sezioni */
     .section-center-780 {
         text-align: center;
         margin-left: auto !important;
         margin-right: auto !important;
     }
 
-    /* Form e card centrali su tablet e desktop */
     .form-wrapper-780 {
         margin-left: auto !important;
         margin-right: auto !important;
@@ -416,8 +462,9 @@ a:focus {
 }
 
 /* ============================================================
-   RINASCITA CIECA — EDITORIAL BOOK LANDING AESTHETIC
-   Contrasto WCAG AAA (>10.5:1) su blu notte profondo #091523
+   RINASCITA CIECA — DUAL-THEME EDITORIAL BOOK AESTHETIC
+   Giorno: carta avorio con testi neri #000000 (WCAG AAA)
+   Notte: blu notte profondo #091523 con avorio e oro champagne
    ============================================================ */
 .font-serif-cover {
     font-family: "Playfair Display", "Cormorant Garamond", Georgia, serif;
@@ -428,113 +475,222 @@ a:focus {
 }
 
 .rinascita-page {
-    background-color: #08121e;
+    background-color: var(--rc-page-bg);
+    color: var(--rc-text-ivory);
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.rc-header {
+    background-color: var(--rc-header-bg);
+    border-color: var(--rc-border);
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.rc-header button,
+.rc-header a > button,
+.rc-header button[data-testid="night-mode-toggle"],
+.rc-header button[data-testid="mobile-menu-toggle"],
+.rc-header button[data-testid="landing-login-btn"],
+.rc-header button[data-testid="header-buy-btn"] {
+    border-width: 0 !important;
+    border-style: none !important;
+    box-shadow: none !important;
 }
 
 .hero-rinascita {
-    background-color: #091523;
-    background-image:
-        radial-gradient(ellipse 52% 58% at 74% 52%, rgba(108, 146, 182, 0.22) 0%, rgba(28, 52, 78, 0.14) 42%, transparent 72%),
-        radial-gradient(ellipse 46% 42% at 14% 92%, rgba(223, 196, 146, 0.08) 0%, transparent 65%),
-        linear-gradient(180deg, #081320 0%, #0b1827 52%, #09121e 100%);
+    background-color: var(--rc-hero-bg);
+    background-image: var(--rc-hero-gradient);
+    border-color: var(--rc-border);
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.rc-section-alt {
+    background-color: var(--rc-section-alt-bg);
+    border-color: var(--rc-border);
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.rc-conclusions {
+    background-image: var(--rc-conclusions-gradient);
+    border-color: var(--rc-border);
+}
+
+.rc-surface {
+    background-color: var(--rc-surface);
+    border-color: var(--rc-border);
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.rc-surface-card {
+    background-color: var(--rc-surface-card);
+    border-color: var(--rc-border);
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.rc-surface-elevated {
+    background-color: var(--rc-surface-elevated);
+    border-color: var(--rc-border);
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.rc-footer {
+    background-color: var(--rc-footer-bg);
+    border-color: var(--rc-border);
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.rc-border {
+    border-color: var(--rc-border);
+}
+
+.rc-border-strong {
+    border-color: var(--rc-border-strong);
+}
+
+.rc-icon-tile {
+    background-color: var(--rc-icon-tile-bg);
+    border: 1px solid var(--rc-border-strong);
+    color: var(--rc-icon-tile-fg);
+}
+
+html.night-mode body,
+html.night-mode p,
+html.night-mode span,
+html.night-mode h1,
+html.night-mode h2,
+html.night-mode h3,
+html.night-mode h4,
+html.night-mode h5,
+html.night-mode h6,
+html.night-mode a,
+html.night-mode li,
+html.night-mode dt,
+html.night-mode dd,
+html.night-mode blockquote,
+html.night-mode figcaption,
+html.night-mode label,
+html.night-mode strong,
+html.night-mode em,
+html.night-mode button,
+html.night-mode input,
+html.night-mode textarea,
+html.night-mode select,
+html.night-mode kbd {
+    color: #ffffff;
+}
+
+html.night-mode .rinascita-page .hero-cta-primary,
+html.night-mode .hero-rinascita .hero-cta-primary {
+    border-color: rgba(229, 204, 155, 0.85);
+}
+
+html.night-mode .rinascita-page .hero-cta-primary:hover,
+html.night-mode .hero-rinascita .hero-cta-primary:hover {
+    border-color: #ffffff;
+}
+
+.rc-kbd {
+    background-color: var(--rc-kbd-bg);
+    border: 1px solid var(--rc-border-strong);
+    color: var(--rc-kbd-fg);
 }
 
 .rinascita-page .hero-ivory,
 .hero-rinascita .hero-ivory {
-    color: #000000 !important;
+    color: var(--rc-text-ivory);
 }
 
 .rinascita-page .hero-gold,
 .hero-rinascita .hero-gold {
-    color: #000000 !important;
+    color: var(--rc-text-gold);
 }
 
 .rinascita-page .hero-body,
 .hero-rinascita .hero-body {
-    color: #000000 !important;
+    color: var(--rc-text-body);
 }
 
 .rinascita-page .hero-muted,
 .hero-rinascita .hero-muted {
-    color: #000000 !important;
+    color: var(--rc-text-muted);
 }
 
 .rinascita-page .hero-rule,
 .hero-rinascita .hero-rule {
-    background: linear-gradient(90deg, transparent 0%, rgba(229, 204, 155, 0.65) 100%);
+    background: linear-gradient(90deg, transparent 0%, var(--rc-rule-color) 100%);
 }
 
 .rinascita-page .hero-rule-right,
 .hero-rinascita .hero-rule-right {
-    background: linear-gradient(90deg, rgba(229, 204, 155, 0.65) 0%, transparent 100%);
+    background: linear-gradient(90deg, var(--rc-rule-color) 0%, transparent 100%);
 }
 
 .rinascita-page svg.hero-arcs-svg,
 .hero-rinascita svg.hero-arcs-svg {
-    color: rgba(229, 204, 155, 0.36) !important;
+    color: var(--rc-arc-stroke);
 }
 
 .rinascita-page svg.hero-arcs-svg path,
 .hero-rinascita svg.hero-arcs-svg path {
-    stroke: rgba(229, 204, 155, 0.36) !important;
-    fill: none !important;
-}
-
-.rinascita-page .hero-gold-icon,
-.rinascita-page .hero-gold-icon svg {
-    color: #000000 !important;
+    stroke: var(--rc-arc-stroke);
+    fill: none;
 }
 
 .rinascita-page .hero-cta-primary,
 .hero-rinascita .hero-cta-primary {
-    background-color: #e5cc9b !important;
-    border-color: #e5cc9b !important;
-    color: #000000 !important;
+    background-color: var(--rc-cta-primary-bg);
+    border-color: var(--rc-cta-primary-bg);
+    color: var(--rc-cta-primary-fg);
 }
 
 .rinascita-page .hero-cta-primary:hover,
 .hero-rinascita .hero-cta-primary:hover {
-    background-color: #f2dfb6 !important;
-    border-color: #f2dfb6 !important;
-}
-
-.rinascita-page .hero-cta-primary,
-.rinascita-page .hero-cta-primary *,
-.rinascita-page .hero-cta-primary svg,
-.hero-rinascita .hero-cta-primary,
-.hero-rinascita .hero-cta-primary *,
-.hero-rinascita .hero-cta-primary svg {
-    color: #000000 !important;
+    background-color: var(--rc-cta-primary-hover);
+    border-color: var(--rc-cta-primary-hover);
+    color: var(--rc-cta-primary-fg);
 }
 
 .rinascita-page .hero-cta-secondary,
 .hero-rinascita .hero-cta-secondary {
-    background-color: rgba(9, 21, 35, 0.6) !important;
-    border-color: rgba(229, 204, 155, 0.72) !important;
-    color: #000000 !important;
+    background-color: var(--rc-cta-secondary-bg);
+    border-color: var(--rc-border-strong);
+    color: var(--rc-cta-secondary-fg);
 }
 
 .rinascita-page .hero-cta-secondary:hover,
 .hero-rinascita .hero-cta-secondary:hover {
-    background-color: rgba(229, 204, 155, 0.14) !important;
-    border-color: #e5cc9b !important;
-}
-
-.rinascita-page .hero-cta-secondary svg,
-.hero-rinascita .hero-cta-secondary svg {
-    color: #000000 !important;
+    background-color: var(--rc-cta-secondary-hover);
+    border-color: var(--rc-border-strong);
+    color: var(--rc-cta-secondary-fg);
 }
 
 .rinascita-page .chapter-tab-active {
-    background-color: rgba(229, 204, 155, 0.14) !important;
-    border-color: #e5cc9b !important;
+    background-color: var(--rc-tab-active-bg);
+    border-color: var(--rc-border-strong);
 }
 
 .rinascita-page .chapter-tab-active .chapter-num {
-    color: #000000 !important;
+    color: var(--rc-text-gold);
 }
 
 /* Portrait + Lighthouse + Golden Arcs exact crop from wraparound cover (3803x2775) */
+.hero-cover-portrait-shell {
+    border-radius: 1.5rem;
+    padding: 0.75rem;
+    background-color: #091523;
+    border: 1px solid rgba(138, 106, 46, 0.35);
+    box-shadow: 0 22px 48px -20px rgba(9, 21, 35, 0.45);
+    transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+html.dark .hero-cover-portrait-shell,
+html.night-mode .hero-cover-portrait-shell {
+    background-color: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    padding: 0;
+}
+
 .hero-cover-portrait-frame {
     position: relative;
     width: 100%;
@@ -558,8 +714,15 @@ a:focus {
 
 /* High contrast mode compatibility */
 .high-contrast .rinascita-page,
-.high-contrast .hero-rinascita {
+.high-contrast .hero-rinascita,
+.high-contrast .rc-header,
+.high-contrast .rc-section-alt,
+.high-contrast .rc-surface,
+.high-contrast .rc-surface-card,
+.high-contrast .rc-surface-elevated,
+.high-contrast .rc-footer {
     background: #000000 !important;
+    border-color: #f59e0b !important;
 }
 
 .high-contrast .rinascita-page .hero-ivory,
@@ -568,12 +731,361 @@ a:focus {
 .high-contrast .hero-rinascita .hero-ivory,
 .high-contrast .hero-rinascita .hero-body,
 .high-contrast .hero-rinascita .hero-muted {
-    color: #000000 !important;
+    color: #ffffff !important;
 }
 
 .high-contrast .rinascita-page .hero-gold,
 .high-contrast .hero-rinascita .hero-gold {
-    color: #000000 !important;
+    color: #fbbf24 !important;
 }
 
+/* ============================================================
+   3D BOOK MOCKUP — Rinascita Cieca (wraparound 3803x2775)
+   Front cover, authentic spine, back cover & crisp white 170-page block
+   ============================================================ */
+.book3d-stage {
+    --book-w: 228px;
+    --book-h: 350px;
+    --book-d: 34px;
+    --book-half-d: 17px;
+    --book-wrap-w: 480px; /* exact 3803/2775 * 350px */
+}
 
+@media (min-width: 640px) {
+    .book3d-stage {
+        --book-w: 256px;
+        --book-h: 392px;
+        --book-d: 40px;
+        --book-half-d: 20px;
+        --book-wrap-w: 537px; /* exact 3803/2775 * 392px */
+    }
+}
+
+.book3d-scene {
+    width: var(--book-w);
+    height: var(--book-h);
+    perspective: 1350px;
+    perspective-origin: 50% -18%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.book3d-book {
+    position: relative;
+    width: var(--book-w);
+    height: var(--book-h);
+    transform-style: preserve-3d;
+    transform: rotateX(-16deg) rotateY(26deg) rotateZ(-0.6deg);
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .book3d-scene:hover .book3d-book:not(.is-flipped) {
+        transform: rotateX(-13deg) rotateY(18deg) rotateZ(0deg) translateY(-6px);
+    }
+    .book3d-scene:hover .book3d-book.is-flipped {
+        transform: rotateX(-13deg) rotateY(-162deg) rotateZ(0deg) translateY(-6px);
+    }
+}
+
+.book3d-book.is-flipped {
+    transform: rotateX(-16deg) rotateY(-154deg) rotateZ(0.6deg);
+}
+
+.book3d-face {
+    position: absolute;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    overflow: hidden;
+}
+
+.book3d-front {
+    width: var(--book-w);
+    height: var(--book-h);
+    transform: translateZ(var(--book-half-d));
+    border-radius: 2px 4px 4px 2px;
+    background-color: #091523;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.24),
+        inset 0 0 0 1px rgba(229, 204, 155, 0.22),
+        0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.book3d-back {
+    width: var(--book-w);
+    height: var(--book-h);
+    transform: rotateY(180deg) translateZ(var(--book-half-d));
+    border-radius: 4px 2px 2px 4px;
+    background-color: #091523;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        inset 0 0 0 1px rgba(229, 204, 155, 0.2),
+        0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.book3d-cover-img {
+    position: absolute;
+    top: 0;
+    width: var(--book-wrap-w);
+    max-width: none !important;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    user-select: none;
+}
+
+.book3d-cover-front-crop {
+    right: 0;
+}
+
+.book3d-cover-back-crop {
+    left: 0;
+}
+
+/* Spine — mapped from dead-center of the wraparound cover, folding inward along left edge */
+.book3d-spine {
+    width: var(--book-d);
+    height: var(--book-h);
+    left: calc(-1 * var(--book-d));
+    top: 0;
+    background-color: #091523;
+    transform-origin: right center;
+    transform: translateZ(var(--book-half-d)) rotateY(-90deg);
+    border-radius: 2px 0 0 2px;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        inset 0 0 0 1px rgba(229, 204, 155, 0.16);
+}
+
+.book3d-spine-img {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: var(--book-wrap-w);
+    max-width: none !important;
+    height: 100%;
+    pointer-events: none;
+    user-select: none;
+}
+
+.book3d-spine-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.36) 0%,
+        rgba(255, 255, 255, 0.1) 28%,
+        rgba(0, 0, 0, 0.04) 66%,
+        rgba(0, 0, 0, 0.38) 100%
+    );
+    pointer-events: none;
+}
+
+/* Realistic binding hinge grooves */
+.book3d-hinge-crease {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 15px;
+    background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.44) 0%,
+        rgba(255, 255, 255, 0.16) 22%,
+        rgba(0, 0, 0, 0.24) 48%,
+        rgba(255, 255, 255, 0.09) 68%,
+        transparent 100%
+    );
+    pointer-events: none;
+}
+
+.book3d-hinge-crease-back {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: 15px;
+    background: linear-gradient(
+        270deg,
+        rgba(0, 0, 0, 0.44) 0%,
+        rgba(255, 255, 255, 0.16) 22%,
+        rgba(0, 0, 0, 0.24) 48%,
+        rgba(255, 255, 255, 0.09) 68%,
+        transparent 100%
+    );
+    pointer-events: none;
+}
+
+/* Subtle diagonal editorial studio highlight */
+.book3d-sheen {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        118deg,
+        rgba(255, 255, 255, 0.13) 0%,
+        rgba(255, 255, 255, 0.03) 34%,
+        transparent 52%,
+        rgba(0, 0, 0, 0.15) 100%
+    );
+    pointer-events: none;
+}
+
+.book3d-sheen-back {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        242deg,
+        rgba(255, 255, 255, 0.12) 0%,
+        transparent 48%,
+        rgba(0, 0, 0, 0.16) 100%
+    );
+    pointer-events: none;
+}
+
+/* Crisp white 170-page paper block edges (folding inward with outward normals) */
+.book3d-pages-right {
+    width: calc(var(--book-d) - 2px);
+    height: calc(var(--book-h) - 2px);
+    top: 1px;
+    left: calc(var(--book-w) - 1px);
+    box-sizing: border-box;
+    border-left: 1.5px solid #0b192b;
+    border-right: 1.5px solid #0b192b;
+    transform-origin: left center;
+    transform: translateZ(calc(var(--book-half-d) - 1px)) rotateY(90deg);
+    background:
+        linear-gradient(
+            180deg,
+            rgba(15, 23, 42, 0.12) 0%,
+            rgba(255, 255, 255, 0.25) 10%,
+            transparent 88%,
+            rgba(15, 23, 42, 0.18) 100%
+        ),
+        repeating-linear-gradient(
+            90deg,
+            #ffffff 0px,
+            #ffffff 1.6px,
+            #e8edf3 1.6px,
+            #f8fafc 3px
+        );
+    box-shadow: inset 0 0 6px rgba(15, 23, 42, 0.14);
+}
+
+/* Bright white top page block framed neatly by the dark navy cover boards */
+.book3d-pages-top {
+    width: calc(var(--book-w) - 2px);
+    height: calc(var(--book-d) - 2px);
+    left: 1px;
+    top: calc(-1 * (var(--book-d) - 2px) + 0.5px);
+    box-sizing: border-box;
+    border-top: 2px solid #0b192b;
+    border-left: 2px solid #0b192b;
+    border-bottom: 1.5px solid #12263f;
+    border-right: 1px solid #d5dde7;
+    transform-origin: bottom center;
+    transform: translateZ(calc(var(--book-half-d) - 1px)) rotateX(90deg);
+    background:
+        linear-gradient(
+            90deg,
+            rgba(15, 23, 42, 0.14) 0%,
+            rgba(255, 255, 255, 0.45) 14%,
+            rgba(255, 255, 255, 0.08) 70%,
+            rgba(148, 163, 184, 0.12) 100%
+        ),
+        repeating-linear-gradient(
+            180deg,
+            #ffffff 0px,
+            #ffffff 1.6px,
+            #e8edf3 1.6px,
+            #f8fafc 3px
+        );
+    box-shadow:
+        inset 0 2px 4px rgba(15, 23, 42, 0.11),
+        inset 0 -1px 2px rgba(15, 23, 42, 0.08);
+}
+
+.book3d-pages-bottom {
+    width: calc(var(--book-w) - 2px);
+    height: calc(var(--book-d) - 2px);
+    left: 1px;
+    bottom: calc(-1 * (var(--book-d) - 2px) + 0.5px);
+    box-sizing: border-box;
+    transform-origin: top center;
+    transform: translateZ(calc(var(--book-half-d) - 1px)) rotateX(-90deg);
+    background: repeating-linear-gradient(
+        0deg,
+        #f1f5f9 0px,
+        #f1f5f9 1.6px,
+        #dce3ec 1.6px,
+        #e8eef5 3px
+    );
+    box-shadow: inset 0 0 8px rgba(15, 23, 42, 0.24);
+}
+
+/* Soft grounded studio floor ambient & contact shadows */
+.book3d-shadow {
+    position: absolute;
+    bottom: 3.6rem;
+    width: calc(var(--book-w) * 1.14);
+    height: 38px;
+    border-radius: 50%;
+    background: radial-gradient(
+        ellipse at center,
+        rgba(9, 21, 35, 0.44) 0%,
+        rgba(9, 21, 35, 0.18) 46%,
+        transparent 75%
+    );
+    filter: blur(10px);
+    transform: translateX(-10px);
+    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+}
+
+.book3d-shadow.is-back {
+    transform: translateX(10px);
+}
+
+.book3d-shadow-contact {
+    position: absolute;
+    bottom: 4.1rem;
+    width: calc(var(--book-w) * 0.92);
+    height: 14px;
+    border-radius: 50%;
+    background: radial-gradient(
+        ellipse at center,
+        rgba(9, 21, 35, 0.42) 0%,
+        rgba(9, 21, 35, 0.16) 58%,
+        transparent 80%
+    );
+    filter: blur(4px);
+    transform: translateX(-6px);
+    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+}
+
+.book3d-shadow-contact.is-back {
+    transform: translateX(6px);
+}
+
+html.dark .book3d-shadow,
+html.night-mode .book3d-shadow {
+    background: radial-gradient(
+        ellipse at center,
+        rgba(0, 0, 0, 0.74) 0%,
+        rgba(0, 0, 0, 0.36) 48%,
+        transparent 76%
+    );
+}
+
+html.dark .book3d-shadow-contact,
+html.night-mode .book3d-shadow-contact {
+    background: radial-gradient(
+        ellipse at center,
+        rgba(0, 0, 0, 0.8) 0%,
+        rgba(0, 0, 0, 0.32) 55%,
+        transparent 80%
+    );
+}

@@ -19,6 +19,7 @@ export default function Register() {
   const [localError, setLocalError] = useState("");
   const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
+  const [gdprConsent, setGdprConsent] = useState(false);
 
   const handleGoogleRegister = async () => {
     setGoogleLoading(true);
@@ -60,6 +61,12 @@ export default function Register() {
       setLocalError("Le password inserite non coincidono.");
       return;
     }
+    if (!gdprConsent) {
+      setLocalError(
+        "Devi accettare l'Informativa sulla Privacy (GDPR) per creare un account."
+      );
+      return;
+    }
 
     setLoading(true);
     const fullName = `${nome.trim()} ${cognome.trim()}`;
@@ -68,6 +75,9 @@ export default function Register() {
       cognome: cognome.trim(),
       confirmEmail: confirmEmail.trim(),
       confirmPassword,
+      gdprConsent: true,
+      gdprConsentAt: new Date().toISOString(),
+      gdprPolicyVersion: "2026-01",
     });
     setLoading(false);
     if (ok) {
@@ -188,6 +198,31 @@ export default function Register() {
                 className="mt-1.5 bg-slate-950 border border-white text-slate-100 placeholder:text-white placeholder:text-opacity-90 focus-visible:ring-white focus-visible:border-white"
               />
             </div>
+
+            <label
+              htmlFor="register-gdpr"
+              className="flex items-start gap-2.5 text-xs text-slate-300 leading-relaxed cursor-pointer pt-1"
+            >
+              <input
+                id="register-gdpr"
+                type="checkbox"
+                required
+                checked={gdprConsent}
+                onChange={(e) => setGdprConsent(e.target.checked)}
+                data-testid="register-gdpr-checkbox"
+                className="mt-0.5 h-4 w-4 rounded border-slate-500 accent-amber-500 shrink-0"
+              />
+              <span>
+                Ho letto l&apos;
+                <Link
+                  to="/privacy"
+                  className="text-amber-400 underline underline-offset-2 font-semibold"
+                >
+                  Informativa sulla Privacy (GDPR)
+                </Link>{" "}
+                e acconsento al trattamento dei miei dati personali per la creazione e gestione dell&apos;account. *
+              </span>
+            </label>
 
             {currentError && (
               <div role="alert" data-testid="register-error" className="text-sm text-rose-300 bg-rose-950/40 border border-rose-900/60 rounded-lg px-3 py-2">

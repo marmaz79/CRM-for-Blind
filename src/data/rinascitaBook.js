@@ -4,6 +4,14 @@ export const BOOK_PDF_URL =
 export const COVER_IMAGE_URL =
   "/assets/aistudio/Gian_Luca_Mazoni_-_Copertina_V2_-_2026-12-04_5c7d28b6.png";
 
+export const AMAZON_LINKS = {
+  paperback:
+    "https://www.amazon.it/s?k=Rinascita+Cieca+Gian+Luca+Mazoni",
+  ebook:
+    "https://www.amazon.it/s?k=Rinascita+Cieca+Gian+Luca+Mazoni+Kindle",
+  publisher: "https://www.bookness.it",
+};
+
 export const BOOK_STATS = [
   { value: "14", label: "Capitoli tra storia e pratica" },
   { value: "2", label: "Parti: racconto e strumenti" },
@@ -42,7 +50,6 @@ export const EDITORIAL_MEDIA = {
   ],
   coverShowcase: {
     alt: "Copertina completa di Rinascita Cieca di Gian Luca Mazoni pubblicata con Bookness",
-    caption: "Edizione integrale · Copertina ufficiale e impaginato PDF (170 pagine)",
   },
 };
 
