@@ -43,6 +43,9 @@ const EMPTY_FORM = {
   notes: "",
 };
 
+const formatForPlatform = (platform) =>
+  platform === "streetlib" ? "ebook" : "paperback";
+
 export function BookSaleFormDialog({ open, onOpenChange, editingSale, onSubmit }) {
   const [form, setForm] = useState(EMPTY_FORM);
   const [saving, setSaving] = useState(false);
@@ -50,10 +53,12 @@ export function BookSaleFormDialog({ open, onOpenChange, editingSale, onSubmit }
   useEffect(() => {
     if (open) {
       if (editingSale) {
+        const normalizedPlatform =
+          editingSale.platform === "streetlib" ? "streetlib" : "amazon_kdp";
         setForm({
           book_title: editingSale.book_title || "Rinascita Cieca",
-          platform: editingSale.platform || "amazon_kdp",
-          format: editingSale.format || "paperback",
+          platform: normalizedPlatform,
+          format: formatForPlatform(normalizedPlatform),
           units: String(editingSale.units ?? 1),
           royalty: editingSale.royalty != null ? String(editingSale.royalty) : "",
           gross_revenue: editingSale.gross_revenue != null ? String(editingSale.gross_revenue) : "",
@@ -71,16 +76,22 @@ export function BookSaleFormDialog({ open, onOpenChange, editingSale, onSubmit }
   }, [open, editingSale]);
 
   const handlePlatformChange = (platform) => {
+    const normalizedPlatform = platform === "streetlib" ? "streetlib" : "amazon_kdp";
     setForm((prev) => {
       const nextStore =
         !prev.marketplace ||
         prev.marketplace === "Amazon.it" ||
         prev.marketplace === "StreetLib Store"
-          ? platform === "amazon_kdp"
+          ? normalizedPlatform === "amazon_kdp"
             ? "Amazon.it"
             : "StreetLib Store"
           : prev.marketplace;
-      return { ...prev, platform, marketplace: nextStore };
+      return {
+        ...prev,
+        platform: normalizedPlatform,
+        format: formatForPlatform(normalizedPlatform),
+        marketplace: nextStore,
+      };
     });
   };
 
@@ -93,10 +104,11 @@ export function BookSaleFormDialog({ open, onOpenChange, editingSale, onSubmit }
     }
     setSaving(true);
     try {
+      const normalizedPlatform = form.platform === "streetlib" ? "streetlib" : "amazon_kdp";
       await onSubmit({
         book_title: form.book_title.trim() || "Rinascita Cieca",
-        platform: form.platform,
-        format: form.format,
+        platform: normalizedPlatform,
+        format: formatForPlatform(normalizedPlatform),
         units: unitsNum,
         royalty: Number(String(form.royalty).replace(",", ".")) || 0,
         gross_revenue: Number(String(form.gross_revenue).replace(",", ".")) || 0,
@@ -121,73 +133,56 @@ export function BookSaleFormDialog({ open, onOpenChange, editingSale, onSubmit }
             {editingSale ? "Modifica vendita libro" : "Registra vendita libro"}
           </DialogTitle>
           <DialogDescription className="text-slate-400 text-xs">
-            Traccia le vendite di copie cartacee o eBook da Amazon KDP o StreetLib.
+            Traccia le vendite del formato Cartaceo su Amazon KDP e del formato eBook su StreetLib.
           </DialogDescription>
         </DialogHeader>
 
         <form onSubmit={handleSave} className="space-y-4">
-          {/* Platform selector */}
+          {/* Unified Channel + Format selector */}
           <div>
             <Label className="text-slate-300 text-xs uppercase tracking-wider font-semibold">
-              Piattaforma *
+              Canale e Formato *
             </Label>
-            <div className="grid grid-cols-2 gap-2.5 mt-1.5" role="radiogroup" aria-label="Piattaforma di vendita">
-              {[
-                { key: "amazon_kdp", label: "Amazon KDP", active: "border-amber-400 bg-amber-500/20 text-amber-300" },
-                { key: "streetlib", label: "StreetLib", active: "border-sky-400 bg-sky-500/20 text-sky-300" },
-              ].map((p) => (
-                <button
-                  key={p.key}
-                  type="button"
-                  role="radio"
-                  aria-checked={form.platform === p.key}
-                  data-testid={`sale-platform-${p.key}`}
-                  onClick={() => handlePlatformChange(p.key)}
-                  className={`h-11 rounded-lg border-2 font-bold text-sm transition-colors ${
-                    form.platform === p.key
-                      ? p.active
-                      : "border-slate-700 bg-slate-950 text-slate-300 hover:border-slate-600"
-                  }`}
-                >
-                  {p.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Format selector */}
-          <div>
-            <Label className="text-slate-300 text-xs uppercase tracking-wider font-semibold">
-              Formato *
-            </Label>
-            <div className="grid grid-cols-2 gap-2.5 mt-1.5" role="radiogroup" aria-label="Formato del libro">
+            <div
+              className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-1.5"
+              role="radiogroup"
+              aria-label="Canale e formato di vendita"
+            >
               <button
                 type="button"
                 role="radio"
-                aria-checked={form.format === "paperback"}
-                data-testid="sale-format-paperback"
-                onClick={() => setForm((prev) => ({ ...prev, format: "paperback" }))}
-                className={`h-11 rounded-lg border-2 font-bold text-sm flex items-center justify-center gap-2 transition-colors ${
-                  form.format === "paperback"
-                    ? "border-emerald-400 bg-emerald-500/20 text-emerald-300"
+                aria-checked={form.platform === "amazon_kdp"}
+                data-testid="sale-platform-amazon_kdp"
+                onClick={() => handlePlatformChange("amazon_kdp")}
+                className={`h-14 px-3 rounded-lg border-2 font-bold text-sm flex items-center justify-center gap-2.5 transition-colors ${
+                  form.platform === "amazon_kdp"
+                    ? "border-amber-400 bg-amber-500/20 text-amber-300"
                     : "border-slate-700 bg-slate-950 text-slate-300 hover:border-slate-600"
                 }`}
               >
-                <BookOpen size={16} aria-hidden="true" /> Cartaceo
+                <BookOpen size={17} aria-hidden="true" />
+                <span className="text-left leading-tight">
+                  <span className="block">Amazon KDP</span>
+                  <span className="block text-[11px] font-medium opacity-80">Formato Cartaceo</span>
+                </span>
               </button>
               <button
                 type="button"
                 role="radio"
-                aria-checked={form.format === "ebook"}
-                data-testid="sale-format-ebook"
-                onClick={() => setForm((prev) => ({ ...prev, format: "ebook" }))}
-                className={`h-11 rounded-lg border-2 font-bold text-sm flex items-center justify-center gap-2 transition-colors ${
-                  form.format === "ebook"
-                    ? "border-purple-400 bg-purple-500/20 text-purple-300"
+                aria-checked={form.platform === "streetlib"}
+                data-testid="sale-platform-streetlib"
+                onClick={() => handlePlatformChange("streetlib")}
+                className={`h-14 px-3 rounded-lg border-2 font-bold text-sm flex items-center justify-center gap-2.5 transition-colors ${
+                  form.platform === "streetlib"
+                    ? "border-sky-400 bg-sky-500/20 text-sky-300"
                     : "border-slate-700 bg-slate-950 text-slate-300 hover:border-slate-600"
                 }`}
               >
-                <Tablet size={16} aria-hidden="true" /> eBook
+                <Tablet size={17} aria-hidden="true" />
+                <span className="text-left leading-tight">
+                  <span className="block">StreetLib</span>
+                  <span className="block text-[11px] font-medium opacity-80">Formato eBook</span>
+                </span>
               </button>
             </div>
           </div>
@@ -330,7 +325,6 @@ export function ImportBookSalesDialog({ open, onOpenChange, onImportSubmit }) {
   const [parsed, setParsed] = useState(null);
   const [mapping, setMapping] = useState({});
   const [defaultPlatform, setDefaultPlatform] = useState("amazon_kdp");
-  const [defaultFormat, setDefaultFormat] = useState("paperback");
   const [parseError, setParseError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
@@ -363,8 +357,8 @@ export function ImportBookSalesDialog({ open, onOpenChange, onImportSubmit }) {
 
   const previewSales = useMemo(() => {
     if (!parsed) return [];
-    return buildBookSalesFromMapping(parsed.rows, mapping, defaultPlatform, defaultFormat);
-  }, [parsed, mapping, defaultPlatform, defaultFormat]);
+    return buildBookSalesFromMapping(parsed.rows, mapping, defaultPlatform);
+  }, [parsed, mapping, defaultPlatform]);
 
   const totals = useMemo(() => {
     let units = 0;
@@ -396,7 +390,7 @@ export function ImportBookSalesDialog({ open, onOpenChange, onImportSubmit }) {
       await onImportSubmit({
         sales: previewSales,
         defaultPlatform,
-        defaultFormat,
+        defaultFormat: formatForPlatform(defaultPlatform),
       });
       handleOpenChange(false);
     } catch (err) {
@@ -418,9 +412,11 @@ export function ImportBookSalesDialog({ open, onOpenChange, onImportSubmit }) {
             Importa Report Vendite Amazon KDP / StreetLib
           </DialogTitle>
           <DialogDescription className="text-slate-400 text-sm">
-            Carica i file esportati da <strong className="text-slate-200">Amazon KDP</strong> o{" "}
-            <strong className="text-slate-200">StreetLib</strong> (.xlsx, .xls o .csv). Il sistema
-            riconosce automaticamente formato Cartaceo/eBook, copie e royalty.
+            Carica i file esportati da{" "}
+            <strong className="text-slate-200">Amazon KDP (Cartaceo)</strong> o{" "}
+            <strong className="text-slate-200">StreetLib (eBook)</strong> (.xlsx, .xls o .csv). Il
+            sistema associa automaticamente il formato Cartaceo ad Amazon KDP e l&apos;eBook a
+            StreetLib.
           </DialogDescription>
         </DialogHeader>
 
@@ -537,36 +533,20 @@ export function ImportBookSalesDialog({ open, onOpenChange, onImportSubmit }) {
 
           {parsed && (
             <>
-              {/* Defaults for files missing explicit platform/format columns */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-xl border border-slate-800 bg-slate-950/70 p-4">
-                <div>
-                  <Label htmlFor="import-default-platform" className="text-xs text-slate-300">
-                    Piattaforma predefinita (se non presente nel file)
-                  </Label>
-                  <select
-                    id="import-default-platform"
-                    value={defaultPlatform}
-                    onChange={(e) => setDefaultPlatform(e.target.value)}
-                    className="mt-1 w-full h-9 rounded-md border border-slate-700 bg-slate-900 px-2.5 text-xs text-slate-100"
-                  >
-                    <option value="amazon_kdp">Amazon KDP</option>
-                    <option value="streetlib">StreetLib</option>
-                  </select>
-                </div>
-                <div>
-                  <Label htmlFor="import-default-format" className="text-xs text-slate-300">
-                    Formato predefinito (se non presente nel file)
-                  </Label>
-                  <select
-                    id="import-default-format"
-                    value={defaultFormat}
-                    onChange={(e) => setDefaultFormat(e.target.value)}
-                    className="mt-1 w-full h-9 rounded-md border border-slate-700 bg-slate-900 px-2.5 text-xs text-slate-100"
-                  >
-                    <option value="paperback">Cartaceo</option>
-                    <option value="ebook">eBook</option>
-                  </select>
-                </div>
+              {/* Default channel & format for files missing explicit channel column */}
+              <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-4">
+                <Label htmlFor="import-default-platform" className="text-xs text-slate-300">
+                  Canale e formato predefinito (se non presente nel file)
+                </Label>
+                <select
+                  id="import-default-platform"
+                  value={defaultPlatform}
+                  onChange={(e) => setDefaultPlatform(e.target.value)}
+                  className="mt-1.5 w-full sm:max-w-sm h-9 rounded-md border border-slate-700 bg-slate-900 px-2.5 text-xs text-slate-100"
+                >
+                  <option value="amazon_kdp">Amazon KDP · Cartaceo</option>
+                  <option value="streetlib">StreetLib · eBook</option>
+                </select>
               </div>
 
               {/* Summary metrics */}
@@ -582,11 +562,15 @@ export function ImportBookSalesDialog({ open, onOpenChange, onImportSubmit }) {
                   </p>
                 </div>
                 <div className="rounded-lg border border-slate-800 bg-slate-950 p-3">
-                  <p className="text-[11px] uppercase tracking-wider text-slate-400">Amazon KDP</p>
+                  <p className="text-[11px] uppercase tracking-wider text-slate-400">
+                    Amazon · Cartaceo
+                  </p>
                   <p className="text-xl font-extrabold text-amber-400 mt-0.5">{totals.kdpUnits}</p>
                 </div>
                 <div className="rounded-lg border border-slate-800 bg-slate-950 p-3">
-                  <p className="text-[11px] uppercase tracking-wider text-slate-400">StreetLib</p>
+                  <p className="text-[11px] uppercase tracking-wider text-slate-400">
+                    StreetLib · eBook
+                  </p>
                   <p className="text-xl font-extrabold text-sky-400 mt-0.5">
                     {totals.streetlibUnits}
                   </p>

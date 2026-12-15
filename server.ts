@@ -1852,6 +1852,19 @@ function roundMoney(n: number): number {
   return Math.round((Number(n) || 0) * 100) / 100;
 }
 
+function resolveChannelAndFormat(
+  rawPlatform: unknown,
+  rawFormat: unknown
+): { platform: "amazon_kdp" | "streetlib"; format: "paperback" | "ebook" } | null {
+  const plat = normalizeSalePlatform(rawPlatform);
+  const fmt = normalizeSaleFormat(rawFormat);
+  if (plat === "amazon_kdp") return { platform: "amazon_kdp", format: "paperback" };
+  if (plat === "streetlib") return { platform: "streetlib", format: "ebook" };
+  if (fmt === "paperback") return { platform: "amazon_kdp", format: "paperback" };
+  if (fmt === "ebook") return { platform: "streetlib", format: "ebook" };
+  return null;
+}
+
 function buildBookSalesSummary(list: BookSale[]) {
   const byPlatform = {
     amazon_kdp: {
@@ -1900,34 +1913,36 @@ function buildBookSalesSummary(list: BookSale[]) {
   let totalRoyalty = 0;
   let totalGross = 0;
 
-  for (const s of list) {
+  const normalizedList = list.map((s) => ({
+    ...s,
+    format: (s.platform === "amazon_kdp" ? "paperback" : "ebook") as "paperback" | "ebook",
+  }));
+
+  for (const s of normalizedList) {
     const units = Number(s.units) || 0;
     const royalty = Number(s.royalty) || 0;
     const gross = Number(s.gross_revenue) || 0;
-    const plat = byPlatform[s.platform];
-    const fmt = byFormat[s.format];
+    const isKdp = s.platform === "amazon_kdp";
+    const plat = isKdp ? byPlatform.amazon_kdp : byPlatform.streetlib;
+    const fmt = isKdp ? byFormat.paperback : byFormat.ebook;
 
     totalUnits += units;
     totalRoyalty += royalty;
     totalGross += gross;
 
-    if (plat) {
-      plat.units += units;
-      plat.royalty = roundMoney(plat.royalty + royalty);
-      plat.gross_revenue = roundMoney(plat.gross_revenue + gross);
-      if (s.format === "paperback") {
-        plat.paperback_units += units;
-        plat.paperback_royalty = roundMoney(plat.paperback_royalty + royalty);
-      } else {
-        plat.ebook_units += units;
-        plat.ebook_royalty = roundMoney(plat.ebook_royalty + royalty);
-      }
+    plat.units += units;
+    plat.royalty = roundMoney(plat.royalty + royalty);
+    plat.gross_revenue = roundMoney(plat.gross_revenue + gross);
+    if (isKdp) {
+      plat.paperback_units += units;
+      plat.paperback_royalty = roundMoney(plat.paperback_royalty + royalty);
+    } else {
+      plat.ebook_units += units;
+      plat.ebook_royalty = roundMoney(plat.ebook_royalty + royalty);
     }
 
-    if (fmt) {
-      fmt.units += units;
-      fmt.royalty = roundMoney(fmt.royalty + royalty);
-    }
+    fmt.units += units;
+    fmt.royalty = roundMoney(fmt.royalty + royalty);
 
     const monthKey = (s.sale_date || s.created_at || "").slice(0, 7) || nowIso().slice(0, 7);
     if (!monthlyMap.has(monthKey)) {
@@ -1948,24 +1963,19 @@ function buildBookSalesSummary(list: BookSale[]) {
     const bucket = monthlyMap.get(monthKey)!;
     bucket.total_units += units;
     bucket.total_royalty = roundMoney(bucket.total_royalty + royalty);
-    if (s.platform === "amazon_kdp") {
+    if (isKdp) {
+      bucket.amazon_kdp_paperback += units;
       bucket.amazon_kdp_royalty = roundMoney(bucket.amazon_kdp_royalty + royalty);
-      if (s.format === "paperback") bucket.amazon_kdp_paperback += units;
-      else bucket.amazon_kdp_ebook += units;
-    } else {
-      bucket.streetlib_royalty = roundMoney(bucket.streetlib_royalty + royalty);
-      if (s.format === "paperback") bucket.streetlib_paperback += units;
-      else bucket.streetlib_ebook += units;
-    }
-    if (s.format === "paperback") {
       bucket.paperback_royalty = roundMoney(bucket.paperback_royalty + royalty);
     } else {
+      bucket.streetlib_ebook += units;
+      bucket.streetlib_royalty = roundMoney(bucket.streetlib_royalty + royalty);
       bucket.ebook_royalty = roundMoney(bucket.ebook_royalty + royalty);
     }
   }
 
   const monthly = Array.from(monthlyMap.values()).sort((a, b) => a.month.localeCompare(b.month));
-  const recent = [...list]
+  const recent = [...normalizedList]
     .sort((a, b) => {
       const d = (b.sale_date || "").localeCompare(a.sale_date || "");
       return d !== 0 ? d : (b.created_at || "").localeCompare(a.created_at || "");
@@ -1976,7 +1986,7 @@ function buildBookSalesSummary(list: BookSale[]) {
     total_units: totalUnits,
     total_royalty: roundMoney(totalRoyalty),
     total_gross: roundMoney(totalGross),
-    records_count: list.length,
+    records_count: normalizedList.length,
     by_platform: byPlatform,
     by_format: byFormat,
     monthly,
@@ -1989,7 +1999,12 @@ api.get("/book-sales", requireAuth, (req, res) => {
   const platformFilter = req.query.platform ? normalizeSalePlatform(req.query.platform) : null;
   const formatFilter = req.query.format ? normalizeSaleFormat(req.query.format) : null;
 
-  let list = Array.from(bookSales.values()).filter((s) => canAccess(s.owner_id, user));
+  let list = Array.from(bookSales.values())
+    .filter((s) => canAccess(s.owner_id, user))
+    .map((s) => ({
+      ...s,
+      format: (s.platform === "amazon_kdp" ? "paperback" : "ebook") as "paperback" | "ebook",
+    }));
   if (platformFilter) list = list.filter((s) => s.platform === platformFilter);
   if (formatFilter) list = list.filter((s) => s.format === formatFilter);
 
@@ -2002,14 +2017,13 @@ api.get("/book-sales", requireAuth, (req, res) => {
 
 api.post("/book-sales", requireAuth, (req, res) => {
   const user = (req as any).user;
-  const platform = normalizeSalePlatform(req.body?.platform);
-  const format = normalizeSaleFormat(req.body?.format);
-  if (!platform) {
-    return res.status(400).json({ detail: "Seleziona una piattaforma valida (Amazon KDP o StreetLib)." });
+  const resolved = resolveChannelAndFormat(req.body?.platform, req.body?.format);
+  if (!resolved) {
+    return res.status(400).json({
+      detail: "Seleziona un canale valido: Amazon KDP (Cartaceo) oppure StreetLib (eBook).",
+    });
   }
-  if (!format) {
-    return res.status(400).json({ detail: "Seleziona un formato valido (Cartaceo o eBook)." });
-  }
+  const { platform, format } = resolved;
   const units = Math.max(0, Math.round(Number(req.body?.units) || 0));
   if (units <= 0) {
     return res.status(400).json({ detail: "Inserisci almeno 1 copia venduta." });
@@ -2047,11 +2061,11 @@ api.patch("/book-sales/:sid", requireAuth, (req, res) => {
     return res.status(404).json({ detail: "Vendita non trovata." });
   }
 
-  const nextPlatform =
-    req.body?.platform !== undefined ? normalizeSalePlatform(req.body.platform) : existing.platform;
-  const nextFormat =
-    req.body?.format !== undefined ? normalizeSaleFormat(req.body.format) : existing.format;
-  if (!nextPlatform || !nextFormat) {
+  const resolved = resolveChannelAndFormat(
+    req.body?.platform !== undefined ? req.body.platform : existing.platform,
+    req.body?.format !== undefined ? req.body.format : existing.format
+  );
+  if (!resolved) {
     return res.status(400).json({ detail: "Piattaforma o formato non validi." });
   }
   const nextUnits =
@@ -2066,8 +2080,8 @@ api.patch("/book-sales/:sid", requireAuth, (req, res) => {
       req.body?.book_title !== undefined
         ? sanitizeStr(req.body.book_title, 200) || "Rinascita Cieca"
         : existing.book_title,
-    platform: nextPlatform,
-    format: nextFormat,
+    platform: resolved.platform,
+    format: resolved.format,
     units: nextUnits,
     royalty:
       req.body?.royalty !== undefined
@@ -2113,8 +2127,7 @@ api.post("/book-sales/import", requireAuth, (req, res) => {
     return res.status(400).json({ detail: "Puoi importare al massimo 5.000 righe per volta." });
   }
 
-  const defaultPlatform = normalizeSalePlatform(req.body?.defaultPlatform);
-  const defaultFormat = normalizeSaleFormat(req.body?.defaultFormat);
+  const defaultResolved = resolveChannelAndFormat(req.body?.defaultPlatform, req.body?.defaultFormat);
 
   const created: BookSale[] = [];
   let skipped = 0;
@@ -2124,13 +2137,13 @@ api.post("/book-sales/import", requireAuth, (req, res) => {
       skipped++;
       continue;
     }
-    const platform = normalizeSalePlatform((r as any).platform) || defaultPlatform;
-    const format = normalizeSaleFormat((r as any).format) || defaultFormat;
+    const resolved = resolveChannelAndFormat((r as any).platform, (r as any).format) || defaultResolved;
     const units = Math.round(Number((r as any).units) || 0);
-    if (!platform || !format || units <= 0) {
+    if (!resolved || units <= 0) {
       skipped++;
       continue;
     }
+    const { platform, format } = resolved;
 
     const sale: BookSale = {
       id: randomUUID(),

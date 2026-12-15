@@ -335,7 +335,7 @@ export async function parseBookSalesFile(file) {
   };
 }
 
-export function buildBookSalesFromMapping(rows, mapping, fallbackPlatform, fallbackFormat) {
+export function buildBookSalesFromMapping(rows, mapping, fallbackPlatform) {
   const result = [];
   for (const row of rows) {
     const getRaw = (idx) => (idx >= 0 && idx < row.length ? row[idx] : "");
@@ -354,9 +354,18 @@ export function buildBookSalesFromMapping(rows, mapping, fallbackPlatform, fallb
     const rawPlatform = getStr(mapping.platform);
     const rawFormat = getStr(mapping.format);
 
+    const detectedPlatform = detectPlatformValue(rawPlatform) || detectPlatformValue(marketplace);
+    const detectedFormat = detectFormatValue(rawFormat);
+
+    // Canonical rule: Amazon KDP = Cartaceo (paperback), StreetLib = eBook (ebook)
     const platform =
-      detectPlatformValue(rawPlatform) || detectPlatformValue(marketplace) || fallbackPlatform;
-    const format = detectFormatValue(rawFormat) || fallbackFormat;
+      detectedPlatform ||
+      (detectedFormat === "paperback"
+        ? "amazon_kdp"
+        : detectedFormat === "ebook"
+        ? "streetlib"
+        : fallbackPlatform || "amazon_kdp");
+    const format = platform === "amazon_kdp" ? "paperback" : "ebook";
     const sale_date = parseLocaleDate(getRaw(mapping.sale_date));
     const book_title = getStr(mapping.book_title) || "Rinascita Cieca";
     const notes = getStr(mapping.notes);
@@ -378,10 +387,10 @@ export function buildBookSalesFromMapping(rows, mapping, fallbackPlatform, fallb
 
 const SAMPLE_BOOK_SALES = [
   ["Data", "Piattaforma", "Formato", "Titolo", "Store", "Copie", "Royalty (€)", "Incasso Lordo (€)", "Note"],
-  ["2026-10-05", "Amazon KDP", "Cartaceo", "Rinascita Cieca", "Amazon.it", 14, "61,60", "224,00", "Report mensile KDP"],
-  ["2026-10-08", "Amazon KDP", "eBook", "Rinascita Cieca", "Amazon.it", 22, "76,78", "109,78", "Kindle Store"],
-  ["2026-10-12", "StreetLib", "Cartaceo", "Rinascita Cieca", "IBS / Feltrinelli", 9, "36,90", "144,00", "Distribuzione librerie"],
-  ["2026-10-15", "StreetLib", "eBook", "Rinascita Cieca", "Kobo / Apple Books", 11, "38,50", "54,89", "Store digitali"],
+  ["2026-10-05", "Amazon KDP", "Cartaceo", "Rinascita Cieca", "Amazon.it", 14, "61,60", "224,00", "Report mensile Amazon KDP"],
+  ["2026-10-12", "Amazon KDP", "Cartaceo", "Rinascita Cieca", "Amazon.it", 9, "39,60", "144,00", "Vendite cartaceo"],
+  ["2026-10-15", "StreetLib", "eBook", "Rinascita Cieca", "Kobo / Apple Books", 18, "63,00", "89,82", "Report mensile StreetLib"],
+  ["2026-10-22", "StreetLib", "eBook", "Rinascita Cieca", "IBS / Feltrinelli eBook", 11, "38,50", "54,89", "Store digitali"],
 ];
 
 function triggerDownload(blob, fileName) {

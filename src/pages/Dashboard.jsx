@@ -127,7 +127,6 @@ export default function Dashboard() {
   const { user } = useAuth();
   const [data, setData] = useState(null);
   const [platformFilter, setPlatformFilter] = useState("all"); // "all" | "amazon_kdp" | "streetlib"
-  const [formatFilter, setFormatFilter] = useState("all"); // "all" | "paperback" | "ebook"
   const [chartMetric, setChartMetric] = useState("units"); // "units" | "royalty"
   const [saleDialogOpen, setSaleDialogOpen] = useState(false);
   const [importDialogOpen, setImportDialogOpen] = useState(false);
@@ -228,26 +227,28 @@ export default function Dashboard() {
   const filteredRecentSales = useMemo(() => {
     return (bookSales.recent || []).filter((s) => {
       if (platformFilter !== "all" && s.platform !== platformFilter) return false;
-      if (formatFilter !== "all" && s.format !== formatFilter) return false;
       return true;
     });
-  }, [bookSales.recent, platformFilter, formatFilter]);
+  }, [bookSales.recent, platformFilter]);
 
   const filteredTotals = useMemo(() => {
-    if (platformFilter === "all" && formatFilter === "all") {
+    if (platformFilter === "amazon_kdp") {
       return {
-        units: bookSales.total_units,
-        royalty: bookSales.total_royalty,
+        units: bookSales.by_platform.amazon_kdp.units,
+        royalty: bookSales.by_platform.amazon_kdp.royalty,
       };
     }
-    let units = 0;
-    let royalty = 0;
-    for (const s of filteredRecentSales) {
-      units += Number(s.units) || 0;
-      royalty += Number(s.royalty) || 0;
+    if (platformFilter === "streetlib") {
+      return {
+        units: bookSales.by_platform.streetlib.units,
+        royalty: bookSales.by_platform.streetlib.royalty,
+      };
     }
-    return { units, royalty: Math.round(royalty * 100) / 100 };
-  }, [bookSales.total_units, bookSales.total_royalty, filteredRecentSales, platformFilter, formatFilter]);
+    return {
+      units: bookSales.total_units,
+      royalty: bookSales.total_royalty,
+    };
+  }, [bookSales, platformFilter]);
 
   if (!data)
     return (
@@ -275,33 +276,17 @@ export default function Dashboard() {
     {
       key: "kdp_paperback",
       label: "Amazon KDP · Cartaceo",
-      units: kdp.paperback_units,
-      royalty: kdp.paperback_royalty,
+      units: kdp.units,
+      royalty: kdp.royalty,
       color: "#F59E0B",
-      icon: BookOpen,
-    },
-    {
-      key: "kdp_ebook",
-      label: "Amazon KDP · eBook",
-      units: kdp.ebook_units,
-      royalty: kdp.ebook_royalty,
-      color: "#FB923C",
-      icon: Tablet,
-    },
-    {
-      key: "streetlib_paperback",
-      label: "StreetLib · Cartaceo",
-      units: sl.paperback_units,
-      royalty: sl.paperback_royalty,
-      color: "#38BDF8",
       icon: BookOpen,
     },
     {
       key: "streetlib_ebook",
       label: "StreetLib · eBook",
-      units: sl.ebook_units,
-      royalty: sl.ebook_royalty,
-      color: "#C084FC",
+      units: sl.units,
+      royalty: sl.royalty,
+      color: "#38BDF8",
       icon: Tablet,
     },
   ];
@@ -326,11 +311,10 @@ export default function Dashboard() {
       >
         <h2>Riepilogo accessibile vendite libri Amazon KDP e StreetLib</h2>
         <p>
-          Vendite libri: {bookSales.total_units} copie totali vendute per {fmtEurExact(bookSales.total_royalty)} di royalty.
-          Formato Cartaceo: {bookSales.by_format.paperback.units} copie per {fmtEurExact(bookSales.by_format.paperback.royalty)}.
-          Formato eBook: {bookSales.by_format.ebook.units} copie per {fmtEurExact(bookSales.by_format.ebook.royalty)}.
-          Amazon KDP: {kdp.units} copie ({kdp.paperback_units} cartaceo, {kdp.ebook_units} eBook) con {fmtEurExact(kdp.royalty)} di royalty.
-          StreetLib: {sl.units} copie ({sl.paperback_units} cartaceo, {sl.ebook_units} eBook) con {fmtEurExact(sl.royalty)} di royalty.
+          Vendite libri: {bookSales.total_units} copie totali vendute per{" "}
+          {fmtEurExact(bookSales.total_royalty)} di royalty.
+          Formato Cartaceo su Amazon KDP: {kdp.units} copie per {fmtEurExact(kdp.royalty)} di royalty.
+          Formato eBook su StreetLib: {sl.units} copie per {fmtEurExact(sl.royalty)} di royalty.
         </p>
       </div>
 
@@ -346,8 +330,8 @@ export default function Dashboard() {
             Dashboard.
           </h1>
           <p className="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl leading-relaxed">
-            Monitora le vendite e le royalty dei libri in formato Cartaceo ed eBook provenienti da
-            Amazon KDP e StreetLib.
+            Monitora le vendite e le royalty del formato Cartaceo su Amazon KDP e del formato eBook
+            su StreetLib.
           </p>
         </div>
 
@@ -400,17 +384,17 @@ export default function Dashboard() {
             </h2>
           </div>
 
-          {/* Interactive filters */}
+          {/* Unified Channel & Format filter */}
           <div className="flex flex-wrap items-center gap-2">
             <div
               role="group"
-              aria-label="Filtra per piattaforma"
+              aria-label="Filtra per canale e formato"
               className="inline-flex rounded-lg border border-slate-800 bg-slate-900/80 p-1 gap-1"
             >
               {[
-                { key: "all", label: "Tutti i canali" },
-                { key: "amazon_kdp", label: "Amazon KDP" },
-                { key: "streetlib", label: "StreetLib" },
+                { key: "all", label: "Tutti" },
+                { key: "amazon_kdp", label: "Amazon KDP · Cartaceo" },
+                { key: "streetlib", label: "StreetLib · eBook" },
               ].map((opt) => (
                 <button
                   key={opt.key}
@@ -428,33 +412,6 @@ export default function Dashboard() {
                 </button>
               ))}
             </div>
-
-            <div
-              role="group"
-              aria-label="Filtra per formato"
-              className="inline-flex rounded-lg border border-slate-800 bg-slate-900/80 p-1 gap-1"
-            >
-              {[
-                { key: "all", label: "Tutti i formati" },
-                { key: "paperback", label: "Cartaceo" },
-                { key: "ebook", label: "eBook" },
-              ].map((opt) => (
-                <button
-                  key={opt.key}
-                  type="button"
-                  data-testid={`filter-format-${opt.key}`}
-                  aria-pressed={formatFilter === opt.key}
-                  onClick={() => setFormatFilter(opt.key)}
-                  className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors ${
-                    formatFilter === opt.key
-                      ? "bg-sky-500 text-slate-950 font-bold"
-                      : "text-slate-300 hover:text-white"
-                  }`}
-                >
-                  {opt.label}
-                </button>
-              ))}
-            </div>
           </div>
         </div>
 
@@ -464,7 +421,7 @@ export default function Dashboard() {
             icon={BookOpen}
             label="Copie Vendute"
             value={filteredTotals.units.toLocaleString("it-IT")}
-            sub={`Cartaceo: ${bookSales.by_format.paperback.units} · eBook: ${bookSales.by_format.ebook.units}`}
+            sub={`Amazon Cartaceo: ${kdp.units} · StreetLib eBook: ${sl.units}`}
             accent="#10B981"
             testid="kpi-book-total-units"
           />
@@ -472,23 +429,23 @@ export default function Dashboard() {
             icon={Coins}
             label="Royalty Totali"
             value={fmtEurExact(filteredTotals.royalty)}
-            sub={`Cartaceo: ${fmtEurExact(bookSales.by_format.paperback.royalty)} · eBook: ${fmtEurExact(bookSales.by_format.ebook.royalty)}`}
+            sub={`Cartaceo: ${fmtEurExact(kdp.royalty)} · eBook: ${fmtEurExact(sl.royalty)}`}
             accent="#C084FC"
             testid="kpi-book-total-royalty"
           />
           <Kpi
             icon={ShoppingBag}
-            label="Amazon KDP"
+            label="Amazon KDP · Cartaceo"
             value={`${kdp.units} copie`}
-            sub={`Cartaceo: ${kdp.paperback_units} · eBook: ${kdp.ebook_units} · ${fmtEurExact(kdp.royalty)}`}
+            sub={`Formato Cartaceo · Royalty ${fmtEurExact(kdp.royalty)}`}
             accent="#F59E0B"
             testid="kpi-book-kdp"
           />
           <Kpi
             icon={Store}
-            label="StreetLib"
+            label="StreetLib · eBook"
             value={`${sl.units} copie`}
-            sub={`Cartaceo: ${sl.paperback_units} · eBook: ${sl.ebook_units} · ${fmtEurExact(sl.royalty)}`}
+            sub={`Formato eBook · Royalty ${fmtEurExact(sl.royalty)}`}
             accent="#38BDF8"
             testid="kpi-book-streetlib"
           />
@@ -504,7 +461,7 @@ export default function Dashboard() {
                   Andamento Mensile Vendite Libri
                 </h3>
                 <p className="text-xs text-slate-400 mt-0.5">
-                  Confronto tra Amazon KDP e StreetLib suddiviso tra Cartaceo ed eBook
+                  Confronto tra formato Cartaceo (Amazon KDP) e formato eBook (StreetLib)
                 </p>
               </div>
               <div
@@ -582,14 +539,12 @@ export default function Dashboard() {
                 {/* Accessible table for screen readers */}
                 <div className="sr-only">
                   <table>
-                    <caption>Vendite mensili di libri da Amazon KDP e StreetLib</caption>
+                    <caption>Vendite mensili di libri: Cartaceo Amazon KDP ed eBook StreetLib</caption>
                     <thead>
                       <tr>
                         <th scope="col">Mese</th>
-                        <th scope="col">Amazon KDP Cartaceo</th>
-                        <th scope="col">Amazon KDP eBook</th>
-                        <th scope="col">StreetLib Cartaceo</th>
-                        <th scope="col">StreetLib eBook</th>
+                        <th scope="col">Amazon KDP · Cartaceo</th>
+                        <th scope="col">StreetLib · eBook</th>
                         <th scope="col">Royalty Totali</th>
                       </tr>
                     </thead>
@@ -598,8 +553,6 @@ export default function Dashboard() {
                         <tr key={m.month}>
                           <th scope="row">{m.month}</th>
                           <td>{m.amazon_kdp_paperback} copie</td>
-                          <td>{m.amazon_kdp_ebook} copie</td>
-                          <td>{m.streetlib_paperback} copie</td>
                           <td>{m.streetlib_ebook} copie</td>
                           <td>{fmtEurExact(m.total_royalty)}</td>
                         </tr>
@@ -631,27 +584,15 @@ export default function Dashboard() {
                         <>
                           <Bar
                             dataKey="amazon_kdp_paperback"
-                            name="KDP Cartaceo"
+                            name="Amazon KDP · Cartaceo"
                             stackId="a"
                             fill="#F59E0B"
                           />
                           <Bar
-                            dataKey="amazon_kdp_ebook"
-                            name="KDP eBook"
-                            stackId="a"
-                            fill="#FB923C"
-                          />
-                          <Bar
-                            dataKey="streetlib_paperback"
-                            name="StreetLib Cartaceo"
+                            dataKey="streetlib_ebook"
+                            name="StreetLib · eBook"
                             stackId="a"
                             fill="#38BDF8"
-                          />
-                          <Bar
-                            dataKey="streetlib_ebook"
-                            name="StreetLib eBook"
-                            stackId="a"
-                            fill="#C084FC"
                             radius={[6, 6, 0, 0]}
                           />
                         </>
@@ -659,13 +600,13 @@ export default function Dashboard() {
                         <>
                           <Bar
                             dataKey="amazon_kdp_royalty"
-                            name="Royalty Amazon KDP"
+                            name="Royalty Cartaceo · Amazon KDP"
                             stackId="r"
                             fill="#F59E0B"
                           />
                           <Bar
                             dataKey="streetlib_royalty"
-                            name="Royalty StreetLib"
+                            name="Royalty eBook · StreetLib"
                             stackId="r"
                             fill="#38BDF8"
                             radius={[6, 6, 0, 0]}
@@ -740,18 +681,15 @@ export default function Dashboard() {
                 Elenco cronologico delle vendite registrate o importate da Amazon KDP e StreetLib
               </p>
             </div>
-            {(platformFilter !== "all" || formatFilter !== "all") && (
+            {platformFilter !== "all" && (
               <Button
                 type="button"
                 variant="outline"
                 size="sm"
-                onClick={() => {
-                  setPlatformFilter("all");
-                  setFormatFilter("all");
-                }}
+                onClick={() => setPlatformFilter("all")}
                 className="border-slate-700 bg-slate-950 text-slate-300 text-xs h-8"
               >
-                Rimuovi filtri
+                Mostra tutti
               </Button>
             )}
           </div>
@@ -802,15 +740,15 @@ export default function Dashboard() {
                       <td className="p-3.5 whitespace-nowrap">
                         <span
                           className={`inline-flex items-center gap-1.5 text-xs font-semibold ${
-                            s.format === "paperback" ? "text-emerald-400" : "text-purple-300"
+                            s.platform === "amazon_kdp" ? "text-amber-300" : "text-sky-300"
                           }`}
                         >
-                          {s.format === "paperback" ? (
+                          {s.platform === "amazon_kdp" ? (
                             <BookOpen size={13} aria-hidden="true" />
                           ) : (
                             <Tablet size={13} aria-hidden="true" />
                           )}
-                          {s.format === "paperback" ? "Cartaceo" : "eBook"}
+                          {s.platform === "amazon_kdp" ? "Cartaceo" : "eBook"}
                         </span>
                       </td>
                       <td className="p-3.5">
@@ -865,55 +803,54 @@ export default function Dashboard() {
       </section>
 
       {/* ============================================================
-          GRAFICI DEDICATI PER FORMATO: CARTACEO & EBOOK
+          GRAFICI DEDICATI PER FORMATO: CARTACEO (AMAZON KDP) & EBOOK (STREETLIB)
           ============================================================ */}
       <section
-        aria-label="Grafici vendite per formato Cartaceo ed eBook"
+        aria-label="Grafici vendite per formato Cartaceo Amazon KDP ed eBook StreetLib"
         data-testid="book-format-charts"
         className="space-y-6 pt-2 border-t border-slate-800/80"
       >
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {/* Chart 1: Formato Cartaceo (Amazon KDP vs StreetLib) */}
+          {/* Chart 1: Formato Cartaceo (solo Amazon KDP) */}
           <article
-            aria-label="Grafico vendite formato Cartaceo"
+            aria-label="Grafico vendite formato Cartaceo su Amazon KDP"
             data-testid="chart-paperback-sales"
             className="surface rounded-xl border-2 border-slate-800 bg-slate-900/60 p-6"
           >
             <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
               <div>
                 <h2 className="font-display text-xl font-bold text-slate-100 flex items-center gap-2">
-                  <BookOpen size={18} className="text-emerald-400" aria-hidden="true" />
-                  Vendite Formato Cartaceo
+                  <BookOpen size={18} className="text-amber-400" aria-hidden="true" />
+                  Vendite Cartaceo · Amazon KDP
                 </h2>
                 <p className="text-xs text-slate-400 mt-0.5">
-                  Copie cartacee mensili: Amazon KDP vs StreetLib
+                  Copie cartacee mensili vendute esclusivamente su Amazon KDP
                 </p>
               </div>
               <Badge
                 variant="outline"
-                className="border-emerald-500/40 bg-emerald-950/40 text-emerald-300 font-mono text-xs"
+                className="border-amber-500/40 bg-amber-950/40 text-amber-300 font-mono text-xs"
               >
-                {bookSales.by_format.paperback.units} copie ·{" "}
-                {fmtEurExact(bookSales.by_format.paperback.royalty)}
+                {kdp.units} copie · {fmtEurExact(kdp.royalty)}
               </Badge>
             </div>
 
             {bookSales.monthly.length === 0 ? (
               <div className="h-[260px] rounded-xl border-2 border-dashed border-slate-800 flex flex-col items-center justify-center text-center p-6 text-slate-400 text-xs">
                 <BookOpen size={24} className="text-slate-600 mb-2" aria-hidden="true" />
-                Nessuna vendita cartacea registrata. Registra o importa vendite per visualizzare il
-                grafico.
+                Nessuna vendita cartacea registrata su Amazon KDP. Registra o importa vendite per
+                visualizzare il grafico.
               </div>
             ) : (
               <>
                 <div className="sr-only">
                   <table>
-                    <caption>Vendite mensili di libri in formato Cartaceo</caption>
+                    <caption>Vendite mensili in formato Cartaceo su Amazon KDP</caption>
                     <thead>
                       <tr>
                         <th scope="col">Mese</th>
-                        <th scope="col">Amazon KDP Cartaceo</th>
-                        <th scope="col">StreetLib Cartaceo</th>
+                        <th scope="col">Copie Cartaceo (Amazon KDP)</th>
+                        <th scope="col">Royalty</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -921,7 +858,7 @@ export default function Dashboard() {
                         <tr key={m.month}>
                           <th scope="row">{m.month}</th>
                           <td>{m.amazon_kdp_paperback} copie</td>
-                          <td>{m.streetlib_paperback} copie</td>
+                          <td>{fmtEurExact(m.amazon_kdp_royalty)}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -941,14 +878,8 @@ export default function Dashboard() {
                       <Legend wrapperStyle={{ fontSize: "12px", color: "#cbd5e1" }} />
                       <Bar
                         dataKey="amazon_kdp_paperback"
-                        name="Amazon KDP Cartaceo"
-                        fill="#10B981"
-                        radius={BAR_RADIUS_SM}
-                      />
-                      <Bar
-                        dataKey="streetlib_paperback"
-                        name="StreetLib Cartaceo"
-                        fill="#38BDF8"
+                        name="Cartaceo · Amazon KDP"
+                        fill="#F59E0B"
                         radius={BAR_RADIUS_SM}
                       />
                     </BarChart>
@@ -958,55 +889,54 @@ export default function Dashboard() {
             )}
           </article>
 
-          {/* Chart 2: Formato eBook (Amazon KDP vs StreetLib) */}
+          {/* Chart 2: Formato eBook (solo StreetLib) */}
           <article
-            aria-label="Grafico vendite formato eBook"
+            aria-label="Grafico vendite formato eBook su StreetLib"
             data-testid="chart-ebook-sales"
             className="surface rounded-xl border-2 border-slate-800 bg-slate-900/60 p-6"
           >
             <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
               <div>
                 <h2 className="font-display text-xl font-bold text-slate-100 flex items-center gap-2">
-                  <Tablet size={18} className="text-purple-400" aria-hidden="true" />
-                  Vendite Formato eBook
+                  <Tablet size={18} className="text-sky-400" aria-hidden="true" />
+                  Vendite eBook · StreetLib
                 </h2>
                 <p className="text-xs text-slate-400 mt-0.5">
-                  Copie eBook mensili: Amazon KDP vs StreetLib
+                  Copie eBook mensili vendute esclusivamente su StreetLib
                 </p>
               </div>
               <Badge
                 variant="outline"
-                className="border-purple-500/40 bg-purple-950/40 text-purple-300 font-mono text-xs"
+                className="border-sky-500/40 bg-sky-950/40 text-sky-300 font-mono text-xs"
               >
-                {bookSales.by_format.ebook.units} copie ·{" "}
-                {fmtEurExact(bookSales.by_format.ebook.royalty)}
+                {sl.units} copie · {fmtEurExact(sl.royalty)}
               </Badge>
             </div>
 
             {bookSales.monthly.length === 0 ? (
               <div className="h-[260px] rounded-xl border-2 border-dashed border-slate-800 flex flex-col items-center justify-center text-center p-6 text-slate-400 text-xs">
                 <Tablet size={24} className="text-slate-600 mb-2" aria-hidden="true" />
-                Nessuna vendita eBook registrata. Registra o importa vendite per visualizzare il
-                grafico.
+                Nessuna vendita eBook registrata su StreetLib. Registra o importa vendite per
+                visualizzare il grafico.
               </div>
             ) : (
               <>
                 <div className="sr-only">
                   <table>
-                    <caption>Vendite mensili di libri in formato eBook</caption>
+                    <caption>Vendite mensili in formato eBook su StreetLib</caption>
                     <thead>
                       <tr>
                         <th scope="col">Mese</th>
-                        <th scope="col">Amazon KDP eBook</th>
-                        <th scope="col">StreetLib eBook</th>
+                        <th scope="col">Copie eBook (StreetLib)</th>
+                        <th scope="col">Royalty</th>
                       </tr>
                     </thead>
                     <tbody>
                       {bookSales.monthly.map((m) => (
                         <tr key={m.month}>
                           <th scope="row">{m.month}</th>
-                          <td>{m.amazon_kdp_ebook} copie</td>
                           <td>{m.streetlib_ebook} copie</td>
+                          <td>{fmtEurExact(m.streetlib_royalty)}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -1025,15 +955,9 @@ export default function Dashboard() {
                       />
                       <Legend wrapperStyle={{ fontSize: "12px", color: "#cbd5e1" }} />
                       <Bar
-                        dataKey="amazon_kdp_ebook"
-                        name="Amazon KDP eBook"
-                        fill="#F59E0B"
-                        radius={BAR_RADIUS_SM}
-                      />
-                      <Bar
                         dataKey="streetlib_ebook"
-                        name="StreetLib eBook"
-                        fill="#C084FC"
+                        name="eBook · StreetLib"
+                        fill="#38BDF8"
                         radius={BAR_RADIUS_SM}
                       />
                     </BarChart>
@@ -1044,9 +968,9 @@ export default function Dashboard() {
           </article>
         </div>
 
-        {/* Chart 3: Royalty Mensili — Cartaceo vs eBook */}
+        {/* Chart 3: Royalty Mensili — Cartaceo (Amazon KDP) vs eBook (StreetLib) */}
         <article
-          aria-label="Royalty mensili per formato Cartaceo ed eBook"
+          aria-label="Royalty mensili: Cartaceo Amazon KDP contro eBook StreetLib"
           data-testid="chart-format-royalties"
           className="surface rounded-xl border-2 border-slate-800 bg-slate-900/60 p-6"
         >
@@ -1054,41 +978,43 @@ export default function Dashboard() {
             <div>
               <h2 className="font-display text-xl font-bold text-slate-100 flex items-center gap-2">
                 <Coins size={18} className="text-amber-400" aria-hidden="true" />
-                Royalty Mensili: Cartaceo vs eBook (€)
+                Royalty Mensili: Cartaceo (Amazon KDP) vs eBook (StreetLib)
               </h2>
               <p className="text-xs text-slate-400 mt-0.5">
-                Confronto mensile delle royalty maturate dai libri cartacei e dagli eBook
+                Confronto mensile delle royalty maturate dal Cartaceo su Amazon KDP e dagli eBook su
+                StreetLib
               </p>
             </div>
             <span className="font-mono text-xs text-slate-300">
-              Totale: <strong className="text-emerald-400">{fmtEurExact(bookSales.total_royalty)}</strong>
+              Totale:{" "}
+              <strong className="text-emerald-400">{fmtEurExact(bookSales.total_royalty)}</strong>
             </span>
           </div>
 
           {bookSales.monthly.length === 0 ? (
             <div className="h-[240px] rounded-xl border-2 border-dashed border-slate-800 flex flex-col items-center justify-center text-center p-6 text-slate-400 text-xs">
               <Coins size={24} className="text-slate-600 mb-2" aria-hidden="true" />
-              Le royalty mensili di Cartaceo ed eBook appariranno qui non appena registrerai o
-              importerai le prime vendite.
+              Le royalty mensili di Cartaceo (Amazon KDP) ed eBook (StreetLib) appariranno qui non
+              appena registrerai o importerai le prime vendite.
             </div>
           ) : (
             <>
               <div className="sr-only">
                 <table>
-                  <caption>Royalty mensili in euro per formato Cartaceo ed eBook</caption>
+                  <caption>Royalty mensili in euro: Cartaceo Amazon KDP ed eBook StreetLib</caption>
                   <thead>
                     <tr>
                       <th scope="col">Mese</th>
-                      <th scope="col">Royalty Cartaceo</th>
-                      <th scope="col">Royalty eBook</th>
+                      <th scope="col">Royalty Cartaceo (Amazon KDP)</th>
+                      <th scope="col">Royalty eBook (StreetLib)</th>
                     </tr>
                   </thead>
                   <tbody>
                     {bookSales.monthly.map((m) => (
                       <tr key={m.month}>
                         <th scope="row">{m.month}</th>
-                        <td>{fmtEurExact(m.paperback_royalty)}</td>
-                        <td>{fmtEurExact(m.ebook_royalty)}</td>
+                        <td>{fmtEurExact(m.amazon_kdp_royalty)}</td>
+                        <td>{fmtEurExact(m.streetlib_royalty)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -1107,15 +1033,15 @@ export default function Dashboard() {
                     />
                     <Legend wrapperStyle={{ fontSize: "12px", color: "#cbd5e1" }} />
                     <Bar
-                      dataKey="paperback_royalty"
-                      name="Royalty Cartaceo (€)"
-                      fill="#10B981"
+                      dataKey="amazon_kdp_royalty"
+                      name="Cartaceo · Amazon KDP (€)"
+                      fill="#F59E0B"
                       radius={BAR_RADIUS_SM}
                     />
                     <Bar
-                      dataKey="ebook_royalty"
-                      name="Royalty eBook (€)"
-                      fill="#C084FC"
+                      dataKey="streetlib_royalty"
+                      name="eBook · StreetLib (€)"
+                      fill="#38BDF8"
                       radius={BAR_RADIUS_SM}
                     />
                   </BarChart>
@@ -1154,7 +1080,10 @@ export default function Dashboard() {
               Vuoi eliminare la vendita del{" "}
               <strong className="text-slate-100">{confirmDeleteSale?.sale_date}</strong> (
               {confirmDeleteSale?.units} copie ·{" "}
-              {confirmDeleteSale?.platform === "amazon_kdp" ? "Amazon KDP" : "StreetLib"})?
+              {confirmDeleteSale?.platform === "amazon_kdp"
+                ? "Amazon KDP · Cartaceo"
+                : "StreetLib · eBook"}
+              )?
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>

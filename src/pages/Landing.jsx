@@ -7,7 +7,6 @@ import { useConsent } from "@/contexts/ConsentContext";
 import BookMockup3D from "@/components/BookMockup3D";
 import BookOrderDialog from "@/components/BookOrderDialog";
 import {
-  BOOK_PDF_URL,
   COVER_IMAGE_URL,
   BOOK_STATS,
   EDITORIAL_MEDIA,
@@ -28,7 +27,6 @@ import {
   ArrowRight,
   ArrowLeft,
   LogIn,
-  PhoneCall,
   BookOpen,
   BookMarked,
   Compass,
@@ -267,13 +265,6 @@ export default function Landing() {
                 >
                   Contatti
                 </a>
-                <Link
-                  to="/prenota"
-                  data-testid="nav-book"
-                  className="hero-muted hover:hero-gold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-400 rounded px-1"
-                >
-                  Consulenza
-                </Link>
               </nav>
             </div>
 
@@ -428,14 +419,6 @@ export default function Landing() {
               <Mail size={18} className="hero-gold shrink-0" aria-hidden="true" />
               <span>Contatti dell&apos;Autore</span>
             </a>
-            <Link
-              to="/prenota"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="flex items-center gap-3 px-3 py-3 rounded-lg text-base font-medium hero-ivory hover:rc-surface-card hover:hero-gold transition-colors"
-            >
-              <PhoneCall size={18} className="hero-gold shrink-0" aria-hidden="true" />
-              <span>Prenota Consulenza</span>
-            </Link>
 
             <div className="pt-3 border-t rc-border mt-3 space-y-1.5">
               <p className="text-[11px] uppercase font-mono tracking-widest hero-gold px-3 mb-2 font-semibold">
@@ -474,21 +457,6 @@ export default function Landing() {
                 <ShoppingBag size={18} aria-hidden="true" /> Ordina la tua copia
               </Button>
             </Link>
-            <a
-              href={BOOK_PDF_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="block"
-            >
-              <Button
-                type="button"
-                variant="outline"
-                className="w-full hero-cta-secondary h-11 text-sm font-semibold gap-2"
-              >
-                <FileText size={16} aria-hidden="true" /> Anteprima PDF (170 pp.)
-              </Button>
-            </a>
           </div>
         </aside>
 
