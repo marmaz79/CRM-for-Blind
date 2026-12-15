@@ -42,7 +42,11 @@ import {
   ChevronRight,
   ExternalLink,
   Info,
+  Upload,
+  Download,
 } from "lucide-react";
+import ImportContactsDialog from "@/components/ImportContactsDialog";
+import { exportContactsXlsx } from "@/lib/contactImporter";
 
 export default function EmailMarketing() {
   const { user } = useAuth();
@@ -73,6 +77,7 @@ export default function EmailMarketing() {
   const [isEditStepOpen, setIsEditStepOpen] = useState(false);
   const [isNewCampaignOpen, setIsNewCampaignOpen] = useState(false);
   const [isNewSubscriberOpen, setIsNewSubscriberOpen] = useState(false);
+  const [isImportSubscribersOpen, setIsImportSubscribersOpen] = useState(false);
   const [isTestEmailOpen, setIsTestEmailOpen] = useState(false);
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
 
@@ -301,14 +306,56 @@ export default function EmailMarketing() {
     }
   };
 
-  // Sync Subscribers from CRM
+  // Sync Subscribers from CRM (bidirectional)
   const handleSyncCRM = async () => {
     try {
-      const { data } = await api.post("/email-marketing/subscribers/sync");
-      toast.success(`Sincronizzazione completata! Aggiunti ${data.added} nuovi contatti dai Clienti e Lead del CRM.`);
+      const { data } = await api.post("/email-marketing/subscribers/sync", {
+        bidirectional: true,
+      });
+      toast.success(
+        `Sincronizzazione completata! Aggiunti ${data.added || 0} contatti all'audience e ${
+          data.added_customers || 0
+        } alla rubrica Clienti.`
+      );
       fetchData();
     } catch (err) {
       toast.error("Errore durante la sincronizzazione con il CRM.");
+    }
+  };
+
+  // Bulk import subscribers from CSV / Excel
+  const handleImportSubscribers = async ({
+    contacts,
+    skipDuplicates,
+    syncOtherSection,
+    defaultTags,
+  }) => {
+    const { data } = await api.post("/email-marketing/subscribers/import", {
+      contacts,
+      skipDuplicates,
+      syncToCustomers: syncOtherSection,
+      defaultTags,
+    });
+    const parts = [];
+    if (data.imported > 0) parts.push(`${data.imported} contatti email importati`);
+    if (data.synced_customers > 0) parts.push(`${data.synced_customers} aggiunti ai Clienti`);
+    if (data.skipped > 0) parts.push(`${data.skipped} duplicati saltati`);
+    toast.success(
+      parts.length > 0
+        ? `Importazione completata: ${parts.join(", ")}.`
+        : "Nessun nuovo contatto aggiunto (tutti già presenti)."
+    );
+    await fetchData();
+  };
+
+  // Delete Subscriber
+  const handleDeleteSubscriber = async (subId) => {
+    try {
+      await api.delete(`/email-marketing/subscribers/${subId}`);
+      setSubscribers((prev) => prev.filter((s) => s.id !== subId));
+      toast.success("Contatto rimosso dall'audience.");
+    } catch (err) {
+      toast.error("Errore durante la rimozione del contatto.");
     }
   };
 
@@ -928,7 +975,7 @@ export default function EmailMarketing() {
               </p>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2.5">
               <div className="relative">
                 <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
                 <Input
@@ -939,6 +986,22 @@ export default function EmailMarketing() {
                   className="pl-9 bg-slate-950 border border-white text-slate-100 text-xs h-9 w-52 placeholder:text-white"
                 />
               </div>
+              <Button
+                type="button"
+                onClick={() => setIsImportSubscribersOpen(true)}
+                data-testid="import-subscribers-btn"
+                className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs h-9 gap-1.5"
+              >
+                <Upload size={14} aria-hidden="true" /> Importa CSV / Excel
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => exportContactsXlsx(subscribers, "contatti-email-marketing.xlsx")}
+                className="border-slate-700 bg-slate-900 text-slate-200 hover:bg-slate-800 text-xs h-9 gap-1.5"
+              >
+                <Download size={14} aria-hidden="true" /> Esporta Excel
+              </Button>
               <Button
                 type="button"
                 onClick={() => setIsNewSubscriberOpen(true)}
@@ -1003,10 +1066,22 @@ export default function EmailMarketing() {
                           </div>
                         </td>
                         <td className="p-4 text-right pr-6">
-                          <span className="inline-flex items-center gap-1.5 text-xs text-emerald-400 font-medium">
-                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                            Iscritto
-                          </span>
+                          <div className="inline-flex items-center gap-3">
+                            <span className="inline-flex items-center gap-1.5 text-xs text-emerald-400 font-medium">
+                              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                              Iscritto
+                            </span>
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => handleDeleteSubscriber(sub.id)}
+                              aria-label={`Elimina contatto ${sub.email}`}
+                              className="text-slate-400 hover:text-rose-400 h-7 px-1.5"
+                            >
+                              <Trash2 size={14} aria-hidden="true" />
+                            </Button>
+                          </div>
                         </td>
                       </tr>
                     ))}
@@ -1014,6 +1089,14 @@ export default function EmailMarketing() {
               </table>
             </div>
           </div>
+
+          <ImportContactsDialog
+            open={isImportSubscribersOpen}
+            onOpenChange={setIsImportSubscribersOpen}
+            onImportSubmit={handleImportSubscribers}
+            existingEmails={subscribers.map((s) => s.email)}
+            mode="subscribers"
+          />
         </div>
       )}
 

@@ -192,7 +192,7 @@ export interface EmailSubscriber {
   email: string;
   company?: string;
   status: "subscribed" | "unsubscribed" | "bounced";
-  source: "lead" | "customer" | "booking" | "manual";
+  source: "lead" | "customer" | "booking" | "manual" | "import";
   active_sequence_name?: string;
   current_step?: number;
   tags: string[];
@@ -211,6 +211,23 @@ export interface EmailLog {
   sent_at: string;
 }
 
+export interface BookSale {
+  id: string;
+  owner_id: string;
+  book_title: string;
+  platform: "amazon_kdp" | "streetlib";
+  format: "paperback" | "ebook";
+  units: number;
+  royalty: number;
+  gross_revenue?: number;
+  marketplace?: string;
+  sale_date: string; // YYYY-MM-DD
+  notes?: string;
+  source: "manual" | "import";
+  created_at: string;
+  updated_at: string;
+}
+
 // In-memory collections with persistent disk storage backup
 const users: Map<string, User> = new Map();
 const customers: Map<string, Customer> = new Map();
@@ -224,6 +241,7 @@ const emailSequences: Map<string, EmailSequence> = new Map();
 const emailCampaigns: Map<string, EmailCampaign> = new Map();
 const emailSubscribers: Map<string, EmailSubscriber> = new Map();
 const emailLogs: Map<string, EmailLog> = new Map();
+const bookSales: Map<string, BookSale> = new Map();
 
 const DATA_DIR = path.join(__dirname, "data");
 const DATA_FILE = path.join(DATA_DIR, "db.json");
@@ -250,6 +268,7 @@ export function saveToDisk() {
       emailCampaigns: Array.from(emailCampaigns.entries()),
       emailSubscribers: Array.from(emailSubscribers.entries()),
       emailLogs: Array.from(emailLogs.entries()),
+      bookSales: Array.from(bookSales.entries()),
       saved_at: new Date().toISOString(),
     };
     fs.writeFileSync(DATA_FILE, JSON.stringify(payload, null, 2), "utf-8");
@@ -317,9 +336,13 @@ export function loadFromDisk(): boolean {
         emailLogs.clear();
         for (const [k, v] of data.emailLogs) emailLogs.set(k, v);
       }
+      if (Array.isArray(data.bookSales)) {
+        bookSales.clear();
+        for (const [k, v] of data.bookSales) bookSales.set(k, v);
+      }
       console.log(
         `[Storage] Persistent database loaded from ${DATA_FILE}: ` +
-        `${funnels.size} funnels, ${bookings.size} bookings, ${customers.size} customers, ${leads.size} leads, ${payments.size} payments, ${emailSequences.size} email sequences.`
+        `${funnels.size} funnels, ${bookings.size} bookings, ${customers.size} customers, ${leads.size} leads, ${payments.size} payments, ${emailSequences.size} email sequences, ${bookSales.size} book sales.`
       );
       return true;
     }
@@ -911,7 +934,7 @@ if (!loadFromDisk()) {
 // Express App
 const app = express();
 
-app.use(express.json());
+app.use(express.json({ limit: "10mb" }));
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 
@@ -1112,24 +1135,218 @@ api.get("/customers", requireAuth, (req, res) => {
   res.json(filtered);
 });
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function sanitizeStr(val: unknown, maxLen = 256): string {
+  if (val == null) return "";
+  return String(val).trim().slice(0, maxLen);
+}
+
+function sanitizeTags(val: unknown, fallback: string[] = []): string[] {
+  if (Array.isArray(val)) {
+    const cleaned = val
+      .map((t) => sanitizeStr(t, 40))
+      .filter(Boolean)
+      .slice(0, 20);
+    return cleaned.length > 0 ? cleaned : fallback;
+  }
+  if (typeof val === "string" && val.trim()) {
+    const cleaned = val
+      .split(/[;,]/)
+      .map((t) => sanitizeStr(t, 40))
+      .filter(Boolean)
+      .slice(0, 20);
+    return cleaned.length > 0 ? cleaned : fallback;
+  }
+  return fallback;
+}
+
+function deriveNameFromEmail(email: string): string {
+  const local = email.split("@")[0] || "Contatto";
+  return local
+    .replace(/[._-]+/g, " ")
+    .replace(/\b\w/g, (ch) => ch.toUpperCase())
+    .trim()
+    .slice(0, 120);
+}
+
 api.post("/customers", requireAuth, (req, res) => {
   const user = (req as any).user;
+  const email = sanitizeStr(req.body.email, 256).toLowerCase();
+  const rawName = sanitizeStr(req.body.name, 120);
+  const name = rawName || (email ? deriveNameFromEmail(email) : "");
+  if (!name) {
+    return res.status(400).json({ detail: "Inserisci almeno il nome o un indirizzo email valido." });
+  }
   const doc: Customer = {
     id: randomUUID(),
     owner_id: user.id,
-    name: req.body.name,
-    email: req.body.email || "",
-    phone: req.body.phone || "",
-    company: req.body.company || "",
-    address: req.body.address || "",
-    tags: Array.isArray(req.body.tags) ? req.body.tags : [],
-    notes: req.body.notes || "",
+    name,
+    email,
+    phone: sanitizeStr(req.body.phone, 50),
+    company: sanitizeStr(req.body.company, 120),
+    address: sanitizeStr(req.body.address, 240),
+    tags: sanitizeTags(req.body.tags, []),
+    notes: sanitizeStr(req.body.notes, 2000),
     created_at: nowIso(),
     updated_at: nowIso(),
   };
   customers.set(doc.id, doc);
+
+  // Sync valid email automatically to Email Marketing contacts if not already present
+  if (doc.email && EMAIL_REGEX.test(doc.email) && req.body.sync_email !== false) {
+    const existsSub = Array.from(emailSubscribers.values()).some(
+      (s) => canAccess(s.owner_id, user) && s.email.toLowerCase() === doc.email
+    );
+    if (!existsSub) {
+      const sub: EmailSubscriber = {
+        id: randomUUID(),
+        owner_id: user.id,
+        name: doc.name,
+        email: doc.email,
+        company: doc.company || "",
+        status: "subscribed",
+        source: "customer",
+        active_sequence_name: "Follow-up Nuovi Lead & Nurturing B2B",
+        current_step: 1,
+        tags: doc.tags && doc.tags.length > 0 ? doc.tags : ["Cliente"],
+        created_at: nowIso(),
+        last_activity_at: nowIso(),
+      };
+      emailSubscribers.set(sub.id, sub);
+    }
+  }
+
   saveToDisk();
   res.json(doc);
+});
+
+api.post("/customers/import", requireAuth, (req, res) => {
+  const user = (req as any).user;
+  const rawContacts = Array.isArray(req.body?.contacts) ? req.body.contacts : null;
+  if (!rawContacts || rawContacts.length === 0) {
+    return res.status(400).json({ detail: "Nessun contatto da importare nel file selezionato." });
+  }
+  if (rawContacts.length > 5000) {
+    return res.status(400).json({ detail: "Puoi importare al massimo 5.000 contatti per volta." });
+  }
+
+  const syncToEmailMarketing = req.body?.syncToEmailMarketing !== false;
+  const skipDuplicates = req.body?.skipDuplicates !== false;
+  const defaultTags = sanitizeTags(req.body?.defaultTags, ["Importato"]);
+
+  const existingCustomerEmails = new Set(
+    Array.from(customers.values())
+      .filter((c) => canAccess(c.owner_id, user) && c.email)
+      .map((c) => c.email!.toLowerCase().trim())
+  );
+  const existingSubscriberEmails = new Set(
+    Array.from(emailSubscribers.values())
+      .filter((s) => canAccess(s.owner_id, user) && s.email)
+      .map((s) => s.email.toLowerCase().trim())
+  );
+
+  const createdCustomers: Customer[] = [];
+  let skipped = 0;
+  let invalid = 0;
+  let syncedSubscribers = 0;
+
+  for (const row of rawContacts) {
+    if (!row || typeof row !== "object") {
+      invalid++;
+      continue;
+    }
+
+    const email = sanitizeStr((row as any).email, 256).toLowerCase();
+    const firstName = sanitizeStr((row as any).first_name, 60);
+    const lastName = sanitizeStr((row as any).last_name, 60);
+    const combinedName = [firstName, lastName].filter(Boolean).join(" ").trim();
+    const rawName = sanitizeStr((row as any).name, 120) || combinedName;
+    const name = rawName || (email && EMAIL_REGEX.test(email) ? deriveNameFromEmail(email) : "");
+
+    if (!name && !email) {
+      invalid++;
+      continue;
+    }
+    if (email && !EMAIL_REGEX.test(email)) {
+      invalid++;
+      continue;
+    }
+
+    if (skipDuplicates && email && existingCustomerEmails.has(email)) {
+      skipped++;
+      // Even if customer already exists, ensure email subscriber exists if sync is requested
+      if (syncToEmailMarketing && !existingSubscriberEmails.has(email)) {
+        const sub: EmailSubscriber = {
+          id: randomUUID(),
+          owner_id: user.id,
+          name: name || deriveNameFromEmail(email),
+          email,
+          company: sanitizeStr((row as any).company, 120),
+          status: "subscribed",
+          source: "import",
+          active_sequence_name: "Follow-up Nuovi Lead & Nurturing B2B",
+          current_step: 1,
+          tags: Array.from(new Set([...sanitizeTags((row as any).tags, []), ...defaultTags])),
+          created_at: nowIso(),
+          last_activity_at: nowIso(),
+        };
+        emailSubscribers.set(sub.id, sub);
+        existingSubscriberEmails.add(email);
+        syncedSubscribers++;
+      }
+      continue;
+    }
+
+    const rowTags = Array.from(new Set([...sanitizeTags((row as any).tags, []), ...defaultTags]));
+    const doc: Customer = {
+      id: randomUUID(),
+      owner_id: user.id,
+      name: name || deriveNameFromEmail(email),
+      email,
+      phone: sanitizeStr((row as any).phone, 50),
+      company: sanitizeStr((row as any).company, 120),
+      address: sanitizeStr((row as any).address, 240),
+      tags: rowTags,
+      notes: sanitizeStr((row as any).notes, 2000),
+      created_at: nowIso(),
+      updated_at: nowIso(),
+    };
+
+    customers.set(doc.id, doc);
+    createdCustomers.push(doc);
+    if (email) existingCustomerEmails.add(email);
+
+    if (syncToEmailMarketing && email && !existingSubscriberEmails.has(email)) {
+      const sub: EmailSubscriber = {
+        id: randomUUID(),
+        owner_id: user.id,
+        name: doc.name,
+        email,
+        company: doc.company || "",
+        status: "subscribed",
+        source: "import",
+        active_sequence_name: "Follow-up Nuovi Lead & Nurturing B2B",
+        current_step: 1,
+        tags: rowTags.length > 0 ? rowTags : ["Importato"],
+        created_at: nowIso(),
+        last_activity_at: nowIso(),
+      };
+      emailSubscribers.set(sub.id, sub);
+      existingSubscriberEmails.add(email);
+      syncedSubscribers++;
+    }
+  }
+
+  saveToDisk();
+  res.status(201).json({
+    ok: true,
+    imported: createdCustomers.length,
+    skipped,
+    invalid,
+    synced_subscribers: syncedSubscribers,
+    customers: createdCustomers,
+  });
 });
 
 api.get("/customers/:cid", requireAuth, (req, res) => {
@@ -1589,11 +1806,369 @@ api.get("/social/profiles", requireAuth, (req, res) => {
   });
 });
 
+// --- Book Sales (Amazon KDP & StreetLib: Paperback & eBook) ---
+function normalizeSalePlatform(val: unknown): "amazon_kdp" | "streetlib" | null {
+  const s = String(val || "").toLowerCase().trim();
+  if (s === "amazon_kdp" || s.includes("amazon") || s.includes("kdp")) return "amazon_kdp";
+  if (s === "streetlib" || s.includes("street")) return "streetlib";
+  return null;
+}
+
+function normalizeSaleFormat(val: unknown): "paperback" | "ebook" | null {
+  const s = String(val || "").toLowerCase().trim();
+  if (
+    s === "paperback" ||
+    s.includes("cartace") ||
+    s.includes("copertina") ||
+    s.includes("print") ||
+    s.includes("hardcover") ||
+    s.includes("pod")
+  ) {
+    return "paperback";
+  }
+  if (
+    s === "ebook" ||
+    s.includes("e-book") ||
+    s.includes("kindle") ||
+    s.includes("epub") ||
+    s.includes("digit")
+  ) {
+    return "ebook";
+  }
+  return null;
+}
+
+function normalizeSaleDate(val: unknown): string {
+  const raw = String(val || "").trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
+  const parsed = new Date(raw);
+  if (!Number.isNaN(parsed.getTime())) {
+    return parsed.toISOString().slice(0, 10);
+  }
+  return new Date().toISOString().slice(0, 10);
+}
+
+function roundMoney(n: number): number {
+  return Math.round((Number(n) || 0) * 100) / 100;
+}
+
+function buildBookSalesSummary(list: BookSale[]) {
+  const byPlatform = {
+    amazon_kdp: {
+      units: 0,
+      royalty: 0,
+      gross_revenue: 0,
+      paperback_units: 0,
+      paperback_royalty: 0,
+      ebook_units: 0,
+      ebook_royalty: 0,
+    },
+    streetlib: {
+      units: 0,
+      royalty: 0,
+      gross_revenue: 0,
+      paperback_units: 0,
+      paperback_royalty: 0,
+      ebook_units: 0,
+      ebook_royalty: 0,
+    },
+  };
+
+  const byFormat = {
+    paperback: { units: 0, royalty: 0 },
+    ebook: { units: 0, royalty: 0 },
+  };
+
+  const monthlyMap = new Map<
+    string,
+    {
+      month: string;
+      amazon_kdp_paperback: number;
+      amazon_kdp_ebook: number;
+      streetlib_paperback: number;
+      streetlib_ebook: number;
+      amazon_kdp_royalty: number;
+      streetlib_royalty: number;
+      paperback_royalty: number;
+      ebook_royalty: number;
+      total_units: number;
+      total_royalty: number;
+    }
+  >();
+
+  let totalUnits = 0;
+  let totalRoyalty = 0;
+  let totalGross = 0;
+
+  for (const s of list) {
+    const units = Number(s.units) || 0;
+    const royalty = Number(s.royalty) || 0;
+    const gross = Number(s.gross_revenue) || 0;
+    const plat = byPlatform[s.platform];
+    const fmt = byFormat[s.format];
+
+    totalUnits += units;
+    totalRoyalty += royalty;
+    totalGross += gross;
+
+    if (plat) {
+      plat.units += units;
+      plat.royalty = roundMoney(plat.royalty + royalty);
+      plat.gross_revenue = roundMoney(plat.gross_revenue + gross);
+      if (s.format === "paperback") {
+        plat.paperback_units += units;
+        plat.paperback_royalty = roundMoney(plat.paperback_royalty + royalty);
+      } else {
+        plat.ebook_units += units;
+        plat.ebook_royalty = roundMoney(plat.ebook_royalty + royalty);
+      }
+    }
+
+    if (fmt) {
+      fmt.units += units;
+      fmt.royalty = roundMoney(fmt.royalty + royalty);
+    }
+
+    const monthKey = (s.sale_date || s.created_at || "").slice(0, 7) || nowIso().slice(0, 7);
+    if (!monthlyMap.has(monthKey)) {
+      monthlyMap.set(monthKey, {
+        month: monthKey,
+        amazon_kdp_paperback: 0,
+        amazon_kdp_ebook: 0,
+        streetlib_paperback: 0,
+        streetlib_ebook: 0,
+        amazon_kdp_royalty: 0,
+        streetlib_royalty: 0,
+        paperback_royalty: 0,
+        ebook_royalty: 0,
+        total_units: 0,
+        total_royalty: 0,
+      });
+    }
+    const bucket = monthlyMap.get(monthKey)!;
+    bucket.total_units += units;
+    bucket.total_royalty = roundMoney(bucket.total_royalty + royalty);
+    if (s.platform === "amazon_kdp") {
+      bucket.amazon_kdp_royalty = roundMoney(bucket.amazon_kdp_royalty + royalty);
+      if (s.format === "paperback") bucket.amazon_kdp_paperback += units;
+      else bucket.amazon_kdp_ebook += units;
+    } else {
+      bucket.streetlib_royalty = roundMoney(bucket.streetlib_royalty + royalty);
+      if (s.format === "paperback") bucket.streetlib_paperback += units;
+      else bucket.streetlib_ebook += units;
+    }
+    if (s.format === "paperback") {
+      bucket.paperback_royalty = roundMoney(bucket.paperback_royalty + royalty);
+    } else {
+      bucket.ebook_royalty = roundMoney(bucket.ebook_royalty + royalty);
+    }
+  }
+
+  const monthly = Array.from(monthlyMap.values()).sort((a, b) => a.month.localeCompare(b.month));
+  const recent = [...list]
+    .sort((a, b) => {
+      const d = (b.sale_date || "").localeCompare(a.sale_date || "");
+      return d !== 0 ? d : (b.created_at || "").localeCompare(a.created_at || "");
+    })
+    .slice(0, 100);
+
+  return {
+    total_units: totalUnits,
+    total_royalty: roundMoney(totalRoyalty),
+    total_gross: roundMoney(totalGross),
+    records_count: list.length,
+    by_platform: byPlatform,
+    by_format: byFormat,
+    monthly,
+    recent,
+  };
+}
+
+api.get("/book-sales", requireAuth, (req, res) => {
+  const user = (req as any).user;
+  const platformFilter = req.query.platform ? normalizeSalePlatform(req.query.platform) : null;
+  const formatFilter = req.query.format ? normalizeSaleFormat(req.query.format) : null;
+
+  let list = Array.from(bookSales.values()).filter((s) => canAccess(s.owner_id, user));
+  if (platformFilter) list = list.filter((s) => s.platform === platformFilter);
+  if (formatFilter) list = list.filter((s) => s.format === formatFilter);
+
+  list.sort((a, b) => {
+    const d = (b.sale_date || "").localeCompare(a.sale_date || "");
+    return d !== 0 ? d : (b.created_at || "").localeCompare(a.created_at || "");
+  });
+  res.json(list);
+});
+
+api.post("/book-sales", requireAuth, (req, res) => {
+  const user = (req as any).user;
+  const platform = normalizeSalePlatform(req.body?.platform);
+  const format = normalizeSaleFormat(req.body?.format);
+  if (!platform) {
+    return res.status(400).json({ detail: "Seleziona una piattaforma valida (Amazon KDP o StreetLib)." });
+  }
+  if (!format) {
+    return res.status(400).json({ detail: "Seleziona un formato valido (Cartaceo o eBook)." });
+  }
+  const units = Math.max(0, Math.round(Number(req.body?.units) || 0));
+  if (units <= 0) {
+    return res.status(400).json({ detail: "Inserisci almeno 1 copia venduta." });
+  }
+  const royalty = Math.max(0, roundMoney(Number(req.body?.royalty) || 0));
+  const grossRevenue = Math.max(0, roundMoney(Number(req.body?.gross_revenue) || 0));
+  const defaultStore = platform === "amazon_kdp" ? "Amazon.it" : "StreetLib Store";
+
+  const sale: BookSale = {
+    id: randomUUID(),
+    owner_id: user.id,
+    book_title: sanitizeStr(req.body?.book_title, 200) || "Rinascita Cieca",
+    platform,
+    format,
+    units,
+    royalty,
+    gross_revenue: grossRevenue,
+    marketplace: sanitizeStr(req.body?.marketplace, 120) || defaultStore,
+    sale_date: normalizeSaleDate(req.body?.sale_date),
+    notes: sanitizeStr(req.body?.notes, 500),
+    source: "manual",
+    created_at: nowIso(),
+    updated_at: nowIso(),
+  };
+
+  bookSales.set(sale.id, sale);
+  saveToDisk();
+  res.status(201).json(sale);
+});
+
+api.patch("/book-sales/:sid", requireAuth, (req, res) => {
+  const user = (req as any).user;
+  const existing = bookSales.get(req.params.sid);
+  if (!existing || !canAccess(existing.owner_id, user)) {
+    return res.status(404).json({ detail: "Vendita non trovata." });
+  }
+
+  const nextPlatform =
+    req.body?.platform !== undefined ? normalizeSalePlatform(req.body.platform) : existing.platform;
+  const nextFormat =
+    req.body?.format !== undefined ? normalizeSaleFormat(req.body.format) : existing.format;
+  if (!nextPlatform || !nextFormat) {
+    return res.status(400).json({ detail: "Piattaforma o formato non validi." });
+  }
+  const nextUnits =
+    req.body?.units !== undefined ? Math.max(0, Math.round(Number(req.body.units) || 0)) : existing.units;
+  if (nextUnits <= 0) {
+    return res.status(400).json({ detail: "Il numero di copie vendute deve essere maggiore di zero." });
+  }
+
+  const updated: BookSale = {
+    ...existing,
+    book_title:
+      req.body?.book_title !== undefined
+        ? sanitizeStr(req.body.book_title, 200) || "Rinascita Cieca"
+        : existing.book_title,
+    platform: nextPlatform,
+    format: nextFormat,
+    units: nextUnits,
+    royalty:
+      req.body?.royalty !== undefined
+        ? Math.max(0, roundMoney(Number(req.body.royalty) || 0))
+        : existing.royalty,
+    gross_revenue:
+      req.body?.gross_revenue !== undefined
+        ? Math.max(0, roundMoney(Number(req.body.gross_revenue) || 0))
+        : existing.gross_revenue,
+    marketplace:
+      req.body?.marketplace !== undefined
+        ? sanitizeStr(req.body.marketplace, 120)
+        : existing.marketplace,
+    sale_date:
+      req.body?.sale_date !== undefined ? normalizeSaleDate(req.body.sale_date) : existing.sale_date,
+    notes: req.body?.notes !== undefined ? sanitizeStr(req.body.notes, 500) : existing.notes,
+    updated_at: nowIso(),
+  };
+
+  bookSales.set(updated.id, updated);
+  saveToDisk();
+  res.json(updated);
+});
+
+api.delete("/book-sales/:sid", requireAuth, (req, res) => {
+  const user = (req as any).user;
+  const existing = bookSales.get(req.params.sid);
+  if (!existing || !canAccess(existing.owner_id, user)) {
+    return res.status(404).json({ detail: "Vendita non trovata." });
+  }
+  bookSales.delete(existing.id);
+  saveToDisk();
+  res.json({ ok: true });
+});
+
+api.post("/book-sales/import", requireAuth, (req, res) => {
+  const user = (req as any).user;
+  const rows = Array.isArray(req.body?.sales) ? req.body.sales : null;
+  if (!rows || rows.length === 0) {
+    return res.status(400).json({ detail: "Nessuna riga di vendita da importare." });
+  }
+  if (rows.length > 5000) {
+    return res.status(400).json({ detail: "Puoi importare al massimo 5.000 righe per volta." });
+  }
+
+  const defaultPlatform = normalizeSalePlatform(req.body?.defaultPlatform);
+  const defaultFormat = normalizeSaleFormat(req.body?.defaultFormat);
+
+  const created: BookSale[] = [];
+  let skipped = 0;
+
+  for (const r of rows) {
+    if (!r || typeof r !== "object") {
+      skipped++;
+      continue;
+    }
+    const platform = normalizeSalePlatform((r as any).platform) || defaultPlatform;
+    const format = normalizeSaleFormat((r as any).format) || defaultFormat;
+    const units = Math.round(Number((r as any).units) || 0);
+    if (!platform || !format || units <= 0) {
+      skipped++;
+      continue;
+    }
+
+    const sale: BookSale = {
+      id: randomUUID(),
+      owner_id: user.id,
+      book_title: sanitizeStr((r as any).book_title, 200) || "Rinascita Cieca",
+      platform,
+      format,
+      units,
+      royalty: Math.max(0, roundMoney(Number((r as any).royalty) || 0)),
+      gross_revenue: Math.max(0, roundMoney(Number((r as any).gross_revenue) || 0)),
+      marketplace:
+        sanitizeStr((r as any).marketplace, 120) ||
+        (platform === "amazon_kdp" ? "Amazon.it" : "StreetLib Store"),
+      sale_date: normalizeSaleDate((r as any).sale_date),
+      notes: sanitizeStr((r as any).notes, 500),
+      source: "import",
+      created_at: nowIso(),
+      updated_at: nowIso(),
+    };
+    bookSales.set(sale.id, sale);
+    created.push(sale);
+  }
+
+  saveToDisk();
+  res.status(201).json({
+    ok: true,
+    imported: created.length,
+    skipped,
+    sales: created,
+  });
+});
+
 // --- Stats Dashboard ---
 api.get("/stats/dashboard", requireAuth, (req, res) => {
   const user = (req as any).user;
   const userLeads = Array.from(leads.values()).filter((l) => canAccess(l.owner_id, user));
   const userCusts = Array.from(customers.values()).filter((c) => canAccess(c.owner_id, user));
+  const userBookSales = Array.from(bookSales.values()).filter((s) => canAccess(s.owner_id, user));
   const pendingBookings = Array.from(bookings.values()).filter((b) => b.status === "pending").length;
 
   const stageCounts: Record<string, number> = {
@@ -1639,6 +2214,8 @@ api.get("/stats/dashboard", requireAuth, (req, res) => {
     { month: "2026-09", revenue: Math.round(wonValue) || 9600 },
   ];
 
+  const bookSalesSummary = buildBookSalesSummary(userBookSales);
+
   res.json({
     total_leads: total,
     customers_count: userCusts.length,
@@ -1651,6 +2228,7 @@ api.get("/stats/dashboard", requireAuth, (req, res) => {
     total_paid: Math.round(totalPaid * 100) / 100,
     total_pending: Math.round(totalPending * 100) / 100,
     payments_count: userPayments.length,
+    book_sales: bookSalesSummary,
   });
 });
 
@@ -1927,68 +2505,208 @@ api.post("/email-marketing/subscribers", requireAuth, (req, res) => {
     return res.status(400).json({ detail: "Nome ed email sono obbligatori." });
   }
 
-  const cleanEmail = email.toLowerCase().trim();
+  const cleanEmail = sanitizeStr(email, 256).toLowerCase();
+  if (!EMAIL_REGEX.test(cleanEmail)) {
+    return res.status(400).json({ detail: "Inserisci un indirizzo email valido." });
+  }
+  const cleanName = sanitizeStr(name, 120) || deriveNameFromEmail(cleanEmail);
   const sub: EmailSubscriber = {
     id: randomUUID(),
     owner_id: user.id,
-    name,
+    name: cleanName,
     email: cleanEmail,
-    company: company || "",
+    company: sanitizeStr(company, 120),
     status: "subscribed",
     source: "manual",
     active_sequence_name: active_sequence_name || "Follow-up Nuovi Lead & Nurturing B2B",
     current_step: 1,
-    tags: Array.isArray(tags) ? tags : ["Manuale"],
+    tags: sanitizeTags(tags, ["Manuale"]),
     created_at: nowIso(),
     last_activity_at: nowIso(),
   };
 
   emailSubscribers.set(sub.id, sub);
+
+  // Optionally mirror into CRM Customers if requested and not already present
+  if (req.body.sync_customer !== false) {
+    const existsCustomer = Array.from(customers.values()).some(
+      (c) => canAccess(c.owner_id, user) && c.email && c.email.toLowerCase() === cleanEmail
+    );
+    if (!existsCustomer) {
+      const cust: Customer = {
+        id: randomUUID(),
+        owner_id: user.id,
+        name: cleanName,
+        email: cleanEmail,
+        phone: sanitizeStr(req.body.phone, 50),
+        company: sanitizeStr(company, 120),
+        address: "",
+        tags: sanitizeTags(tags, ["Contatto Email"]),
+        notes: "",
+        created_at: nowIso(),
+        updated_at: nowIso(),
+      };
+      customers.set(cust.id, cust);
+    }
+  }
+
   saveToDisk();
   res.status(201).json(sub);
+});
+
+api.post("/email-marketing/subscribers/import", requireAuth, (req, res) => {
+  const user = (req as any).user;
+  const rawContacts = Array.isArray(req.body?.contacts) ? req.body.contacts : null;
+  if (!rawContacts || rawContacts.length === 0) {
+    return res.status(400).json({ detail: "Nessun contatto da importare nel file selezionato." });
+  }
+  if (rawContacts.length > 5000) {
+    return res.status(400).json({ detail: "Puoi importare al massimo 5.000 contatti per volta." });
+  }
+
+  const syncToCustomers = req.body?.syncToCustomers !== false;
+  const skipDuplicates = req.body?.skipDuplicates !== false;
+  const defaultTags = sanitizeTags(req.body?.defaultTags, ["Importato"]);
+  const activeSequenceName =
+    sanitizeStr(req.body?.active_sequence_name, 160) || "Follow-up Nuovi Lead & Nurturing B2B";
+
+  const existingSubscriberEmails = new Set(
+    Array.from(emailSubscribers.values())
+      .filter((s) => canAccess(s.owner_id, user) && s.email)
+      .map((s) => s.email.toLowerCase().trim())
+  );
+  const existingCustomerEmails = new Set(
+    Array.from(customers.values())
+      .filter((c) => canAccess(c.owner_id, user) && c.email)
+      .map((c) => c.email!.toLowerCase().trim())
+  );
+
+  const createdSubscribers: EmailSubscriber[] = [];
+  let skipped = 0;
+  let invalid = 0;
+  let syncedCustomers = 0;
+
+  for (const row of rawContacts) {
+    if (!row || typeof row !== "object") {
+      invalid++;
+      continue;
+    }
+
+    const email = sanitizeStr((row as any).email, 256).toLowerCase();
+    if (!email || !EMAIL_REGEX.test(email)) {
+      invalid++;
+      continue;
+    }
+
+    const firstName = sanitizeStr((row as any).first_name, 60);
+    const lastName = sanitizeStr((row as any).last_name, 60);
+    const combinedName = [firstName, lastName].filter(Boolean).join(" ").trim();
+    const name = sanitizeStr((row as any).name, 120) || combinedName || deriveNameFromEmail(email);
+    const company = sanitizeStr((row as any).company, 120);
+    const phone = sanitizeStr((row as any).phone, 50);
+    const address = sanitizeStr((row as any).address, 240);
+    const notes = sanitizeStr((row as any).notes, 2000);
+    const rowTags = Array.from(new Set([...sanitizeTags((row as any).tags, []), ...defaultTags]));
+
+    if (skipDuplicates && existingSubscriberEmails.has(email)) {
+      skipped++;
+    } else {
+      const sub: EmailSubscriber = {
+        id: randomUUID(),
+        owner_id: user.id,
+        name,
+        email,
+        company,
+        status: "subscribed",
+        source: "import",
+        active_sequence_name: activeSequenceName,
+        current_step: 1,
+        tags: rowTags.length > 0 ? rowTags : ["Importato"],
+        created_at: nowIso(),
+        last_activity_at: nowIso(),
+      };
+      emailSubscribers.set(sub.id, sub);
+      createdSubscribers.push(sub);
+      existingSubscriberEmails.add(email);
+    }
+
+    if (syncToCustomers && !existingCustomerEmails.has(email)) {
+      const cust: Customer = {
+        id: randomUUID(),
+        owner_id: user.id,
+        name,
+        email,
+        phone,
+        company,
+        address,
+        tags: rowTags.length > 0 ? rowTags : ["Importato"],
+        notes,
+        created_at: nowIso(),
+        updated_at: nowIso(),
+      };
+      customers.set(cust.id, cust);
+      existingCustomerEmails.add(email);
+      syncedCustomers++;
+    }
+  }
+
+  saveToDisk();
+  res.status(201).json({
+    ok: true,
+    imported: createdSubscribers.length,
+    skipped,
+    invalid,
+    synced_customers: syncedCustomers,
+    subscribers: createdSubscribers,
+  });
 });
 
 api.post("/email-marketing/subscribers/sync", requireAuth, (req, res) => {
   const user = (req as any).user;
   const userCustomers = Array.from(customers.values()).filter((c) => canAccess(c.owner_id, user));
   const userLeads = Array.from(leads.values()).filter((l) => canAccess(l.owner_id, user));
-  const existingEmails = new Set(
-    Array.from(emailSubscribers.values())
-      .filter((s) => canAccess(s.owner_id, user))
-      .map((s) => s.email.toLowerCase())
+  const userSubscribers = Array.from(emailSubscribers.values()).filter((s) =>
+    canAccess(s.owner_id, user)
+  );
+  const existingEmails = new Set(userSubscribers.map((s) => s.email.toLowerCase()));
+  const existingCustomerEmails = new Set(
+    userCustomers.filter((c) => c.email).map((c) => c.email!.toLowerCase())
   );
 
   let addedCount = 0;
+  let addedCustomersCount = 0;
 
   for (const c of userCustomers) {
-    if (c.email && !existingEmails.has(c.email.toLowerCase())) {
+    const cleanEmail = c.email?.toLowerCase().trim();
+    if (cleanEmail && EMAIL_REGEX.test(cleanEmail) && !existingEmails.has(cleanEmail)) {
       const sub: EmailSubscriber = {
         id: randomUUID(),
         owner_id: user.id,
         name: c.name,
-        email: c.email.toLowerCase().trim(),
+        email: cleanEmail,
         company: c.company || "",
         status: "subscribed",
         source: "customer",
         active_sequence_name: "Follow-up Nuovi Lead & Nurturing B2B",
         current_step: 1,
-        tags: c.tags || ["Cliente"],
+        tags: c.tags && c.tags.length > 0 ? c.tags : ["Cliente"],
         created_at: nowIso(),
         last_activity_at: nowIso(),
       };
       emailSubscribers.set(sub.id, sub);
-      existingEmails.add(c.email.toLowerCase());
+      existingEmails.add(cleanEmail);
       addedCount++;
     }
   }
 
   for (const l of userLeads) {
-    if (l.email && !existingEmails.has(l.email.toLowerCase())) {
+    const cleanEmail = l.email?.toLowerCase().trim();
+    if (cleanEmail && EMAIL_REGEX.test(cleanEmail) && !existingEmails.has(cleanEmail)) {
       const sub: EmailSubscriber = {
         id: randomUUID(),
         owner_id: user.id,
         name: l.customer_name || l.title,
-        email: l.email.toLowerCase().trim(),
+        email: cleanEmail,
         company: "",
         status: "subscribed",
         source: "lead",
@@ -1999,13 +2717,43 @@ api.post("/email-marketing/subscribers/sync", requireAuth, (req, res) => {
         last_activity_at: nowIso(),
       };
       emailSubscribers.set(sub.id, sub);
-      existingEmails.add(l.email.toLowerCase());
+      existingEmails.add(cleanEmail);
       addedCount++;
     }
   }
 
+  // Bidirectional sync: bring any email subscribers missing from Customers into Customers
+  if (req.body?.bidirectional !== false) {
+    for (const s of userSubscribers) {
+      const cleanEmail = s.email?.toLowerCase().trim();
+      if (cleanEmail && EMAIL_REGEX.test(cleanEmail) && !existingCustomerEmails.has(cleanEmail)) {
+        const cust: Customer = {
+          id: randomUUID(),
+          owner_id: user.id,
+          name: s.name || deriveNameFromEmail(cleanEmail),
+          email: cleanEmail,
+          phone: "",
+          company: s.company || "",
+          address: "",
+          tags: s.tags && s.tags.length > 0 ? s.tags : ["Contatto Email"],
+          notes: "",
+          created_at: nowIso(),
+          updated_at: nowIso(),
+        };
+        customers.set(cust.id, cust);
+        existingCustomerEmails.add(cleanEmail);
+        addedCustomersCount++;
+      }
+    }
+  }
+
   saveToDisk();
-  res.json({ ok: true, added: addedCount, total: emailSubscribers.size });
+  res.json({
+    ok: true,
+    added: addedCount,
+    added_customers: addedCustomersCount,
+    total: Array.from(emailSubscribers.values()).filter((s) => canAccess(s.owner_id, user)).length,
+  });
 });
 
 api.delete("/email-marketing/subscribers/:id", requireAuth, (req, res) => {

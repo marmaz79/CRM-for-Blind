@@ -245,6 +245,58 @@
         }
       },
       "required": ["id", "description", "amount"]
+    },
+    "BookSale": {
+      "title": "BookSale",
+      "description": "Paperback and eBook sales record from Amazon KDP and StreetLib",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "owner_id": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "book_title": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "platform": {
+          "type": "string",
+          "enum": ["amazon_kdp", "streetlib"]
+        },
+        "format": {
+          "type": "string",
+          "enum": ["paperback", "ebook"]
+        },
+        "units": {
+          "type": "number"
+        },
+        "royalty": {
+          "type": "number"
+        },
+        "gross_revenue": {
+          "type": "number"
+        },
+        "marketplace": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "sale_date": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "created_at": {
+          "type": "string"
+        }
+      },
+      "required": ["id", "platform", "format", "units", "sale_date"]
     }
   },
   "firestore": {
@@ -271,6 +323,10 @@
     "/payments/{paymentId}": {
       "schema": "Payment",
       "description": "Payments collection"
+    },
+    "/book_sales/{saleId}": {
+      "schema": "BookSale",
+      "description": "Book sales records from Amazon KDP and StreetLib"
     }
   }
 }
