@@ -60,8 +60,8 @@ export default function EmailMarketing() {
     total_sequences: 0,
     total_campaigns: 0,
     total_sent: 0,
-    average_open_rate: 48.5,
-    average_click_rate: 21.2,
+    average_open_rate: 0,
+    average_click_rate: 0,
   });
   const [sequences, setSequences] = useState([]);
   const [campaigns, setCampaigns] = useState([]);
@@ -89,7 +89,7 @@ export default function EmailMarketing() {
   // Form states
   const [newSeqName, setNewSeqName] = useState("");
   const [newSeqDesc, setNewSeqDesc] = useState("");
-  const [newSeqTrigger, setNewSeqTrigger] = useState("lead_created");
+  const [newSeqTrigger, setNewSeqTrigger] = useState("contact_created");
 
   const [stepSubject, setStepSubject] = useState("");
   const [stepPreview, setStepPreview] = useState("");
@@ -107,9 +107,9 @@ export default function EmailMarketing() {
   const [subCompany, setSubCompany] = useState("");
   const [subTags, setSubTags] = useState("");
 
-  const [testRecipient, setTestRecipient] = useState(user?.email || "tu@azienda.it");
-  const [testSubject, setTestSubject] = useState("Verifica template follow-up");
-  const [testBody, setTestBody] = useState("Ciao {nome},\n\nQuesto è un messaggio di test inviato dal motore di email marketing Nexus CRM.");
+  const [testRecipient, setTestRecipient] = useState(user?.email || "");
+  const [testSubject, setTestSubject] = useState("");
+  const [testBody, setTestBody] = useState("");
 
   // Fetch all initial data
   const fetchData = useCallback(async () => {
@@ -186,7 +186,7 @@ export default function EmailMarketing() {
     setStepSubject("");
     setStepPreview("");
     setStepDelay((sequence.steps?.length || 0) > 0 ? (sequence.steps[sequence.steps.length - 1].delay_days + 2) : 0);
-    setStepBody("Ciao {nome},\n\nTi scriviamo da {azienda} per darti un rapido aggiornamento sul tuo percorso.\n\nRestiamo a disposizione per qualsiasi approfondimento.");
+    setStepBody("");
     setIsEditStepOpen(true);
   };
 
@@ -315,7 +315,7 @@ export default function EmailMarketing() {
       toast.success(
         `Sincronizzazione completata! Aggiunti ${data.added || 0} contatti all'audience e ${
           data.added_customers || 0
-        } alla rubrica Clienti.`
+        } alla rubrica Contatti.`
       );
       fetchData();
     } catch (err) {
@@ -338,7 +338,7 @@ export default function EmailMarketing() {
     });
     const parts = [];
     if (data.imported > 0) parts.push(`${data.imported} contatti email importati`);
-    if (data.synced_customers > 0) parts.push(`${data.synced_customers} aggiunti ai Clienti`);
+    if (data.synced_customers > 0) parts.push(`${data.synced_customers} aggiunti ai Contatti`);
     if (data.skipped > 0) parts.push(`${data.skipped} duplicati saltati`);
     toast.success(
       parts.length > 0
@@ -411,21 +411,25 @@ export default function EmailMarketing() {
 
   // Preview helper
   const handleOpenPreview = (subject, body) => {
-    const renderedSubject = subject
-      .replace(/\{nome\}/gi, "Mario")
-      .replace(/\{cognome\}/gi, "Rossi")
-      .replace(/\{azienda\}/gi, "Rossi Impianti Srl")
-      .replace(/\{email\}/gi, "mario.rossi@azienda.it")
-      .replace(/\{link_consulenza\}/gi, "https://nexuscrm.it/prenota");
+    const firstSub = subscribers[0];
+    const fullName = firstSub?.name?.trim() || "";
+    const nameParts = fullName ? fullName.split(/\s+/) : [];
+    const firstName = nameParts[0] || "[Nome]";
+    const lastName = nameParts.slice(1).join(" ") || "[Cognome]";
+    const company = firstSub?.company?.trim() || "[Azienda]";
+    const email = firstSub?.email?.trim() || "[Email]";
 
-    const renderedBody = body
-      .replace(/\{nome\}/gi, "Mario")
-      .replace(/\{cognome\}/gi, "Rossi")
-      .replace(/\{azienda\}/gi, "Rossi Impianti Srl")
-      .replace(/\{email\}/gi, "mario.rossi@azienda.it")
-      .replace(/\{link_consulenza\}/gi, "https://nexuscrm.it/prenota");
+    const replaceTokens = (text = "") =>
+      text
+        .replace(/\{nome\}/gi, firstName)
+        .replace(/\{cognome\}/gi, lastName)
+        .replace(/\{azienda\}/gi, company)
+        .replace(/\{email\}/gi, email);
 
-    setPreviewContent({ subject: renderedSubject, body: renderedBody });
+    setPreviewContent({
+      subject: replaceTokens(subject),
+      body: replaceTokens(body),
+    });
     setIsPreviewOpen(true);
   };
 
@@ -449,7 +453,7 @@ export default function EmailMarketing() {
             </div>
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-amber-500">
-                GetResponse Style · Follow-up Engine
+                Automazioni & Newsletter
               </p>
               <h1 className="text-3xl font-extrabold text-slate-100 font-display">
                 Email Marketing & Autoresponder
@@ -457,8 +461,8 @@ export default function EmailMarketing() {
             </div>
           </div>
           <p className="text-slate-400 text-sm mt-2 max-w-2xl">
-            Automatizza le sequenze di email di follow-up per i tuoi lead, invia campagne broadcast
-            e monitora tassi di apertura e click con un'interfaccia ad alto contrasto e 100% accessibile.
+            Automatizza le sequenze di email per i tuoi contatti, invia campagne broadcast
+            e monitora aperture, click e consegne in un'unica sezione.
           </p>
         </div>
 
@@ -497,7 +501,7 @@ export default function EmailMarketing() {
         </div>
       </div>
 
-      {/* KPI Overview Cards (GetResponse Style) */}
+      {/* KPI Overview Cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4" aria-label="Metriche Email Marketing">
         <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-5">
           <div className="flex items-center justify-between text-slate-400">
@@ -505,7 +509,7 @@ export default function EmailMarketing() {
             <Users size={16} className="text-amber-400" aria-hidden="true" />
           </div>
           <p className="text-3xl font-extrabold text-slate-100 mt-2 font-display">
-            {overview.total_subscribers || subscribers.length}
+            {overview.total_subscribers ?? subscribers.length}
           </p>
           <p className="text-xs text-emerald-400 font-medium mt-1 flex items-center gap-1">
             <Check size={12} /> Sincronizzati dal CRM
@@ -518,10 +522,10 @@ export default function EmailMarketing() {
             <Eye size={16} className="text-sky-400" aria-hidden="true" />
           </div>
           <p className="text-3xl font-extrabold text-slate-100 mt-2 font-display">
-            {overview.average_open_rate}%
+            {overview.average_open_rate || 0}%
           </p>
           <p className="text-xs text-sky-400 font-medium mt-1">
-            Standard di settore: ~25%
+            Calcolato sulle email inviate
           </p>
         </div>
 
@@ -531,10 +535,10 @@ export default function EmailMarketing() {
             <BarChart3 size={16} className="text-emerald-400" aria-hidden="true" />
           </div>
           <p className="text-3xl font-extrabold text-slate-100 mt-2 font-display">
-            {overview.average_click_rate}%
+            {overview.average_click_rate || 0}%
           </p>
           <p className="text-xs text-emerald-400 font-medium mt-1">
-            Interazione elevata sui link
+            Basato sui click registrati
           </p>
         </div>
 
@@ -544,10 +548,10 @@ export default function EmailMarketing() {
             <Send size={16} className="text-indigo-400" aria-hidden="true" />
           </div>
           <p className="text-3xl font-extrabold text-slate-100 mt-2 font-display">
-            {overview.total_sent || 1480}
+            {overview.total_sent || 0}
           </p>
           <p className="text-xs text-indigo-400 font-medium mt-1">
-            {overview.active_sequences} sequenze attive
+            {overview.active_sequences || 0} sequenze attive
           </p>
         </div>
       </div>
@@ -638,10 +642,10 @@ export default function EmailMarketing() {
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-xl font-bold text-slate-100 font-display">
-                Automazioni di Follow-up GetResponse-Style
+                Sequenze Email Automatiche
               </h2>
               <p className="text-xs text-slate-400 mt-0.5">
-                Ogni volta che un lead o cliente compie un'azione, riceve la catena temporizzata di email.
+                Ogni volta che un contatto compie un'azione, riceve la catena temporizzata di email configurata.
               </p>
             </div>
             <Button
@@ -656,7 +660,26 @@ export default function EmailMarketing() {
           </div>
 
           <div className="space-y-6">
-            {sequences.map((seq) => {
+            {sequences.length === 0 ? (
+              <div className="rounded-2xl border-2 border-dashed border-slate-800 bg-slate-900/40 p-10 text-center space-y-3">
+                <Sliders size={32} className="mx-auto text-slate-600" aria-hidden="true" />
+                <h3 className="text-base font-bold text-slate-200">
+                  Nessuna sequenza creata
+                </h3>
+                <p className="text-xs text-slate-400 max-w-md mx-auto">
+                  Crea la tua prima sequenza automatica per inviare email programmate ai tuoi contatti.
+                </p>
+                <div className="pt-2">
+                  <Button
+                    type="button"
+                    onClick={() => setIsNewSequenceOpen(true)}
+                    className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs gap-1.5"
+                  >
+                    <Plus size={14} /> Crea Prima Sequenza
+                  </Button>
+                </div>
+              </div>
+            ) : sequences.map((seq) => {
               const isExpanded = expandedSequenceId === seq.id;
               return (
                 <div
@@ -698,7 +721,14 @@ export default function EmailMarketing() {
                             {seq.status === "active" ? "● ATTIVA" : "○ IN PAUSA"}
                           </Badge>
                           <span className="text-xs text-amber-400/90 font-mono bg-amber-950/40 px-2 py-0.5 rounded border border-amber-900/60">
-                            Trigger: {seq.trigger}
+                            Trigger: {
+                              {
+                                contact_created: "Nuovo contatto nel CRM",
+                                lead_created: "Nuovo contatto nel CRM",
+                                tag_added: "Aggiunta tag",
+                                manual: "Assegnazione manuale",
+                              }[seq.trigger] || seq.trigger
+                            }
                           </span>
                         </div>
                         <p className="text-slate-400 text-xs mt-1.5 max-w-2xl">
@@ -741,7 +771,7 @@ export default function EmailMarketing() {
                     </div>
                   </div>
 
-                  {/* Sequence Timeline Steps (GetResponse Style) */}
+                  {/* Sequence Timeline Steps */}
                   {isExpanded && (
                     <div className="border-t border-slate-800 bg-slate-950/60 p-6 space-y-6">
                       <div className="flex items-center justify-between">
@@ -761,6 +791,11 @@ export default function EmailMarketing() {
                       </div>
 
                       {/* Steps list */}
+                      {(seq.steps || []).length === 0 ? (
+                        <div className="rounded-xl border border-dashed border-slate-800 bg-slate-900/50 p-6 text-center text-xs text-slate-400">
+                          Nessuno step configurato in questa sequenza. Clicca su "Aggiungi Step" per scrivere la prima email.
+                        </div>
+                      ) : (
                       <div className="space-y-4 relative before:absolute before:top-4 before:bottom-4 before:left-6 before:w-0.5 before:bg-slate-800">
                         {(seq.steps || []).map((step, idx) => (
                           <div
@@ -838,13 +873,21 @@ export default function EmailMarketing() {
                                   Click: <span className="text-emerald-400 font-mono font-semibold">{step.click_rate}%</span>
                                 </div>
                                 <div className="text-[11px] text-slate-500">
-                                  Variabili usate: <span className="font-mono text-slate-400">{"{nome}, {azienda}"}</span>
+                                  Variabili usate:{" "}
+                                  <span className="font-mono text-slate-400">
+                                    {Array.from(
+                                      new Set(
+                                        (`${step.subject || ""} ${step.body || ""}`.match(/\{[a-z_]+\}/gi) || [])
+                                      )
+                                    ).join(", ") || "Nessuna"}
+                                  </span>
                                 </div>
                               </div>
                             </div>
                           </div>
                         ))}
                       </div>
+                      )}
                     </div>
                   )}
                 </div>
@@ -881,6 +924,26 @@ export default function EmailMarketing() {
             </Button>
           </div>
 
+          {campaigns.length === 0 ? (
+            <div className="rounded-2xl border-2 border-dashed border-slate-800 bg-slate-900/40 p-10 text-center space-y-3">
+              <Send size={32} className="mx-auto text-slate-600" aria-hidden="true" />
+              <h3 className="text-base font-bold text-slate-200">
+                Nessuna campagna creata
+              </h3>
+              <p className="text-xs text-slate-400 max-w-md mx-auto">
+                Crea una campagna o newsletter per inviare una comunicazione diretta ai tuoi contatti.
+              </p>
+              <div className="pt-2">
+                <Button
+                  type="button"
+                  onClick={() => setIsNewCampaignOpen(true)}
+                  className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs gap-1.5"
+                >
+                  <Plus size={14} /> Crea Prima Campagna
+                </Button>
+              </div>
+            </div>
+          ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {campaigns.map((camp) => (
               <div
@@ -954,6 +1017,7 @@ export default function EmailMarketing() {
               </div>
             ))}
           </div>
+          )}
         </div>
       )}
 
@@ -971,7 +1035,7 @@ export default function EmailMarketing() {
                 Audience & Contatti Sincronizzati
               </h2>
               <p className="text-xs text-slate-400 mt-0.5">
-                Contatti commerciali, lead e clienti attivi inseriti nelle sequenze di follow-up.
+                Contatti sincronizzati dalla rubrica o importati da file CSV ed Excel.
               </p>
             </div>
 
@@ -1027,14 +1091,25 @@ export default function EmailMarketing() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-800/80 text-sm">
-                  {subscribers
-                    .filter(
+                  {(() => {
+                    const filteredSubs = subscribers.filter(
                       (s) =>
                         s.name.toLowerCase().includes(subscriberQuery.toLowerCase()) ||
                         s.email.toLowerCase().includes(subscriberQuery.toLowerCase()) ||
                         (s.company && s.company.toLowerCase().includes(subscriberQuery.toLowerCase()))
-                    )
-                    .map((sub) => (
+                    );
+                    if (filteredSubs.length === 0) {
+                      return (
+                        <tr>
+                          <td colSpan={6} className="p-10 text-center text-slate-400 text-xs">
+                            {subscribers.length === 0
+                              ? "Nessun contatto iscritto. Importa un file CSV/Excel, sincronizza dal CRM oppure aggiungi manualmente un contatto."
+                              : "Nessun contatto corrisponde alla ricerca."}
+                          </td>
+                        </tr>
+                      );
+                    }
+                    return filteredSubs.map((sub) => (
                       <tr key={sub.id} className="hover:bg-slate-800/30 transition-colors">
                         <td className="p-4 pl-6 font-semibold text-slate-100">
                           {sub.name}
@@ -1046,12 +1121,16 @@ export default function EmailMarketing() {
                         </td>
                         <td className="p-4 text-slate-300 font-mono text-xs">{sub.email}</td>
                         <td className="p-4 text-slate-300 text-xs font-medium">
-                          {sub.active_sequence_name || "Follow-up Nuovi Lead"}
+                          {sub.active_sequence_name || "—"}
                         </td>
                         <td className="p-4">
-                          <Badge className="bg-amber-950/40 border-amber-800/60 text-amber-300 font-mono text-xs">
-                            Step {sub.current_step || 1}
-                          </Badge>
+                          {sub.active_sequence_name ? (
+                            <Badge className="bg-amber-950/40 border-amber-800/60 text-amber-300 font-mono text-xs">
+                              Step {sub.current_step || 1}
+                            </Badge>
+                          ) : (
+                            <span className="text-xs text-slate-500">—</span>
+                          )}
                         </td>
                         <td className="p-4">
                           <div className="flex flex-wrap gap-1">
@@ -1084,7 +1163,8 @@ export default function EmailMarketing() {
                           </div>
                         </td>
                       </tr>
-                    ))}
+                    ));
+                  })()}
                 </tbody>
               </table>
             </div>
@@ -1130,7 +1210,13 @@ export default function EmailMarketing() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-800/80 text-sm">
-                  {logs.map((log) => (
+                  {logs.length === 0 ? (
+                    <tr>
+                      <td colSpan={5} className="p-10 text-center text-slate-400 text-xs">
+                        Nessun invio registrato finora. Le email inviate dalle campagne o dai test appariranno qui.
+                      </td>
+                    </tr>
+                  ) : logs.map((log) => (
                     <tr key={log.id} className="hover:bg-slate-800/30">
                       <td className="p-4 pl-6 text-xs text-slate-400 font-mono">
                         {new Date(log.sent_at).toLocaleString("it-IT")}
@@ -1183,8 +1269,8 @@ export default function EmailMarketing() {
                 required
                 value={newSeqName}
                 onChange={(e) => setNewSeqName(e.target.value)}
-                placeholder="Es. Follow-up Carrello Abbandonato"
-                className="mt-1 bg-slate-950 border border-white text-slate-100 placeholder:text-white"
+                placeholder="Nome della sequenza"
+                className="mt-1 bg-slate-950 border border-white text-slate-100 placeholder:text-slate-400"
               />
             </div>
             <div>
@@ -1193,8 +1279,8 @@ export default function EmailMarketing() {
                 id="seqDesc"
                 value={newSeqDesc}
                 onChange={(e) => setNewSeqDesc(e.target.value)}
-                placeholder="Es. Recupero clienti con offerta scontata entro 48h"
-                className="mt-1 bg-slate-950 border border-white text-slate-100 placeholder:text-white"
+                placeholder="Obiettivo della sequenza"
+                className="mt-1 bg-slate-950 border border-white text-slate-100 placeholder:text-slate-400"
               />
             </div>
             <div>
@@ -1205,10 +1291,8 @@ export default function EmailMarketing() {
                 onChange={(e) => setNewSeqTrigger(e.target.value)}
                 className="w-full mt-1 bg-slate-950 border border-white text-slate-100 rounded-md p-2 text-sm focus:outline-none"
               >
-                <option value="lead_created">Nuovo Lead registrato nel CRM</option>
-                <option value="booking_created">Consulenza prenotata</option>
-                <option value="payment_completed">Pagamento completato</option>
-                <option value="tag_added">Aggiunta tag specifico al cliente</option>
+                <option value="contact_created">Nuovo contatto aggiunto nel CRM</option>
+                <option value="tag_added">Aggiunta tag specifico al contatto</option>
                 <option value="manual">Assegnazione manuale</option>
               </select>
             </div>
@@ -1240,7 +1324,7 @@ export default function EmailMarketing() {
               {currentStep ? `Modifica Step ${currentStep.step_number}` : "Aggiungi Nuovo Step Follow-up"}
             </DialogTitle>
             <DialogDescription className="text-slate-400 text-xs">
-              Personalizza l'email con tag dinamici: {"{nome}, {cognome}, {azienda}, {link_consulenza}"}.
+              Personalizza l'email con tag dinamici: {"{nome}, {cognome}, {azienda}, {email}"}.
             </DialogDescription>
           </DialogHeader>
 
@@ -1253,8 +1337,8 @@ export default function EmailMarketing() {
                   required
                   value={stepSubject}
                   onChange={(e) => setStepSubject(e.target.value)}
-                  placeholder="Es. Benvenuto {nome}! Ecco la tua risorsa"
-                  className="mt-1 bg-slate-950 border border-white text-slate-100 placeholder:text-white"
+                  placeholder="Oggetto dell'email"
+                  className="mt-1 bg-slate-950 border border-white text-slate-100 placeholder:text-slate-400"
                 />
               </div>
               <div>
@@ -1306,10 +1390,10 @@ export default function EmailMarketing() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => insertTag("{link_consulenza}")}
+                    onClick={() => insertTag("{email}")}
                     className="bg-slate-800 hover:bg-slate-700 text-amber-400 px-2 py-0.5 rounded text-[11px] font-mono border border-slate-700"
                   >
-                    + {"{link}"}
+                    + {"{email}"}
                   </button>
                 </div>
               </div>
@@ -1375,8 +1459,8 @@ export default function EmailMarketing() {
                 required
                 value={campaignTitle}
                 onChange={(e) => setCampaignTitle(e.target.value)}
-                placeholder="Es. Newsletter Ottobre 2026"
-                className="mt-1 bg-slate-950 border border-white text-slate-100 placeholder:text-white"
+                placeholder="Titolo della campagna"
+                className="mt-1 bg-slate-950 border border-white text-slate-100 placeholder:text-slate-400"
               />
             </div>
 
@@ -1387,8 +1471,8 @@ export default function EmailMarketing() {
                 required
                 value={campaignSubject}
                 onChange={(e) => setCampaignSubject(e.target.value)}
-                placeholder="Es. 🔥 Nuove funzionalità disponibili per il tuo CRM"
-                className="mt-1 bg-slate-950 border border-white text-slate-100 placeholder:text-white"
+                placeholder="Oggetto dell'email"
+                className="mt-1 bg-slate-950 border border-white text-slate-100 placeholder:text-slate-400"
               />
             </div>
 
@@ -1401,8 +1485,7 @@ export default function EmailMarketing() {
                 className="w-full mt-1 bg-slate-950 border border-white text-slate-100 rounded-md p-2 text-sm focus:outline-none"
               >
                 <option value="all">Tutti i contatti iscritti</option>
-                <option value="leads">Solo Lead commerciali</option>
-                <option value="customers">Solo Clienti attivi B2B</option>
+                <option value="customers">Solo Contatti in rubrica</option>
               </select>
             </div>
 
@@ -1414,8 +1497,8 @@ export default function EmailMarketing() {
                 required
                 value={campaignBody}
                 onChange={(e) => setCampaignBody(e.target.value)}
-                placeholder="Gentile {nome}, siamo lieti di presentarti..."
-                className="mt-1 bg-slate-950 border border-white text-slate-100 placeholder:text-white"
+                placeholder="Scrivi il contenuto dell'email..."
+                className="mt-1 bg-slate-950 border border-white text-slate-100 placeholder:text-slate-400"
               />
             </div>
 
@@ -1459,8 +1542,8 @@ export default function EmailMarketing() {
                 required
                 value={subName}
                 onChange={(e) => setSubName(e.target.value)}
-                placeholder="Es. Mario Rossi"
-                className="mt-1 bg-slate-950 border border-white text-slate-100 placeholder:text-white"
+                placeholder="Nome e cognome"
+                className="mt-1 bg-slate-950 border border-white text-slate-100 placeholder:text-slate-400"
               />
             </div>
             <div>
@@ -1471,8 +1554,8 @@ export default function EmailMarketing() {
                 required
                 value={subEmail}
                 onChange={(e) => setSubEmail(e.target.value)}
-                placeholder="mario.rossi@azienda.it"
-                className="mt-1 bg-slate-950 border border-white text-slate-100 placeholder:text-white"
+                placeholder="nome@dominio.it"
+                className="mt-1 bg-slate-950 border border-white text-slate-100 placeholder:text-slate-400"
               />
             </div>
             <div>
@@ -1481,8 +1564,8 @@ export default function EmailMarketing() {
                 id="subCompany"
                 value={subCompany}
                 onChange={(e) => setSubCompany(e.target.value)}
-                placeholder="Es. Rossi Impianti Srl"
-                className="mt-1 bg-slate-950 border border-white text-slate-100 placeholder:text-white"
+                placeholder="Nome azienda"
+                className="mt-1 bg-slate-950 border border-white text-slate-100 placeholder:text-slate-400"
               />
             </div>
             <div>
@@ -1491,8 +1574,8 @@ export default function EmailMarketing() {
                 id="subTags"
                 value={subTags}
                 onChange={(e) => setSubTags(e.target.value)}
-                placeholder="VIP, Lead Caldo, B2B"
-                className="mt-1 bg-slate-950 border border-white text-slate-100 placeholder:text-white"
+                placeholder="Tag separati da virgola"
+                className="mt-1 bg-slate-950 border border-white text-slate-100 placeholder:text-slate-400"
               />
             </div>
 
@@ -1537,8 +1620,8 @@ export default function EmailMarketing() {
                 required
                 value={testRecipient}
                 onChange={(e) => setTestRecipient(e.target.value)}
-                placeholder="tu@azienda.it"
-                className="mt-1 bg-slate-950 border border-white text-slate-100 placeholder:text-white"
+                placeholder="destinatario@dominio.it"
+                className="mt-1 bg-slate-950 border border-white text-slate-100 placeholder:text-slate-400"
               />
             </div>
             <div>
@@ -1548,7 +1631,8 @@ export default function EmailMarketing() {
                 required
                 value={testSubject}
                 onChange={(e) => setTestSubject(e.target.value)}
-                className="mt-1 bg-slate-950 border border-white text-slate-100 placeholder:text-white"
+                placeholder="Oggetto dell'email di test"
+                className="mt-1 bg-slate-950 border border-white text-slate-100 placeholder:text-slate-400"
               />
             </div>
             <div>
@@ -1558,7 +1642,8 @@ export default function EmailMarketing() {
                 rows={5}
                 value={testBody}
                 onChange={(e) => setTestBody(e.target.value)}
-                className="mt-1 bg-slate-950 border border-white text-slate-100 placeholder:text-white text-xs"
+                placeholder="Scrivi il messaggio di test..."
+                className="mt-1 bg-slate-950 border border-white text-slate-100 placeholder:text-slate-400 text-xs"
               />
             </div>
 
@@ -1588,10 +1673,10 @@ export default function EmailMarketing() {
           <DialogHeader>
             <DialogTitle className="text-lg font-bold font-display text-white flex items-center gap-2">
               <Eye size={18} className="text-amber-400" />
-              Anteprima Rendering Email (Dati di Esempio)
+              Anteprima Email
             </DialogTitle>
             <DialogDescription className="text-slate-400 text-xs">
-              Simulazione di come il destinatario vedrà il messaggio con le variabili dinamiche compilate.
+              Visualizzazione del messaggio con le variabili dinamiche sostituite dal primo contatto disponibile.
             </DialogDescription>
           </DialogHeader>
 
@@ -1599,7 +1684,7 @@ export default function EmailMarketing() {
             <div className="border-b border-slate-800 pb-3">
               <span className="text-xs text-slate-500 block uppercase font-mono">Da:</span>
               <p className="text-xs font-semibold text-slate-200">
-                Nexus CRM &lt;followup@nexuscrm.it&gt;
+                Rinascita CRM &lt;autore@rinascitacieca.it&gt;
               </p>
               <span className="text-xs text-slate-500 block uppercase font-mono mt-2">Oggetto:</span>
               <p className="text-sm font-bold text-amber-400">
@@ -1613,7 +1698,7 @@ export default function EmailMarketing() {
 
             <div className="pt-4 border-t border-slate-800 text-center">
               <p className="text-[11px] text-slate-500">
-                Hai ricevuto questa email perché sei registrato su Nexus CRM.
+                Hai ricevuto questa email perché sei registrato su Rinascita CRM.
                 <br />
                 <span className="underline cursor-pointer">Disiscriviti con un clic</span>
               </p>

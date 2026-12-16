@@ -126,7 +126,7 @@ export default function Customers() {
         customerId: c.id,
         customerObj: c,
         subscriberId: null,
-        source: "Cliente",
+        source: "Rubrica",
         inCustomers: true,
         inEmailMarketing: false,
         created_at: c.created_at,
@@ -220,11 +220,11 @@ export default function Customers() {
       if (editing) {
         const { data } = await api.patch(`/customers/${editing.id}`, payload);
         mirrorCustomersToFirestore([data]);
-        toast.success("Cliente aggiornato.");
+        toast.success("Contatto aggiornato.");
       } else {
         const { data } = await api.post("/customers", payload);
         mirrorCustomersToFirestore([data]);
-        toast.success("Cliente creato e sincronizzato con i contatti email.");
+        toast.success("Contatto creato e sincronizzato con Email Marketing.");
       }
       setOpen(false);
       loadAll();
@@ -239,10 +239,10 @@ export default function Customers() {
       if (confirmDelete.type === "customer") {
         await api.delete(`/customers/${confirmDelete.id}`);
         if (selected?.id === confirmDelete.id) setSelected(null);
-        toast.success("Cliente eliminato.");
+        toast.success("Contatto eliminato.");
       } else if (confirmDelete.type === "subscriber") {
         await api.delete(`/email-marketing/subscribers/${confirmDelete.id}`);
-        toast.success("Contatto email rimosso dalla lista Email Marketing.");
+        toast.success("Contatto rimosso dalla lista Email Marketing.");
       }
       setConfirmDelete(null);
       loadAll();
@@ -313,7 +313,7 @@ export default function Customers() {
     const parts = [];
     if (data.imported > 0) parts.push(`${data.imported} importati`);
     if (data.synced_subscribers > 0) parts.push(`${data.synced_subscribers} aggiunti a Email Marketing`);
-    if (data.synced_customers > 0) parts.push(`${data.synced_customers} aggiunti ai Clienti`);
+    if (data.synced_customers > 0) parts.push(`${data.synced_customers} aggiunti ai Contatti`);
     if (data.skipped > 0) parts.push(`${data.skipped} duplicati saltati`);
 
     toast.success(
@@ -333,10 +333,10 @@ export default function Customers() {
       const addedSubs = data.added || 0;
       const addedCusts = data.added_customers || 0;
       if (addedSubs === 0 && addedCusts === 0) {
-        toast.success("Clienti e Contatti Email sono già perfettamente sincronizzati.");
+        toast.success("Rubrica Contatti ed Email Marketing sono già perfettamente sincronizzati.");
       } else {
         toast.success(
-          `Sincronizzazione completata: ${addedSubs} email aggiunte a Email Marketing e ${addedCusts} contatti aggiunti ai Clienti.`
+          `Sincronizzazione completata: ${addedSubs} email aggiunte a Email Marketing e ${addedCusts} aggiunti alla rubrica Contatti.`
         );
       }
       await loadAll();
@@ -362,7 +362,7 @@ export default function Customers() {
       toast.error("Nessun contatto disponibile da esportare.");
       return;
     }
-    const baseName = activeTab === "contacts" ? "contatti-email-crm" : "clienti-crm";
+    const baseName = activeTab === "contacts" ? "contatti-email-crm" : "contatti-crm";
     if (format === "xlsx") {
       exportContactsXlsx(dataset, `${baseName}.xlsx`);
       toast.success(`Esportati ${dataset.length} contatti in formato Excel (.xlsx).`);
@@ -378,14 +378,14 @@ export default function Customers() {
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div>
           <p className="text-xs uppercase tracking-[0.3em] text-amber-500 font-semibold">
-            Rubrica &amp; Contatti Email
+            Rubrica CRM
           </p>
           <h1 className="font-display text-4xl font-extrabold text-slate-50 mt-1">
-            Clienti &amp; Contatti.
+            Contatti.
           </h1>
           <p className="text-sm text-slate-400 mt-1.5 max-w-2xl">
-            Gestisci l&apos;anagrafica clienti e le email dei tuoi contatti, importa liste da file
-            CSV o Excel (.xlsx, .xls) e sincronizza automaticamente con Email Marketing.
+            Gestisci la tua rubrica contatti e le liste email, importa contatti da file CSV o Excel
+            (.xlsx, .xls) e sincronizza automaticamente con Email Marketing.
           </p>
         </div>
 
@@ -414,17 +414,17 @@ export default function Customers() {
             onClick={openNew}
             className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold gap-2"
           >
-            <Plus size={18} aria-hidden="true" /> Nuovo Cliente
+            <Plus size={18} aria-hidden="true" /> Nuovo Contatto
           </Button>
         </div>
       </div>
 
       {/* Quick KPI cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4" aria-label="Riepilogo clienti e contatti">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4" aria-label="Riepilogo contatti">
         <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 flex items-center justify-between">
           <div>
             <p className="text-xs uppercase tracking-wider text-slate-400 font-semibold">
-              Clienti in Rubrica
+              Contatti in Rubrica
             </p>
             <p className="font-display text-3xl font-extrabold text-slate-50 mt-1">
               {items.length}
@@ -475,7 +475,7 @@ export default function Customers() {
 
       {/* Tabs + Search bar */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-3">
-        <div role="tablist" aria-label="Viste rubrica clienti" className="flex items-center gap-2">
+        <div role="tablist" aria-label="Viste rubrica contatti" className="flex items-center gap-2">
           <button
             type="button"
             role="tab"
@@ -491,7 +491,7 @@ export default function Customers() {
             }`}
           >
             <Users size={15} aria-hidden="true" />
-            Anagrafica Clienti ({items.length})
+            Rubrica Contatti ({items.length})
           </button>
 
           <button
@@ -529,7 +529,7 @@ export default function Customers() {
         </div>
       </div>
 
-      {/* TAB 1: ANAGRAFICA CLIENTI */}
+      {/* TAB 1: RUBRICA CONTATTI */}
       {activeTab === "customers" && (
         <div
           id="panel-customers"
@@ -543,7 +543,7 @@ export default function Customers() {
                 className="text-slate-400 border-2 border-dashed border-slate-800 rounded-xl p-8 text-center space-y-3"
                 data-testid="customers-empty"
               >
-                <p>Nessun cliente trovato. Crea un nuovo cliente o importa un file CSV / Excel.</p>
+                <p>Nessun contatto presente. Crea un nuovo contatto o importa un file CSV / Excel.</p>
                 <Button
                   type="button"
                   variant="outline"
@@ -624,7 +624,7 @@ export default function Customers() {
             >
               <div>
                 <p className="text-xs uppercase tracking-widest text-amber-500 font-semibold">
-                  Dettaglio Cliente
+                  Dettaglio Contatto
                 </p>
                 <h2 className="font-display text-2xl font-bold text-slate-50 mt-1">
                   {selected.name}
@@ -734,8 +734,8 @@ export default function Customers() {
                 Rubrica Email dei Contatti
               </h2>
               <p className="text-xs text-slate-400">
-                Tutte le email dei tuoi clienti e iscritti Email Marketing. Carica un file CSV o
-                Excel per importarle in blocco.
+                Tutte le email dei tuoi contatti in rubrica e iscritti Email Marketing. Carica un
+                file CSV o Excel per importarle in blocco.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
@@ -848,11 +848,11 @@ export default function Customers() {
                         <td className="p-4">
                           {c.inCustomers && c.inEmailMarketing ? (
                             <span className="inline-flex items-center gap-1.5 text-xs text-emerald-400 font-medium">
-                              <CheckCircle2 size={13} aria-hidden="true" /> Clienti + Email
+                              <CheckCircle2 size={13} aria-hidden="true" /> Contatti + Email
                             </span>
                           ) : c.inCustomers ? (
                             <span className="text-xs text-amber-400 font-medium">
-                              Solo in Clienti
+                              Solo in Contatti
                             </span>
                           ) : (
                             <span className="text-xs text-sky-400 font-medium">
@@ -879,7 +879,7 @@ export default function Customers() {
                                 variant="outline"
                                 size="sm"
                                 onClick={() => openEdit(c.customerObj)}
-                                title="Modifica cliente"
+                                title="Modifica contatto"
                                 aria-label={`Modifica ${c.name}`}
                                 className="border-slate-700 bg-slate-950 text-slate-200 h-8 px-2"
                               >
@@ -917,22 +917,22 @@ export default function Customers() {
         </div>
       )}
 
-      {/* Dialog: Crea / Modifica Cliente */}
+      {/* Dialog: Crea / Modifica Contatto */}
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="bg-slate-900 border-2 border-slate-700 text-slate-100 max-w-lg">
           <DialogHeader>
             <DialogTitle className="font-display text-2xl">
-              {editing ? "Modifica cliente" : "Nuovo cliente"}
+              {editing ? "Modifica contatto" : "Nuovo contatto"}
             </DialogTitle>
           </DialogHeader>
           <div className="space-y-3">
             {[
               ["name", "Nome *", "es. Mario Rossi"],
-              ["company", "Azienda", "es. Acme S.r.l."],
+              ["company", "Azienda", "es. Nome azienda"],
               ["email", "Email", "email@dominio.it"],
               ["phone", "Telefono", "+39 …"],
               ["address", "Indirizzo", "Via / Città"],
-              ["tags", "Tag (separati da virgola)", "es. Cliente, VIP, Newsletter"],
+              ["tags", "Tag (separati da virgola)", "es. Lettore, VIP, Newsletter"],
             ].map(([k, l, p]) => (
               <div key={k}>
                 <Label className="text-slate-300">{l}</Label>

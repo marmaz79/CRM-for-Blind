@@ -46,7 +46,7 @@ export default function ShortcutsGuide() {
           Guida alle Scorciatoie da Tastiera.
         </h1>
         <p className="text-slate-400 text-base sm:text-lg max-w-3xl leading-relaxed">
-          In Nexus CRM ogni singola operazione può essere eseguita tramite tastiera e screen reader.
+          In Rinascita CRM ogni singola operazione può essere eseguita tramite tastiera e screen reader.
           Questa sezione illustra come funziona il sistema di navigazione rapida, tutti i comandi disponibili
           e le scorciatoie conformi allo standard internazionale <strong>WCAG 2.1 AAA</strong>.
         </p>
@@ -54,7 +54,7 @@ export default function ShortcutsGuide() {
 
       {/* Screen Reader Live Announcement */}
       <div className="sr-only" role="region" aria-label="Riepilogo vocale della guida alle scorciatoie" aria-live="polite">
-        <h2>Riepilogo vocale comandi da tastiera Nexus CRM</h2>
+        <h2>Riepilogo vocale comandi da tastiera Rinascita CRM</h2>
         <p>
           Questa pagina elenca tutte le combinazioni di tasti per navigare rapidamente nel CRM senza l'uso del mouse.
           Utilizza il tasto g seguito dalla lettera di destinazione per muoverti tra le pagine,
@@ -99,7 +99,7 @@ export default function ShortcutsGuide() {
               <span>Digita la lettera della pagina</span>
             </div>
             <p className="text-xs text-slate-300 leading-relaxed">
-              Digita subito dopo la lettera iniziale della sezione desiderata (es. <kbd className="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 font-mono text-white font-bold">d</kbd> per Dashboard, <kbd className="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 font-mono text-white font-bold">l</kbd> per Lead).
+              Digita subito dopo la lettera iniziale della sezione desiderata (es. <kbd className="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 font-mono text-white font-bold">d</kbd> per Dashboard, <kbd className="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 font-mono text-white font-bold">c</kbd> per Contatti).
             </p>
           </div>
 
@@ -223,7 +223,7 @@ export default function ShortcutsGuide() {
               Navigazione Avanzata con Screen Reader
             </h2>
             <p className="text-sm text-slate-400">
-              Nexus CRM è sviluppato secondo lo standard WCAG 2.1 AAA con supporto nativo per lettori di schermo.
+              Rinascita CRM è sviluppato secondo lo standard WCAG 2.1 AAA con supporto nativo per lettori di schermo.
             </p>
           </div>
         </div>

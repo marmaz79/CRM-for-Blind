@@ -2,8 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Outlet, NavLink, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import {
-  LayoutDashboard, Users, KanbanSquare, GitBranch, CreditCard,
-  CalendarClock, LogOut, Contrast, Menu, X, Keyboard, Clapperboard,
+  LayoutDashboard, Users, LogOut, Contrast, Menu, X, Keyboard, Clapperboard,
   Mail, Moon, Sun,
 } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
@@ -13,15 +12,11 @@ import useKeyboardShortcuts from "@/hooks/useKeyboardShortcuts";
 import KeyboardShortcutsModal from "@/components/KeyboardShortcutsModal";
 
 const nav = [
-  { to: "/dashboard",        label: "Dashboard",       icon: LayoutDashboard, key: "d", testid: "nav-dashboard" },
-  { to: "/clienti",          label: "Clienti",         icon: Users,           key: "c", testid: "nav-customers" },
-  { to: "/lead",             label: "Lead Pipeline",   icon: KanbanSquare,    key: "l", testid: "nav-leads" },
-  { to: "/email-marketing",  label: "Email Marketing", icon: Mail,            key: "e", testid: "nav-email-marketing" },
-  { to: "/funnel",           label: "Funnel Builder",  icon: GitBranch,       key: "f", testid: "nav-funnel" },
-  { to: "/pagamenti",        label: "Pagamenti",       icon: CreditCard,      key: "p", testid: "nav-payments" },
-  { to: "/prenotazioni",     label: "Consulenze",      icon: CalendarClock,   key: "b", testid: "nav-bookings" },
-  { to: "/reel",             label: "Reel & Social",   icon: Clapperboard,    key: "r", testid: "nav-reels" },
-  { to: "/scorciatoie",      label: "Guida Scorciatoie", icon: Keyboard,       key: "s", testid: "nav-shortcuts" },
+  { to: "/dashboard",        label: "Dashboard",         icon: LayoutDashboard, key: "d", testid: "nav-dashboard" },
+  { to: "/contatti",         label: "Contatti",          icon: Users,           key: "c", testid: "nav-contacts" },
+  { to: "/email-marketing",  label: "Email Marketing",   icon: Mail,            key: "e", testid: "nav-email-marketing" },
+  { to: "/reel",             label: "Reel & Social",     icon: Clapperboard,    key: "r", testid: "nav-reels" },
+  { to: "/scorciatoie",      label: "Guida Scorciatoie", icon: Keyboard,        key: "s", testid: "nav-shortcuts" },
 ];
 
 export default function Layout() {
@@ -61,7 +56,7 @@ export default function Layout() {
           <div className="px-6 py-7 border-b border-[#d9c7a3] dark:border-slate-800 flex items-center justify-between">
             <div>
               <p className="font-display text-xs uppercase tracking-[0.25em] text-black dark:text-amber-500">
-                Nexus
+                Rinascita
               </p>
               <h1 className="font-display text-2xl font-extrabold text-black dark:text-slate-50">
                 CRM.
@@ -186,7 +181,7 @@ export default function Layout() {
               >
                 <Menu size={22} />
               </button>
-              <p className="font-display font-bold text-lg text-black dark:text-white">Nexus CRM</p>
+              <p className="font-display font-bold text-lg text-black dark:text-white">Rinascita CRM</p>
               <button
                 type="button"
                 data-testid="mobile-night-mode-toggle"
@@ -218,7 +213,7 @@ export default function Layout() {
           className="fixed bottom-6 right-6 z-50 bg-slate-900 border-2 border-amber-500 text-amber-300 px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-2.5 text-xs font-bold animate-in fade-in zoom-in-95"
         >
           <kbd className="px-2 py-0.5 rounded bg-slate-950 border border-amber-500 font-mono text-amber-400">g</kbd>
-          <span>Modalità "Vai a": premi una lettera (d, c, l, e, f, p, b, r, s, h)</span>
+          <span>Modalità "Vai a": premi una lettera (d, c, e, r, s, h)</span>
         </div>
       )}
 

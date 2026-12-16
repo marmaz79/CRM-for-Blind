@@ -163,7 +163,7 @@ export default function ImportContactsDialog({
   const targetTitle =
     mode === "subscribers"
       ? "Importa Contatti Email da CSV o Excel"
-      : "Importa Clienti e Contatti Email da CSV o Excel";
+      : "Importa Contatti da CSV o Excel";
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
@@ -393,8 +393,8 @@ export default function ImportContactsDialog({
                     <span>
                       {mode === "subscribers" ? (
                         <>
-                          <strong>Salva anche in Clienti</strong>: aggiungi i contatti importati
-                          nella rubrica Clienti
+                          <strong>Salva anche in Contatti</strong>: aggiungi i contatti importati
+                          nella rubrica Contatti
                         </>
                       ) : (
                         <>

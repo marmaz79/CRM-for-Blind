@@ -11,10 +11,6 @@ import Login from "@/pages/Login";
 import Register from "@/pages/Register";
 import Dashboard from "@/pages/Dashboard";
 import Customers from "@/pages/Customers";
-import Leads from "@/pages/Leads";
-import FunnelBuilder from "@/pages/FunnelBuilder";
-import Payments from "@/pages/Payments";
-import Bookings from "@/pages/Bookings";
 import PublicBooking from "@/pages/PublicBooking";
 import AuthCallback from "@/pages/AuthCallback";
 import PaymentResult from "@/pages/PaymentResult";
@@ -97,12 +93,9 @@ function AppRouter() {
         }
       >
         <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/clienti" element={<Customers />} />
-        <Route path="/lead" element={<Leads />} />
+        <Route path="/contatti" element={<Customers />} />
+        <Route path="/clienti" element={<Navigate to="/contatti" replace />} />
         <Route path="/email-marketing" element={<EmailMarketing />} />
-        <Route path="/funnel" element={<FunnelBuilder />} />
-        <Route path="/pagamenti" element={<Payments />} />
-        <Route path="/prenotazioni" element={<Bookings />} />
         <Route path="/reel" element={<Reels />} />
         <Route path="/scorciatoie" element={<ShortcutsGuide />} />
       </Route>

@@ -155,7 +155,7 @@ export interface EmailSequence {
   owner_id: string;
   name: string;
   description?: string;
-  trigger: "lead_created" | "booking_created" | "payment_completed" | "manual" | "tag_added";
+  trigger: "contact_created" | "lead_created" | "booking_created" | "payment_completed" | "manual" | "tag_added";
   status: "active" | "paused" | "draft";
   steps: EmailStep[];
   subscribers_count: number;
@@ -388,546 +388,55 @@ const marianoWorkspaceUser: User = {
 };
 users.set(marianoWorkspaceUser.email, marianoWorkspaceUser);
 
-function seedInitialData(ownerId: string) {
-  // Real Customers
-  const c1: Customer = {
-    id: "cust-omnia",
-    owner_id: ownerId,
-    name: "Omnia Tech Solutions Srl",
-    email: "r.galli@omniatech.it",
-    phone: "+39 02 8765432",
-    company: "Omnia Tech Solutions Srl",
-    address: "Via della Moscova 18, Milano",
-    tags: ["Enterprise", "Accessibilità", "WCAG AAA", "B2B"],
-    notes: "Contratto di consulenza per adeguamento CRM agli standard di accessibilità e automazione pipeline commerciale.",
-    created_at: "2026-09-10T09:00:00.000Z",
-    updated_at: "2026-10-01T14:30:00.000Z",
-  };
-  const c2: Customer = {
-    id: "cust-nexis",
-    owner_id: ownerId,
-    name: "Nexis Consulting Group",
-    email: "f.moretti@nexisgroup.eu",
-    phone: "+39 06 4567890",
-    company: "Nexis Consulting Group SpA",
-    address: "Piazza di Spagna 35, Roma",
-    tags: ["Consulenza", "Direzionale", "Funnel"],
-    notes: "Riorganizzazione processi di vendita e formazione commerciale sul nuovo portale funnel.",
-    created_at: "2026-09-15T11:00:00.000Z",
-    updated_at: "2026-10-03T16:20:00.000Z",
-  };
-  const c3: Customer = {
-    id: "cust-aura",
-    owner_id: ownerId,
-    name: "Aura Digital Health SpA",
-    email: "v.serra@auradigital.it",
-    phone: "+39 051 345678",
-    company: "Aura Digital Health SpA",
-    address: "Via Indipendenza 42, Bologna",
-    tags: ["Healthcare", "SaaS", "Integrazione API"],
-    notes: "Integrazione del sistema di prenotazione consulenze mediche e follow-up automatico dei lead.",
-    created_at: "2026-09-22T08:30:00.000Z",
-    updated_at: "2026-10-04T10:15:00.000Z",
-  };
-  customers.set(c1.id, c1);
-  customers.set(c2.id, c2);
-  customers.set(c3.id, c3);
+const LEGACY_SAMPLE_CUSTOMER_IDS = new Set(["cust-omnia", "cust-nexis", "cust-aura"]);
+const LEGACY_SAMPLE_SUBSCRIBER_PREFIXES = ["sub-1-", "sub-2-", "sub-3-", "sub-4-"];
+const LEGACY_SAMPLE_NOTE_IDS = new Set(["note-1", "note-2"]);
+const LEGACY_SAMPLE_REEL_IDS = new Set(["reel-1"]);
+const LEGACY_SAMPLE_SEQ_PREFIXES = ["seq-1-", "seq-2-"];
+const LEGACY_SAMPLE_CAMP_PREFIXES = ["camp-1-", "camp-2-"];
+const LEGACY_SAMPLE_LOG_PREFIXES = ["log-1-", "log-2-", "log-3-"];
 
-  // Real Leads
-  const l1: Lead = {
-    id: "lead-audit-crm",
-    owner_id: ownerId,
-    title: "Audit Architettura CRM e Pipeline B2B",
-    customer_id: c2.id,
-    customer_name: c2.name,
-    email: c2.email,
-    phone: c2.phone,
-    value: 4500,
-    stage: "in_trattativa",
-    source: "Consulenza Diretta",
-    notes: "Bozza accordo per analisi architettura dati e workflow operativi; approvazione budget in corso.",
-    created_at: "2026-09-20T10:00:00.000Z",
-    updated_at: "2026-10-04T15:00:00.000Z",
-  };
-  const l2: Lead = {
-    id: "lead-wcag-aaa",
-    owner_id: ownerId,
-    title: "Adeguamento Accessibilità Web & Funnel WCAG AAA",
-    customer_id: c1.id,
-    customer_name: c1.name,
-    email: c1.email,
-    phone: c1.phone,
-    value: 6800,
-    stage: "qualificato",
-    source: "Sito Web",
-    notes: "Richiesta validazione contrasto cromatico, navigazione screen reader e pipeline per operatori non vedenti.",
-    created_at: "2026-09-25T14:30:00.000Z",
-    updated_at: "2026-10-02T11:45:00.000Z",
-  };
-  const l3: Lead = {
-    id: "lead-followup-auto",
-    owner_id: ownerId,
-    title: "Integrazione Automazioni Follow-up & Gestione Lead",
-    customer_id: c3.id,
-    customer_name: c3.name,
-    email: c3.email,
-    phone: c3.phone,
-    value: 3200,
-    stage: "nuovo",
-    source: "Referral Partner",
-    notes: "Configurazione sequenze email nurturing e notifiche in tempo reale al team commerciale.",
-    created_at: "2026-10-01T09:15:00.000Z",
-    updated_at: "2026-10-01T09:15:00.000Z",
-  };
-  const l4: Lead = {
-    id: "lead-scaling-q4",
-    owner_id: ownerId,
-    title: "Consulenza Strategica & Scaling Commerciale Q4",
-    customer_id: c2.id,
-    customer_name: c2.name,
-    email: c2.email,
-    phone: c2.phone,
-    value: 5000,
-    stage: "vinto",
-    source: "Cliente Fidelizzato",
-    notes: "Accordo chiuso! Acconto ricevuto, inizio attività programmato.",
-    created_at: "2026-09-12T16:00:00.000Z",
-    updated_at: "2026-09-30T17:30:00.000Z",
-  };
-  leads.set(l1.id, l1);
-  leads.set(l2.id, l2);
-  leads.set(l3.id, l3);
-  leads.set(l4.id, l4);
-
-  // Real Funnel
-  const f1: Funnel = {
-    id: "funnel-consulenza-crm",
-    owner_id: ownerId,
-    name: "Audit CRM & Consulenza Strategica 2026",
-    description: "Funnel ad alta conversione per l'acquisizione di audit commerciali e progetti di trasformazione digitale accessibile.",
-    steps: [
-      {
-        id: "step-1",
-        title: "Presentazione Audit & Diagnosi CRM",
-        type: "optin",
-        description: "Panoramica sulle criticità della gestione lead e benchmark di efficienza del team.",
-        url: "/f/audit-strategico",
-        visits: 890,
-        conversions: 215,
-        sections: [
-          { id: "sec-1", type: "hero", title: "Richiedi l'Audit del tuo Ecosistema CRM", subtitle: "Elimina le dispersioni nei follow-up e struttura pipeline ad alto rendimento." },
-        ],
-      },
-      {
-        id: "step-2",
-        title: "Sessione 1-to-1 con Mariano Mazoni",
-        type: "call",
-        description: "Prenotazione guidata per fissare la call operativa di diagnosi.",
-        url: "/f/prenota-sessione",
-        visits: 215,
-        conversions: 62,
-        sections: [
-          { id: "sec-2", type: "calendar", title: "Seleziona la data disponibile per la tua sessione" },
-        ],
-      },
-      {
-        id: "step-3",
-        title: "Conferma & Attivazione Consulenza",
-        type: "thankyou",
-        description: "Riepilogo appuntamento, ricevuta acconto e questionario preliminare.",
-        url: "/f/conferma",
-        visits: 62,
-        conversions: 59,
-        sections: [
-          { id: "sec-3", type: "summary", title: "Consulenza confermata con successo!" },
-        ],
-      },
-    ],
-    created_at: "2026-09-15T10:00:00.000Z",
-    updated_at: "2026-10-04T18:00:00.000Z",
-  };
-  funnels.set(f1.id, f1);
-
-  // Real Payments
-  const p1: Payment = {
-    id: "pay-mariano-booking",
-    owner_id: ownerId,
-    customer_id: c2.id,
-    customer_name: "Mariano Mazoni",
-    lead_id: l1.id,
-    description: "Acconto Consulenza Strategica e Audit Architettura CRM",
-    amount: 99,
-    currency: "EUR",
-    status: "paid",
-    method: "Carta di Credito / Stripe",
-    booking_id: "book_1790963482225_xbyga",
-    paid_at: "2026-10-02T17:51:22.226Z",
-    created_at: "2026-10-02T17:51:22.226Z",
-    updated_at: "2026-10-02T17:51:22.226Z",
-  };
-  const p2: Payment = {
-    id: "pay-nexis-anticipo",
-    owner_id: ownerId,
-    customer_id: c2.id,
-    customer_name: c2.name,
-    lead_id: l4.id,
-    description: "Anticipo 50% Progetto Consulenza Direzionale Q4",
-    amount: 2500,
-    currency: "EUR",
-    status: "paid",
-    method: "Bonifico Bancario",
-    paid_at: "2026-10-01T11:00:00.000Z",
-    created_at: "2026-09-30T17:30:00.000Z",
-    updated_at: "2026-10-01T11:00:00.000Z",
-  };
-  const p3: Payment = {
-    id: "pay-omnia-tranche",
-    owner_id: ownerId,
-    customer_id: c1.id,
-    customer_name: c1.name,
-    lead_id: l2.id,
-    description: "Prima Tranche Implementazione Standard Accessibilità WCAG AAA",
-    amount: 3400,
-    currency: "EUR",
-    status: "pending",
-    method: "Bonifico Bancario",
-    due_at: "2026-10-20T00:00:00.000Z",
-    created_at: "2026-10-02T12:00:00.000Z",
-    updated_at: "2026-10-02T12:00:00.000Z",
-  };
-  payments.set(p1.id, p1);
-  payments.set(p2.id, p2);
-  payments.set(p3.id, p3);
-
-  // Real Bookings
-  const b1: Booking = {
-    id: "book_1790963482225_xbyga",
-    name: "Mariano Mazoni",
-    email: "mazonimariano79@gmail.com",
-    phone: "+39 349 2255885",
-    topic: "Audit architettura CRM e funnel vendite",
-    scheduled_at: "2026-10-08T15:00:00.000Z",
-    message: "Verifica configurazione database Firebase e pipeline commerciale.",
-    status: "confirmed",
-    payment_status: "paid",
-    price: 99,
-    paid_at: "2026-10-02T17:51:22.226Z",
-    created_at: "2026-10-02T17:51:22.226Z",
-  };
-  const b2: Booking = {
-    id: "book-galli-omnia",
-    name: "Ing. Roberto Galli",
-    email: "r.galli@omniatech.it",
-    phone: "+39 02 8765432",
-    topic: "Revisione roadmap conformità WCAG AAA",
-    scheduled_at: "2026-10-12T11:00:00.000Z",
-    message: "Sessione di verifica congiunta sui componenti accessibili e contrasto.",
-    status: "confirmed",
-    payment_status: "paid",
-    price: 99,
-    paid_at: "2026-10-04T10:00:00.000Z",
-    created_at: "2026-10-04T09:30:00.000Z",
-  };
-  bookings.set(b1.id, b1);
-  bookings.set(b2.id, b2);
-
-  // Real Note
-  const n1: Note = {
-    id: "note-1",
-    owner_id: ownerId,
-    customer_id: c1.id,
-    lead_id: l2.id,
-    kind: "call",
-    content: "Telefonata di allineamento con Ing. Galli: approvata la roadmap per l'audit di accessibilità WCAG AAA e contrasto elevato.",
-    due_at: null,
-    created_at: "2026-10-02T11:30:00.000Z",
-  };
-  notes.set(n1.id, n1);
-
-  // Real Reel
-  const r1: Reel = {
-    id: "reel-1",
-    owner_id: ownerId,
-    title: "Come eliminare le dispersioni nei lead con funnel accessibili e conformi WCAG AAA",
-    caption: "Tre best practice concrete per rendere i tuoi funnel accessibili a qualsiasi utente e convertire il 35% in più di lead commerciali. #NexusCRM #Accessibilità #B2B",
-    platforms: ["linkedin", "instagram", "tiktok"],
-    status: "pubblicato",
-    scheduled_at: "2026-10-01T18:00:00.000Z",
-    published_at: "2026-10-01T18:00:00.000Z",
-    original_filename: "reel_funnel_accessibili.mp4",
-    created_at: "2026-10-01T10:00:00.000Z",
-    updated_at: "2026-10-01T18:00:00.000Z",
-  };
-  reels.set(r1.id, r1);
-
-  // Sample Email Sequences (GetResponse Style)
-  const seq1: EmailSequence = {
-    id: `seq-1-${ownerId}`,
-    owner_id: ownerId,
-    name: "Follow-up Nuovi Lead & Nurturing B2B",
-    description: "Sequenza automatica di benvenuto, valore e conversione per ogni nuovo lead registrato nel CRM.",
-    trigger: "lead_created",
-    status: "active",
-    subscribers_count: 58,
-    open_rate: 51.4,
-    click_rate: 22.8,
-    steps: [
-      {
-        id: "step-1-1",
-        step_number: 1,
-        delay_days: 0,
-        subject: "Benvenuto {nome}! Ecco la guida strategica per moltiplicare le vendite",
-        preview_text: "Accesso immediato al framework operativo",
-        sent_count: 58,
-        open_rate: 68.2,
-        click_rate: 34.5,
-        body: "Ciao {nome},\n\nGrazie per il tuo interesse! Sappiamo quanto sia strategico per {azienda} valorizzare ogni opportunità commerciale senza disperdere contatti.\n\nAbbiamo preparato per te una risorsa operativa con i passaggi chiave per strutturare una pipeline ad alto rendimento.\n\nSe hai domande o vuoi approfondire, rispondi direttamente a questa email!\n\nA presto,\nIl Team di Nexus CRM",
-      },
-      {
-        id: "step-1-2",
-        step_number: 2,
-        delay_days: 1,
-        subject: "{nome}, il fattore critico che fa perdere fino al 60% dei deal",
-        preview_text: "Come risolvere il collo di bottiglia del follow-up",
-        sent_count: 52,
-        open_rate: 54.1,
-        click_rate: 26.0,
-        body: "Ciao {nome},\n\nIeri abbiamo condiviso la guida iniziale. Oggi voglio farti notare un dato cruciale: oltre il 60% dei lead non converte semplicemente perché non riceve un follow-up tempestivo nelle prime 48 ore.\n\nCon un sistema automatizzato come quello che hai a disposizione, ogni lead viene accompagnato passo dopo passo verso la chiusura.\n\nQual è l'attuale processo di follow-up in uso presso {azienda}?",
-      },
-      {
-        id: "step-1-3",
-        step_number: 3,
-        delay_days: 3,
-        subject: "Case study: come Rossi Impianti ha aumentato del +140% i contratti chiusi",
-        preview_text: "Dai fogli sparsi all'automazione centralizzata",
-        sent_count: 45,
-        open_rate: 48.0,
-        click_rate: 19.2,
-        body: "Ciao {nome},\n\nTi andrebbe di dare un'occhiata a un risultato concreto nel tuo stesso settore?\n\nRossi Impianti Srl perdeva ore preziose alla ricerca di preventivi e reminder su agende cartacee. Dopo aver centralizzato i contatti e attivato le sequenze email di follow-up, hanno aumentato del 140% le conversioni in soli tre mesi.\n\nPuoi consultare tutti i dettagli della case study direttamente dal tuo portale!",
-      },
-      {
-        id: "step-1-4",
-        step_number: 4,
-        delay_days: 5,
-        subject: "{nome}, facciamo un rapido check strategico di 15 minuti?",
-        preview_text: "Sessione individuale gratuita di revisione pipeline",
-        sent_count: 38,
-        open_rate: 42.5,
-        click_rate: 18.0,
-        body: "Ciao {nome},\n\nSe desideri scoprire esattamente come applicare questo metodo alla tua realtà aziendale, ti riservo una sessione strategica individuale di 15 minuti senza impegno.\n\nScegli il giorno e l'orario più comodo cliccando su questo link: {link_consulenza}\n\nBuon lavoro e a presto!\nMariano - Nexus CRM",
-      },
-    ],
-    created_at: "2026-09-01T10:00:00.000Z",
-    updated_at: "2026-09-28T15:30:00.000Z",
-  };
-
-  const seq2: EmailSequence = {
-    id: `seq-2-${ownerId}`,
-    owner_id: ownerId,
-    name: "Follow-up Post-Consulenza & Offerta Dedicata",
-    description: "Invia automaticamente riepilogo, dettagli proposta e reminder strategici dopo una consulenza prenotata.",
-    trigger: "booking_created",
-    status: "active",
-    subscribers_count: 24,
-    open_rate: 58.3,
-    click_rate: 29.2,
-    steps: [
-      {
-        id: "step-2-1",
-        step_number: 1,
-        delay_days: 0,
-        subject: "Riepilogo della nostra consulenza e prossimi passi operativi",
-        preview_text: "I punti chiave concordati e la roadmap definita",
-        sent_count: 24,
-        open_rate: 79.1,
-        click_rate: 41.6,
-        body: "Gentile {nome},\n\nÈ stato un vero piacere confrontarci durante la nostra sessione di consulenza strategica.\n\nCome promesso, ecco il riepilogo delle opportunità individuate per {azienda} e la bozza delle priorità operative da avviare.",
-      },
-      {
-        id: "step-2-2",
-        step_number: 2,
-        delay_days: 2,
-        subject: "{nome}, ecco i dettagli della proposta su misura",
-        preview_text: "Offerta economica e cronoprogramma di avvio",
-        sent_count: 22,
-        open_rate: 59.0,
-        click_rate: 31.8,
-        body: "Gentile {nome},\n\nIn allegato e nella tua area riservata trovi la proposta dettagliata con tutte le condizioni speciali riservate alla tua azienda.\n\nRestiamo a tua completa disposizione per qualsiasi chiarimento.",
-      },
-      {
-        id: "step-2-3",
-        step_number: 3,
-        delay_days: 4,
-        subject: "{nome}, hai dubbi o domande sulla proposta?",
-        preview_text: "Un rapido aggiornamento per procedere senza intoppi",
-        sent_count: 18,
-        open_rate: 44.4,
-        click_rate: 16.7,
-        body: "Gentile {nome},\n\nVolevo solo verificare se hai avuto modo di analizzare i dettagli della proposta e se possiamo fornirti ulteriori approfondimenti.\n\nUn cordiale saluto,\nNexus CRM Team",
-      },
-    ],
-    created_at: "2026-09-10T11:00:00.000Z",
-    updated_at: "2026-09-30T10:00:00.000Z",
-  };
-
-  emailSequences.set(seq1.id, seq1);
-  emailSequences.set(seq2.id, seq2);
-
-  // Sample Campaigns (GetResponse Newsletters / Broadcasts)
-  const camp1: EmailCampaign = {
-    id: `camp-1-${ownerId}`,
-    owner_id: ownerId,
-    title: "Lancio Modulo Video Reel & Social Automation",
-    subject: "🚀 Novità: da oggi pubblichi e programmi Reel direttamente dal CRM!",
-    preview_text: "Nuova interfaccia accessibile e programmazione social integrata",
-    sender_name: "Nexus CRM",
-    sender_email: "newsletter@nexuscrm.it",
-    target_audience: "all",
-    status: "sent",
-    sent_at: "2026-09-28T14:00:00.000Z",
-    recipient_count: 142,
-    opened_count: 68,
-    clicked_count: 26,
-    body: "Ciao {nome},\n\nSiamo entusiasti di annunciarti il nuovo modulo 'Reel & Social' integrato nel tuo CRM. Ora puoi caricare clip video, programmare la pubblicazione e monitorare l'engagement senza cambiare strumento!\n\nAccedi subito al tuo account per provarlo in anteprima.",
-    created_at: "2026-09-27T09:00:00.000Z",
-    updated_at: "2026-09-28T14:30:00.000Z",
-  };
-
-  const camp2: EmailCampaign = {
-    id: `camp-2-${ownerId}`,
-    owner_id: ownerId,
-    title: "Webinar Pratico: Automatizzare il Follow-up Commerciale",
-    subject: "Invito esclusivo: Masterclass vendite e lead nurturing B2B",
-    preview_text: "Come non lasciare indietro nessun contatto con le sequenze intelligenti",
-    sender_name: "Nexus CRM",
-    sender_email: "webinar@nexuscrm.it",
-    target_audience: "leads",
-    status: "scheduled",
-    scheduled_at: "2026-10-15T09:00:00.000Z",
-    recipient_count: 95,
-    opened_count: 0,
-    clicked_count: 0,
-    body: "Gentile {nome},\n\nGiovedì 15 ottobre terremo un workshop pratico dedicato all'ottimizzazione del follow-up via email.\n\nScoprirai le formule ad alta conversione per l'oggetto delle email, i tempi ottimali di invio e come collegare le sequenze ai trigger del funnel.\n\nPosti limitati!",
-    created_at: "2026-10-01T14:00:00.000Z",
-    updated_at: "2026-10-02T16:00:00.000Z",
-  };
-
-  emailCampaigns.set(camp1.id, camp1);
-  emailCampaigns.set(camp2.id, camp2);
-
-  // Sample Subscribers
-  const sub1: EmailSubscriber = {
-    id: `sub-1-${ownerId}`,
-    owner_id: ownerId,
-    name: "Rossi Impianti Srl",
-    email: "info@rossiimpianti.it",
-    company: "Rossi Impianti Srl",
-    status: "subscribed",
-    source: "customer",
-    active_sequence_name: seq1.name,
-    current_step: 3,
-    tags: ["B2B", "VIP", "Cliente"],
-    created_at: "2026-08-10T10:00:00.000Z",
-    last_activity_at: "2026-09-28T14:15:00.000Z",
-  };
-
-  const sub2: EmailSubscriber = {
-    id: `sub-2-${ownerId}`,
-    owner_id: ownerId,
-    name: "Studio Legale Bianchi",
-    email: "segreteria@studiobianchi.it",
-    company: "Studio Legale Bianchi & Associati",
-    status: "subscribed",
-    source: "customer",
-    active_sequence_name: seq1.name,
-    current_step: 2,
-    tags: ["Legale", "Servizi"],
-    created_at: "2026-08-25T11:20:00.000Z",
-    last_activity_at: "2026-09-29T11:00:00.000Z",
-  };
-
-  const sub3: EmailSubscriber = {
-    id: `sub-3-${ownerId}`,
-    owner_id: ownerId,
-    name: "Dott. Stefano Moretti",
-    email: "s.moretti@morettigroup.it",
-    company: "Moretti Group",
-    status: "subscribed",
-    source: "booking",
-    active_sequence_name: seq2.name,
-    current_step: 1,
-    tags: ["Consulenza", "Lead Caldo"],
-    created_at: "2026-10-01T09:30:00.000Z",
-    last_activity_at: "2026-10-02T17:20:00.000Z",
-  };
-
-  const sub4: EmailSubscriber = {
-    id: `sub-4-${ownerId}`,
-    owner_id: ownerId,
-    name: "Elena Ferri",
-    email: "elena.ferri@brandagency.com",
-    company: "Brand Agency",
-    status: "subscribed",
-    source: "lead",
-    active_sequence_name: seq1.name,
-    current_step: 1,
-    tags: ["Nuovo Lead", "Marketing"],
-    created_at: "2026-10-02T10:00:00.000Z",
-    last_activity_at: "2026-10-02T10:05:00.000Z",
-  };
-
-  emailSubscribers.set(sub1.id, sub1);
-  emailSubscribers.set(sub2.id, sub2);
-  emailSubscribers.set(sub3.id, sub3);
-  emailSubscribers.set(sub4.id, sub4);
-
-  // Sample Email Logs
-  const log1: EmailLog = {
-    id: `log-1-${ownerId}`,
-    owner_id: ownerId,
-    type: "sequence_followup",
-    recipient_email: sub1.email,
-    recipient_name: sub1.name,
-    subject: "Case study: come Rossi Impianti ha aumentato del +140% i contratti chiusi",
-    status: "opened",
-    sent_at: "2026-09-28T11:00:00.000Z",
-  };
-
-  const log2: EmailLog = {
-    id: `log-2-${ownerId}`,
-    owner_id: ownerId,
-    type: "broadcast_campaign",
-    recipient_email: sub2.email,
-    recipient_name: sub2.name,
-    subject: "🚀 Novità: da oggi pubblichi e programmi Reel direttamente dal CRM!",
-    status: "clicked",
-    sent_at: "2026-09-28T14:00:00.000Z",
-  };
-
-  const log3: EmailLog = {
-    id: `log-3-${ownerId}`,
-    owner_id: ownerId,
-    type: "sequence_followup",
-    recipient_email: sub3.email,
-    recipient_name: sub3.name,
-    subject: "Riepilogo della nostra consulenza e prossimi passi operativi",
-    status: "opened",
-    sent_at: "2026-10-01T15:05:00.000Z",
-  };
-
-  emailLogs.set(log1.id, log1);
-  emailLogs.set(log2.id, log2);
-  emailLogs.set(log3.id, log3);
+function purgeLegacySampleData(): boolean {
+  let changed = false;
+  for (const id of LEGACY_SAMPLE_CUSTOMER_IDS) {
+    if (customers.delete(id)) changed = true;
+  }
+  for (const id of Array.from(emailSubscribers.keys())) {
+    if (LEGACY_SAMPLE_SUBSCRIBER_PREFIXES.some((prefix) => id.startsWith(prefix))) {
+      emailSubscribers.delete(id);
+      changed = true;
+    }
+  }
+  for (const id of LEGACY_SAMPLE_NOTE_IDS) {
+    if (notes.delete(id)) changed = true;
+  }
+  for (const id of LEGACY_SAMPLE_REEL_IDS) {
+    if (reels.delete(id)) changed = true;
+  }
+  for (const id of Array.from(emailSequences.keys())) {
+    if (LEGACY_SAMPLE_SEQ_PREFIXES.some((prefix) => id.startsWith(prefix))) {
+      emailSequences.delete(id);
+      changed = true;
+    }
+  }
+  for (const id of Array.from(emailCampaigns.keys())) {
+    if (LEGACY_SAMPLE_CAMP_PREFIXES.some((prefix) => id.startsWith(prefix))) {
+      emailCampaigns.delete(id);
+      changed = true;
+    }
+  }
+  for (const id of Array.from(emailLogs.keys())) {
+    if (LEGACY_SAMPLE_LOG_PREFIXES.some((prefix) => id.startsWith(prefix))) {
+      emailLogs.delete(id);
+      changed = true;
+    }
+  }
+  return changed;
 }
 
 if (!loadFromDisk()) {
-  seedInitialData("KorhPmPb2EWOQ6aWgjSgdchzveB3");
-  seedInitialData("usr_mariano");
   saveToDisk();
-} else if (emailSequences.size === 0) {
-  // Ensure email marketing seed data exists for current deployments
-  seedInitialData("KorhPmPb2EWOQ6aWgjSgdchzveB3");
-  seedInitialData("usr_mariano");
+} else if (purgeLegacySampleData()) {
   saveToDisk();
 }
 
@@ -1039,7 +548,6 @@ api.post("/auth/register", (req, res) => {
     created_at: nowIso(),
   };
   users.set(cleanEmail, user);
-  seedInitialData(user.id);
   saveToDisk();
 
   const token = jwt.sign({ sub: user.id, email: user.email }, JWT_SECRET, { expiresIn: "30d" });
@@ -1108,7 +616,6 @@ api.post("/auth/google/session", (req, res) => {
       created_at: nowIso(),
     };
     users.set(targetEmail, user);
-    seedInitialData(user.id);
     saveToDisk();
   }
   const token = jwt.sign({ sub: user.id, email: user.email }, JWT_SECRET, { expiresIn: "30d" });
@@ -1207,8 +714,8 @@ api.post("/customers", requireAuth, (req, res) => {
         company: doc.company || "",
         status: "subscribed",
         source: "customer",
-        active_sequence_name: "Follow-up Nuovi Lead & Nurturing B2B",
-        current_step: 1,
+        active_sequence_name: "",
+        current_step: 0,
         tags: doc.tags && doc.tags.length > 0 ? doc.tags : ["Cliente"],
         created_at: nowIso(),
         last_activity_at: nowIso(),
@@ -1285,8 +792,8 @@ api.post("/customers/import", requireAuth, (req, res) => {
           company: sanitizeStr((row as any).company, 120),
           status: "subscribed",
           source: "import",
-          active_sequence_name: "Follow-up Nuovi Lead & Nurturing B2B",
-          current_step: 1,
+          active_sequence_name: "",
+          current_step: 0,
           tags: Array.from(new Set([...sanitizeTags((row as any).tags, []), ...defaultTags])),
           created_at: nowIso(),
           last_activity_at: nowIso(),
@@ -1326,8 +833,8 @@ api.post("/customers/import", requireAuth, (req, res) => {
         company: doc.company || "",
         status: "subscribed",
         source: "import",
-        active_sequence_name: "Follow-up Nuovi Lead & Nurturing B2B",
-        current_step: 1,
+        active_sequence_name: "",
+        current_step: 0,
         tags: rowTags.length > 0 ? rowTags : ["Importato"],
         created_at: nowIso(),
         last_activity_at: nowIso(),
@@ -2245,7 +1752,7 @@ api.get("/stats/dashboard", requireAuth, (req, res) => {
   });
 });
 
-// --- Email Marketing & Follow-up (GetResponse Style) ---
+// --- Email Marketing & Follow-up ---
 
 // Overview KPIs
 api.get("/email-marketing/overview", requireAuth, (req, res) => {
@@ -2265,11 +1772,11 @@ api.get("/email-marketing/overview", requireAuth, (req, res) => {
   const rates = userSequences.map((s) => s.open_rate).filter(Boolean);
   const avgOpenRate = rates.length
     ? Math.round((rates.reduce((a, b) => a + b, 0) / rates.length) * 10) / 10
-    : 48.5;
+    : 0;
   const clickRates = userSequences.map((s) => s.click_rate).filter(Boolean);
   const avgClickRate = clickRates.length
     ? Math.round((clickRates.reduce((a, b) => a + b, 0) / clickRates.length) * 10) / 10
-    : 21.2;
+    : 0;
 
   res.json({
     total_subscribers: userSubs.length,
@@ -2299,28 +1806,14 @@ api.post("/email-marketing/sequences", requireAuth, (req, res) => {
   }
 
   const initialSteps: EmailStep[] =
-    Array.isArray(steps) && steps.length > 0
-      ? steps
-      : [
-          {
-            id: randomUUID(),
-            step_number: 1,
-            delay_days: 0,
-            subject: `Benvenuto {nome} da ${name}`,
-            preview_text: "Informazioni importanti per te",
-            body: "Ciao {nome},\n\nGrazie per esserti unito a noi!\n\nRestiamo a tua disposizione per qualsiasi necessità.\n\nCordiali saluti,\nTeam Nexus CRM",
-            sent_count: 0,
-            open_rate: 0,
-            click_rate: 0,
-          },
-        ];
+    Array.isArray(steps) && steps.length > 0 ? steps : [];
 
   const seq: EmailSequence = {
     id: randomUUID(),
     owner_id: user.id,
     name,
     description: description || "",
-    trigger: trigger || "lead_created",
+    trigger: trigger || "contact_created",
     status: "active",
     steps: initialSteps,
     subscribers_count: 0,
@@ -2408,7 +1901,7 @@ api.post("/email-marketing/campaigns", requireAuth, (req, res) => {
     title,
     subject,
     preview_text: preview_text || "",
-    sender_name: sender_name || "Nexus CRM",
+    sender_name: sender_name || "Rinascita CRM",
     sender_email: sender_email || user.email,
     target_audience: target_audience || "all",
     status: scheduled_at ? "scheduled" : "draft",
@@ -2454,13 +1947,18 @@ api.post("/email-marketing/campaigns/:id/send", requireAuth, (req, res) => {
   const userSubs = Array.from(emailSubscribers.values()).filter(
     (s) => canAccess(s.owner_id, user) && s.status === "subscribed"
   );
-  const count = userSubs.length || 10;
+  if (userSubs.length === 0) {
+    return res.status(400).json({
+      detail: "Nessun contatto iscritto a cui inviare la campagna. Aggiungi o importa almeno un contatto.",
+    });
+  }
+  const count = userSubs.length;
 
   campaign.status = "sent";
   campaign.sent_at = nowIso();
   campaign.recipient_count = count;
-  campaign.opened_count = Math.round(count * 0.45);
-  campaign.clicked_count = Math.round(count * 0.18);
+  campaign.opened_count = 0;
+  campaign.clicked_count = 0;
   campaign.updated_at = nowIso();
 
   const log: EmailLog = {
@@ -2531,8 +2029,8 @@ api.post("/email-marketing/subscribers", requireAuth, (req, res) => {
     company: sanitizeStr(company, 120),
     status: "subscribed",
     source: "manual",
-    active_sequence_name: active_sequence_name || "Follow-up Nuovi Lead & Nurturing B2B",
-    current_step: 1,
+    active_sequence_name: active_sequence_name || "",
+    current_step: active_sequence_name ? 1 : 0,
     tags: sanitizeTags(tags, ["Manuale"]),
     created_at: nowIso(),
     last_activity_at: nowIso(),
@@ -2580,8 +2078,7 @@ api.post("/email-marketing/subscribers/import", requireAuth, (req, res) => {
   const syncToCustomers = req.body?.syncToCustomers !== false;
   const skipDuplicates = req.body?.skipDuplicates !== false;
   const defaultTags = sanitizeTags(req.body?.defaultTags, ["Importato"]);
-  const activeSequenceName =
-    sanitizeStr(req.body?.active_sequence_name, 160) || "Follow-up Nuovi Lead & Nurturing B2B";
+  const activeSequenceName = sanitizeStr(req.body?.active_sequence_name, 160) || "";
 
   const existingSubscriberEmails = new Set(
     Array.from(emailSubscribers.values())
@@ -2633,7 +2130,7 @@ api.post("/email-marketing/subscribers/import", requireAuth, (req, res) => {
         status: "subscribed",
         source: "import",
         active_sequence_name: activeSequenceName,
-        current_step: 1,
+        current_step: activeSequenceName ? 1 : 0,
         tags: rowTags.length > 0 ? rowTags : ["Importato"],
         created_at: nowIso(),
         last_activity_at: nowIso(),
@@ -2700,8 +2197,8 @@ api.post("/email-marketing/subscribers/sync", requireAuth, (req, res) => {
         company: c.company || "",
         status: "subscribed",
         source: "customer",
-        active_sequence_name: "Follow-up Nuovi Lead & Nurturing B2B",
-        current_step: 1,
+        active_sequence_name: "",
+        current_step: 0,
         tags: c.tags && c.tags.length > 0 ? c.tags : ["Cliente"],
         created_at: nowIso(),
         last_activity_at: nowIso(),
@@ -2723,8 +2220,8 @@ api.post("/email-marketing/subscribers/sync", requireAuth, (req, res) => {
         company: "",
         status: "subscribed",
         source: "lead",
-        active_sequence_name: "Follow-up Nuovi Lead & Nurturing B2B",
-        current_step: 1,
+        active_sequence_name: "",
+        current_step: 0,
         tags: ["Lead", l.stage],
         created_at: nowIso(),
         last_activity_at: nowIso(),

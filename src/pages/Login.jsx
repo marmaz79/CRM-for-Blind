@@ -54,7 +54,7 @@ export default function Login() {
         >
           <div>
             <p className="font-display text-xs uppercase tracking-[0.4em] text-amber-500">
-              Nexus
+              Rinascita
             </p>
             <h1 className="font-display text-6xl font-extrabold text-slate-50 mt-2 leading-none">
               CRM.
@@ -62,18 +62,17 @@ export default function Login() {
           </div>
           <div className="space-y-6">
             <h2 className="font-display text-4xl font-bold text-slate-100 leading-tight">
-              Gestisci clienti,
+              Gestisci lettori,
               <br />
-              lead e{" "}
+              vendite ed{" "}
               <span className="text-amber-400 underline decoration-amber-500/40 decoration-4 underline-offset-8">
-                funnel
+                email
               </span>{" "}
               in un unico posto.
             </h2>
             <p className="text-slate-300 text-lg leading-relaxed max-w-md">
-              Pipeline drag & drop, note attività, prenotazioni consulenze e un
-              funnel builder accessibile — pensato per team che vogliono chiudere
-              più deal.
+              Tracciamento vendite cartacee Amazon KDP ed eBook StreetLib, gestione
+              contatti, email marketing e reel social — accessibile e pensato per l&apos;autore.
             </p>
             <div className="flex items-center gap-3 text-sm text-slate-400">
               <ShieldCheck className="text-emerald-400" size={18} />
@@ -81,7 +80,7 @@ export default function Login() {
             </div>
           </div>
           <p className="font-mono text-xs text-slate-500">
-            v1.0 · costruito per l'accessibilità
+            v1.0 · costruito per l&apos;accessibilità
           </p>
         </aside>
 
@@ -89,7 +88,7 @@ export default function Login() {
           <div className="w-full max-w-md">
             <div className="mb-8 md:hidden text-center">
               <p className="font-display text-xs uppercase tracking-[0.4em] text-amber-500">
-                Nexus
+                Rinascita
               </p>
               <h1 className="font-display text-4xl font-extrabold text-slate-50">
                 CRM.

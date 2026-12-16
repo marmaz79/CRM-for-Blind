@@ -56,10 +56,7 @@ export default function PaymentResult({ cancelled = false }) {
               {state === "cancel" && <Link to="/prenota"><Button data-testid="payment-result-retry" variant="outline" className="border-slate-700 bg-slate-950 text-slate-100">Riprova la prenotazione</Button></Link>}
             </>
           ) : (
-            <>
-              <Link to="/pagamenti"><Button data-testid="payment-result-back" className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold gap-2">Pagamenti <ArrowRight size={16} /></Button></Link>
-              <Link to="/dashboard"><Button data-testid="payment-result-dashboard" variant="outline" className="border-slate-700 bg-slate-950 text-slate-100 gap-2"><LayoutDashboard size={16} /> Dashboard</Button></Link>
-            </>
+            <Link to="/dashboard"><Button data-testid="payment-result-dashboard" className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold gap-2"><LayoutDashboard size={16} /> Dashboard</Button></Link>
           )}
         </div>
       </div>

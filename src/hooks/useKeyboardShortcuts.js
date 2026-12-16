@@ -2,13 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 export const KEYBOARD_SHORTCUTS_MAP = {
-  d: { path: "/dashboard", label: "Dashboard", desc: "Panoramica commerciale e metriche generali" },
-  c: { path: "/clienti", label: "Clienti", desc: "Anagrafica contatti e aziende CRM" },
-  l: { path: "/lead", label: "Lead Pipeline", desc: "Bacheca Kanban trattative ed opportunità" },
+  d: { path: "/dashboard", label: "Dashboard", desc: "Panoramica vendite editoriali e metriche generali" },
+  c: { path: "/contatti", label: "Contatti", desc: "Rubrica contatti, email e importazione CSV/Excel" },
   e: { path: "/email-marketing", label: "Email Marketing", desc: "Sequenze newsletter e automazioni" },
-  f: { path: "/funnel", label: "Funnel Builder", desc: "Percorsi di conversione e landing page" },
-  p: { path: "/pagamenti", label: "Pagamenti", desc: "Transazioni, checkout e fatture" },
-  b: { path: "/prenotazioni", label: "Consulenze", desc: "Calendario prenotazioni call e appuntamenti" },
   r: { path: "/reel", label: "Reel & Social", desc: "Script video verticali e contenuti social" },
   s: { path: "/scorciatoie", label: "Guida Scorciatoie", desc: "Sezione esplicativa di tutte le scorciatoie" },
   h: { path: "/", label: "Home", desc: "Pagina pubblica di presentazione" },

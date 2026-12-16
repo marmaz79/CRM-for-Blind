@@ -81,7 +81,7 @@ export default function Register() {
     });
     setLoading(false);
     if (ok) {
-      toast.success("Account creato. Benvenuto in Nexus CRM!");
+      toast.success("Account creato. Benvenuto in Rinascita CRM!");
       navigate("/dashboard", { replace: true });
     }
   };
@@ -100,7 +100,7 @@ export default function Register() {
       <div className="relative z-10 w-full max-w-md">
         <div className="text-center mb-8">
           <p className="font-display text-xs uppercase tracking-[0.4em] text-amber-500">
-            Nexus
+            Rinascita
           </p>
           <h1 className="font-display text-4xl font-extrabold text-slate-50">
             CRM.

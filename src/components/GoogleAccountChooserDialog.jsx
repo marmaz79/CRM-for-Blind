@@ -32,8 +32,8 @@ export default function GoogleAccountChooserDialog({ open, onOpenChange }) {
       badge: "Account Google",
     },
     {
-      name: "Nexus Admin",
-      email: "admin@nexuscrm.it",
+      name: "Rinascita Admin",
+      email: "admin@rinascitacieca.it",
       avatarColor: "bg-emerald-600",
       initial: "A",
       badge: "Amministratore",
@@ -116,7 +116,7 @@ export default function GoogleAccountChooserDialog({ open, onOpenChange }) {
             Scegli un account
           </DialogTitle>
           <DialogDescription className="text-xs text-slate-400 mt-1">
-            per continuare su <span className="font-semibold text-slate-200">Nexus CRM</span>
+            per continuare su <span className="font-semibold text-slate-200">Rinascita CRM</span>
           </DialogDescription>
         </div>
 
@@ -241,7 +241,7 @@ export default function GoogleAccountChooserDialog({ open, onOpenChange }) {
             <ShieldCheck size={13} className="text-emerald-400" />
             <span>Accesso sicuro certificato Google</span>
           </div>
-          Per continuare, Nexus CRM riceverà il tuo indirizzo email e le informazioni del tuo profilo.
+          Per continuare, Rinascita CRM riceverà il tuo indirizzo email e le informazioni del tuo profilo.
         </div>
       </DialogContent>
     </Dialog>

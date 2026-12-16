@@ -27,7 +27,7 @@ export default function GoogleAccountChooser() {
       avatarColor: "bg-blue-600",
       initial: "M",
       badge: "Account Google Primario",
-      description: "Amministratore Nexus CRM",
+      description: "Amministratore Rinascita CRM",
     },
     {
       name: "Mariano Mazoni",
@@ -98,7 +98,7 @@ export default function GoogleAccountChooser() {
           to="/"
           className="text-xs uppercase tracking-[0.2em] font-display font-bold text-amber-500 hover:text-amber-400"
         >
-          Nexus CRM
+          Rinascita CRM
         </Link>
       </div>
 
@@ -131,7 +131,7 @@ export default function GoogleAccountChooser() {
               Scegli un account Google
             </h1>
             <p className="text-slate-400 text-sm mt-1.5">
-              Seleziona con quale account desideri accedere a <span className="font-semibold text-slate-200">Nexus CRM</span>
+              Seleziona con quale account desideri accedere a <span className="font-semibold text-slate-200">Rinascita CRM</span>
             </p>
           </div>
 
@@ -314,7 +314,7 @@ export default function GoogleAccountChooser() {
           <div className="mt-6 pt-4 border-t border-slate-800/80 flex items-start gap-2.5 text-[11px] text-slate-400 leading-relaxed">
             <ShieldCheck size={16} className="text-emerald-400 shrink-0 mt-0.5" />
             <div>
-              Accesso sicuro protetto da crittografia. Nexus CRM utilizzerà il tuo indirizzo email
+              Accesso sicuro protetto da crittografia. Rinascita CRM utilizzerà il tuo indirizzo email
               e nome per personalizzare la dashboard e la sincronizzazione contatti.
             </div>
           </div>
@@ -323,7 +323,7 @@ export default function GoogleAccountChooser() {
 
       {/* Footer Links */}
       <footer role="contentinfo" className="max-w-xl mx-auto w-full text-center text-xs text-slate-500 z-10 mt-6">
-        <p>© 2026 Nexus CRM · Piattaforma conforme WCAG AAA</p>
+        <p>© 2026 Rinascita CRM · Piattaforma conforme WCAG AAA</p>
       </footer>
     </div>
   );

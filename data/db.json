@@ -25,394 +25,146 @@
       }
     ]
   ],
-  "customers": [
-    [
-      "cust-omnia",
-      {
-        "id": "cust-omnia",
-        "owner_id": "KorhPmPb2EWOQ6aWgjSgdchzveB3",
-        "name": "Omnia Tech Solutions Srl",
-        "email": "r.galli@omniatech.it",
-        "phone": "+39 02 8765432",
-        "company": "Omnia Tech Solutions Srl",
-        "address": "Via della Moscova 18, Milano",
-        "tags": [
-          "Enterprise",
-          "Accessibilità",
-          "WCAG AAA",
-          "B2B"
-        ],
-        "notes": "Contratto di consulenza per adeguamento CRM agli standard di accessibilità e automazione pipeline commerciale.",
-        "created_at": "2026-09-10T09:00:00.000Z",
-        "updated_at": "2026-10-01T14:30:00.000Z"
-      }
-    ],
-    [
-      "cust-nexis",
-      {
-        "id": "cust-nexis",
-        "owner_id": "KorhPmPb2EWOQ6aWgjSgdchzveB3",
-        "name": "Nexis Consulting Group",
-        "email": "f.moretti@nexisgroup.eu",
-        "phone": "+39 06 4567890",
-        "company": "Nexis Consulting Group SpA",
-        "address": "Piazza di Spagna 35, Roma",
-        "tags": [
-          "Consulenza",
-          "Direzionale",
-          "Funnel"
-        ],
-        "notes": "Riorganizzazione processi di vendita e formazione commerciale sul nuovo portale funnel.",
-        "created_at": "2026-09-15T11:00:00.000Z",
-        "updated_at": "2026-10-03T16:20:00.000Z"
-      }
-    ],
-    [
-      "cust-aura",
-      {
-        "id": "cust-aura",
-        "owner_id": "KorhPmPb2EWOQ6aWgjSgdchzveB3",
-        "name": "Aura Digital Health SpA",
-        "email": "v.serra@auradigital.it",
-        "phone": "+39 051 345678",
-        "company": "Aura Digital Health SpA",
-        "address": "Via Indipendenza 42, Bologna",
-        "tags": [
-          "Healthcare",
-          "SaaS",
-          "Integrazione API"
-        ],
-        "notes": "Integrazione del sistema di prenotazione consulenze mediche e follow-up automatico dei lead.",
-        "created_at": "2026-09-22T08:30:00.000Z",
-        "updated_at": "2026-10-04T10:15:00.000Z"
-      }
-    ]
-  ],
-  "leads": [
-    [
-      "lead-audit-crm",
-      {
-        "id": "lead-audit-crm",
-        "owner_id": "KorhPmPb2EWOQ6aWgjSgdchzveB3",
-        "title": "Audit Architettura CRM e Pipeline B2B",
-        "customer_id": "cust-nexis",
-        "customer_name": "Nexis Consulting Group",
-        "email": "f.moretti@nexisgroup.eu",
-        "phone": "+39 06 4567890",
-        "value": 4500,
-        "stage": "in_trattativa",
-        "source": "Consulenza Diretta",
-        "notes": "Bozza accordo per analisi architettura dati e workflow operativi; approvazione budget in corso.",
-        "created_at": "2026-09-20T10:00:00.000Z",
-        "updated_at": "2026-10-04T15:00:00.000Z"
-      }
-    ],
-    [
-      "lead-wcag-aaa",
-      {
-        "id": "lead-wcag-aaa",
-        "owner_id": "KorhPmPb2EWOQ6aWgjSgdchzveB3",
-        "title": "Adeguamento Accessibilità Web & Funnel WCAG AAA",
-        "customer_id": "cust-omnia",
-        "customer_name": "Omnia Tech Solutions Srl",
-        "email": "r.galli@omniatech.it",
-        "phone": "+39 02 8765432",
-        "value": 6800,
-        "stage": "qualificato",
-        "source": "Sito Web",
-        "notes": "Richiesta validazione contrasto cromatico, navigazione screen reader e pipeline per operatori non vedenti.",
-        "created_at": "2026-09-25T14:30:00.000Z",
-        "updated_at": "2026-10-02T11:45:00.000Z"
-      }
-    ],
-    [
-      "lead-followup-auto",
-      {
-        "id": "lead-followup-auto",
-        "owner_id": "KorhPmPb2EWOQ6aWgjSgdchzveB3",
-        "title": "Integrazione Automazioni Follow-up & Gestione Lead",
-        "customer_id": "cust-aura",
-        "customer_name": "Aura Digital Health SpA",
-        "email": "v.serra@auradigital.it",
-        "phone": "+39 051 345678",
-        "value": 3200,
-        "stage": "nuovo",
-        "source": "Referral Partner",
-        "notes": "Configurazione sequenze email nurturing e notifiche in tempo reale al team commerciale.",
-        "created_at": "2026-10-01T09:15:00.000Z",
-        "updated_at": "2026-10-01T09:15:00.000Z"
-      }
-    ],
-    [
-      "lead-scaling-q4",
-      {
-        "id": "lead-scaling-q4",
-        "owner_id": "KorhPmPb2EWOQ6aWgjSgdchzveB3",
-        "title": "Consulenza Strategica & Scaling Commerciale Q4",
-        "customer_id": "cust-nexis",
-        "customer_name": "Nexis Consulting Group",
-        "email": "f.moretti@nexisgroup.eu",
-        "phone": "+39 06 4567890",
-        "value": 5000,
-        "stage": "vinto",
-        "source": "Cliente Fidelizzato",
-        "notes": "Accordo chiuso! Acconto ricevuto, inizio attività programmato.",
-        "created_at": "2026-09-12T16:00:00.000Z",
-        "updated_at": "2026-09-30T17:30:00.000Z"
-      }
-    ]
-  ],
-  "funnels": [
-    [
-      "funnel-consulenza-crm",
-      {
-        "id": "funnel-consulenza-crm",
-        "owner_id": "KorhPmPb2EWOQ6aWgjSgdchzveB3",
-        "name": "Audit CRM & Consulenza Strategica 2026",
-        "description": "Funnel ad alta conversione per l'acquisizione di audit commerciali e progetti di trasformazione digitale accessibile.",
-        "steps": [
-          {
-            "id": "step-1",
-            "title": "Presentazione Audit & Diagnosi CRM",
-            "type": "optin",
-            "description": "Panoramica sulle criticità della gestione lead e benchmark di efficienza del team.",
-            "url": "/f/audit-strategico",
-            "visits": 890,
-            "conversions": 215,
-            "sections": [
-              {
-                "id": "sec-1",
-                "type": "hero",
-                "title": "Richiedi l'Audit del tuo Ecosistema CRM",
-                "subtitle": "Elimina le dispersioni nei follow-up e struttura pipeline ad alto rendimento."
-              }
-            ]
-          },
-          {
-            "id": "step-2",
-            "title": "Sessione 1-to-1 con Mariano Mazoni",
-            "type": "call",
-            "description": "Prenotazione guidata per fissare la call operativa di diagnosi.",
-            "url": "/f/prenota-sessione",
-            "visits": 215,
-            "conversions": 62,
-            "sections": [
-              {
-                "id": "sec-2",
-                "type": "calendar",
-                "title": "Seleziona la data disponibile per la tua sessione"
-              }
-            ]
-          },
-          {
-            "id": "step-3",
-            "title": "Conferma & Attivazione Consulenza",
-            "type": "thankyou",
-            "description": "Riepilogo appuntamento, ricevuta acconto e questionario preliminare.",
-            "url": "/f/conferma",
-            "visits": 62,
-            "conversions": 59,
-            "sections": [
-              {
-                "id": "sec-3",
-                "type": "summary",
-                "title": "Consulenza confermata con successo!"
-              }
-            ]
-          }
-        ],
-        "created_at": "2026-09-15T10:00:00.000Z",
-        "updated_at": "2026-10-04T18:00:00.000Z"
-      }
-    ]
-  ],
-  "notes": [
-    [
-      "note-1",
-      {
-        "id": "note-1",
-        "owner_id": "KorhPmPb2EWOQ6aWgjSgdchzveB3",
-        "customer_id": "cust-omnia",
-        "lead_id": "lead-wcag-aaa",
-        "kind": "call",
-        "content": "Telefonata di allineamento con Ing. Galli: approvata la roadmap per l'audit di accessibilità WCAG AAA e contrasto elevato.",
-        "due_at": null,
-        "created_at": "2026-10-02T11:30:00.000Z"
-      }
-    ],
-    [
-      "note-2",
-      {
-        "id": "note-2",
-        "owner_id": "KorhPmPb2EWOQ6aWgjSgdchzveB3",
-        "customer_id": "cust-nexis",
-        "lead_id": "lead-scaling-q4",
-        "kind": "meeting",
-        "content": "Meeting direzionale con Francesca Moretti: confermato l'acconto e programmata la prima sessione di formazione commerciale per il 15 ottobre.",
-        "due_at": "2026-10-15T09:00:00.000Z",
-        "created_at": "2026-10-03T16:00:00.000Z"
-      }
-    ]
-  ],
-  "payments": [
-    [
-      "pay-mariano-booking",
-      {
-        "id": "pay-mariano-booking",
-        "owner_id": "KorhPmPb2EWOQ6aWgjSgdchzveB3",
-        "customer_id": "cust-nexis",
-        "customer_name": "Mariano Mazoni",
-        "lead_id": "lead-audit-crm",
-        "description": "Acconto Consulenza Strategica e Audit Architettura CRM",
-        "amount": 99,
-        "currency": "EUR",
-        "status": "paid",
-        "method": "Carta di Credito / Stripe",
-        "booking_id": "book_1790963482225_xbyga",
-        "paid_at": "2026-10-02T17:51:22.226Z",
-        "created_at": "2026-10-02T17:51:22.226Z",
-        "updated_at": "2026-10-02T17:51:22.226Z"
-      }
-    ],
-    [
-      "pay-nexis-anticipo",
-      {
-        "id": "pay-nexis-anticipo",
-        "owner_id": "KorhPmPb2EWOQ6aWgjSgdchzveB3",
-        "customer_id": "cust-nexis",
-        "customer_name": "Nexis Consulting Group",
-        "lead_id": "lead-scaling-q4",
-        "description": "Anticipo 50% Progetto Consulenza Direzionale Q4",
-        "amount": 2500,
-        "currency": "EUR",
-        "status": "paid",
-        "method": "Bonifico Bancario",
-        "paid_at": "2026-10-01T11:00:00.000Z",
-        "created_at": "2026-09-30T17:30:00.000Z",
-        "updated_at": "2026-10-01T11:00:00.000Z"
-      }
-    ],
-    [
-      "pay-omnia-tranche",
-      {
-        "id": "pay-omnia-tranche",
-        "owner_id": "KorhPmPb2EWOQ6aWgjSgdchzveB3",
-        "customer_id": "cust-omnia",
-        "customer_name": "Omnia Tech Solutions Srl",
-        "lead_id": "lead-wcag-aaa",
-        "description": "Prima Tranche Implementazione Standard Accessibilità WCAG AAA",
-        "amount": 3400,
-        "currency": "EUR",
-        "status": "pending",
-        "method": "Bonifico Bancario",
-        "due_at": "2026-10-20T00:00:00.000Z",
-        "created_at": "2026-10-02T12:00:00.000Z",
-        "updated_at": "2026-10-02T12:00:00.000Z"
-      }
-    ]
-  ],
-  "bookings": [
-    [
-      "book_1790963482225_xbyga",
-      {
-        "id": "book_1790963482225_xbyga",
-        "name": "Mariano Mazoni",
-        "email": "mazonimariano79@gmail.com",
-        "phone": "+39 349 2255885",
-        "topic": "Audit architettura CRM e funnel vendite",
-        "scheduled_at": "2026-10-08T15:00:00.000Z",
-        "message": "Verifica configurazione database Firebase e pipeline commerciale.",
-        "status": "confirmed",
-        "payment_status": "paid",
-        "price": 99,
-        "paid_at": "2026-10-02T17:51:22.226Z",
-        "created_at": "2026-10-02T17:51:22.226Z"
-      }
-    ],
-    [
-      "book-galli-omnia",
-      {
-        "id": "book-galli-omnia",
-        "name": "Ing. Roberto Galli",
-        "email": "r.galli@omniatech.it",
-        "phone": "+39 02 8765432",
-        "topic": "Revisione roadmap conformità WCAG AAA",
-        "scheduled_at": "2026-10-12T11:00:00.000Z",
-        "message": "Sessione di verifica congiunta sui componenti accessibili e contrasto.",
-        "status": "confirmed",
-        "payment_status": "paid",
-        "price": 99,
-        "paid_at": "2026-10-04T10:00:00.000Z",
-        "created_at": "2026-10-04T09:30:00.000Z"
-      }
-    ]
-  ],
-  "reels": [
-    [
-      "reel-1",
-      {
-        "id": "reel-1",
-        "owner_id": "KorhPmPb2EWOQ6aWgjSgdchzveB3",
-        "title": "Come eliminare le dispersioni nei lead con funnel accessibili e conformi WCAG AAA",
-        "caption": "Tre best practice concrete per rendere i tuoi funnel accessibili a qualsiasi utente e convertire il 35% in più di lead commerciali. #NexusCRM #Accessibilità #B2B",
-        "platforms": [
-          "linkedin",
-          "instagram",
-          "tiktok"
-        ],
-        "status": "pubblicato",
-        "scheduled_at": "2026-10-01T18:00:00.000Z",
-        "published_at": "2026-10-01T18:00:00.000Z",
-        "original_filename": "reel_funnel_accessibili.mp4",
-        "created_at": "2026-10-01T10:00:00.000Z",
-        "updated_at": "2026-10-01T18:00:00.000Z"
-      }
-    ]
-  ],
+  "customers": [],
+  "leads": [],
+  "funnels": [],
+  "notes": [],
+  "payments": [],
+  "bookings": [],
+  "reels": [],
   "emailSequences": [
     [
-      "seq-1-KorhPmPb2EWOQ6aWgjSgdchzveB3",
+      "seq-annuncio-libro",
       {
-        "id": "seq-1-KorhPmPb2EWOQ6aWgjSgdchzveB3",
-        "owner_id": "KorhPmPb2EWOQ6aWgjSgdchzveB3",
-        "name": "Nurturing Lead & Diagnosi Efficienza CRM",
-        "description": "Sequenza automatica strategica per accompagnare i nuovi contatti verso la sessione di audit 1-to-1.",
-        "trigger": "lead_created",
+        "id": "seq-annuncio-libro",
+        "owner_id": "usr_mariano",
+        "name": "L'annuncio libro",
+        "description": "Sequenza di follow-up in 10 email basata sui primi 10 capitoli del libro \"Rinascita Cieca – Abbracciare il buio con resilienza e successo\" di Gian Luca Mazoni.",
+        "trigger": "contact_created",
         "status": "active",
-        "subscribers_count": 42,
-        "open_rate": 64.2,
-        "click_rate": 31,
+        "subscribers_count": 0,
+        "open_rate": 0,
+        "click_rate": 0,
+        "created_at": "2026-12-16T21:22:00.000Z",
+        "updated_at": "2026-12-16T21:22:00.000Z",
         "steps": [
           {
-            "id": "step-1-1",
+            "id": "step-annuncio-libro-1",
             "step_number": 1,
             "delay_days": 0,
-            "subject": "Benvenuto {nome}! Roadmap operativa per il tuo ecosistema CRM",
-            "preview_text": "Framework strategico per ottimizzare la gestione commerciale",
-            "sent_count": 42,
-            "open_rate": 73.8,
-            "click_rate": 40.5,
-            "body": "Gentile {nome},\n\nGrazie per il contatto. Valorizzare ogni singola opportunità commerciale è l'obiettivo centrale del nostro metodo.\n\nResto a tua disposizione per qualsiasi confronto operativo!\n\nA presto,\nMariano Mazoni"
+            "subject": "Una parola che divide la vita in due (prima e dopo)",
+            "preview_text": "Ferragosto 1996, una stanza buia e una frase detta nel modo sbagliato.",
+            "body": "Ciao {nome},\n\nCi sono momenti nella vita in cui tutto sembra normale. Hai i tuoi progetti, le tue giornate, le tue piccole certezze.\n\nPer me era l'estate del 1996. Avevo diciannove anni, vivevo in Sardegna e la mia preoccupazione più grande era cercare un lavoro. Portavo gli occhiali per un po' di miopia, niente di che.\n\nPoi una mattina la vista si è sfocata. Dopo venti giorni di esami in ospedale, mi sono ritrovato in un ambulatorio al buio con le pupille dilatate. Il medico ha guardato dentro i miei occhi, si è fermato e ha sussurrato: «Vedo segni di pigmentosa».\n\nNon sapevo nemmeno cosa significasse. Ma un'infermiera lì accanto ha tradotto quella parola in una condanna definitiva, buttata lì con la stessa leggerezza con cui si parla della cena: «Quindi diventa cieco».\n\nIn quell'istante il mio cervello si è fermato. Ho lanciato lo sgabello dall'altra parte della stanza e sono scappato in camera. Poco dopo il medico mi ha raggiunto per scusarsi, aggiungendo però due parole che mi hanno schiacciato per anni: «Devi accettarlo».\n\nMa come puoi accettare in dieci minuti che il tuo futuro è diventato un buco nero?\n\nForse non hai perso la vista, ma sono sicuro che anche tu hai vissuto un momento in cui una notizia, una frase o un evento hanno tagliato la tua vita in un \"prima\" e un \"dopo\".\n\nFermati un secondo e chiediti: c'è una ferita che porti ancora dentro non tanto per ciò che è successo, ma per il modo in cui ti è stato comunicato?\n\nSe ti va, rispondi a questa email e raccontamelo. Leggo ogni singolo messaggio.\n\nA presto,\nGian Luca\n\nP.S. Questa storia è l'inizio del mio libro \"Rinascita Cieca\". Se vuoi scoprire come ho trasformato quel buio nella mia più grande risorsa, [puoi trovarlo qui -> Link al libro].",
+            "sent_count": 0,
+            "open_rate": 0,
+            "click_rate": 0
           },
           {
-            "id": "step-1-2",
+            "id": "step-annuncio-libro-2",
             "step_number": 2,
             "delay_days": 2,
-            "subject": "{nome}, come prevenire i colli di bottiglia nel passaggio di consegne lead",
-            "preview_text": "Processi standardizzati e tracciamento puntuale delle note",
-            "sent_count": 36,
-            "open_rate": 58.3,
-            "click_rate": 27.8,
-            "body": "Ciao {nome},\n\nUna pipeline efficace elimina la dispersione delle informazioni e garantisce follow-up tempestivi entro 24 ore.\n\nQual è la tua attuale priorità commerciale?"
+            "subject": "Non c'è peggior cieco di chi non vuole vedere (nel mio caso, alla lettera)",
+            "preview_text": "Cosa fai quando la realtà fa troppo male per guardarla in faccia?",
+            "body": "Ciao {nome},\n\nQuando sono tornato a casa dall'ospedale con la diagnosi di retinite pigmentosa, avevo ancora un decimo di vista. Abbastanza per muovermi di giorno, ma abbastanza poco da andare nel panico ogni volta che entravo in una stanza buia.\n\nSapevo perfettamente a cosa stavo andando incontro. Eppure, dentro di me, ho attivato un meccanismo di difesa potentissimo: ho smesso di farmi domande.\n\nHo smesso di cercare lavoro. Ho iniziato a vivere alla giornata, uscendo tutte le sere con gli amici, abusando del mio fisico e anestetizzando i pensieri per non sentire la paura del futuro. Mi vergognavo persino di andare a ritirare la pensione di invalidità, perché per me quei soldi non erano un aiuto: erano l'etichetta ufficiale che ero \"quello malato\".\n\nE la cosa peggiore? Ho iniziato a riversare tutta la mia rabbia su chi mi amava di più. Rispondevo male a mia madre, respingevo chi cercava di aiutarmi, perché non sapevo dove altro mettere quel senso di ingiustizia.\n\nPerché proprio a me? Era l'unica domanda che mi rimbombava in testa.\n\nFuggire non significa essere deboli. Spesso è l'unico modo che conosciamo per proteggerci quando il dolore è troppo grande. Ma prima o poi quella stessa fuga diventa una prigione che ci tiene fermi.\n\nQual è la realtà che oggi stai cercando di anestetizzare o rimandare perché ti fa ancora troppa paura?\n\nUn abbraccio,\nGian Luca",
+            "sent_count": 0,
+            "open_rate": 0,
+            "click_rate": 0
+          },
+          {
+            "id": "step-annuncio-libro-3",
+            "step_number": 3,
+            "delay_days": 4,
+            "subject": "Ho lanciato gli occhiali e ho distrutto il telefono (il giorno in cui tutto è cambiato)",
+            "preview_text": "Sette anni di rabbia esplosi in un secondo. Poi, una domanda diversa.",
+            "body": "Ciao {nome},\n\nSono andato avanti per inerzia per sette lunghi anni. Sette anni in cui ogni mano tesa dai miei familiari mi sembrava un'invasione, un rimprovero, una minaccia.\n\nFinché un giorno, senza preavviso, l'argine si è rotto.\n\nTutta la frustrazione accumulata in quei sette anni è esplosa. In un momento di rabbia cieca ho lanciato il mio telefono contro il muro, distruggendolo. Poco dopo, in macchina con un amico che cercava di calmarmi, mi sono strappato gli occhiali dal viso e li ho gettati sul tappetino urlando: «Ma che cazzo me ne faccio di questi occhiali di merda? Non mi servono più a niente!».\n\nAvevo toccato il fondo.\n\nIl giorno dopo, mio fratello mi ha messo in mano i resti di quel telefono distrutto. E lì, davanti a quei pezzi di plastica, qualcosa dentro di me ha fatto click.\n\nPer sette anni mi ero chiesto: «Perché è successo a me?». Una domanda che non ha risposta e che ti inchioda al passato.\n\nQuel giorno la domanda è cambiata: «Cosa posso fare adesso?».\n\nNon possiamo dirigere il vento, diceva Seneca, ma possiamo orientare le vele.\n\nC'è qualcosa nella tua vita contro cui stai ancora combattendo, sprecando energie preziose, anche se sai benissimo che non puoi cambiarlo? Prova oggi a sostituire il «Perché?» con «Cosa posso fare con ciò che ho?».\n\nSe vuoi leggere come questa singola domanda ha riprogrammato la mia mente, [trovi tutta la storia in \"Rinascita Cieca\" -> Link].\n\nA presto,\nGian Luca",
+            "sent_count": 0,
+            "open_rate": 0,
+            "click_rate": 0
+          },
+          {
+            "id": "step-annuncio-libro-4",
+            "step_number": 4,
+            "delay_days": 6,
+            "subject": "Io NON sono la mia malattia (e tu non sei il tuo problema)",
+            "preview_text": "Salire su una sedia sotto il lampadario per leggere 45 pagine.",
+            "body": "Ciao {nome},\n\nQuando la mia vista stava per spegnersi definitivamente, stavo leggendo un libro. Mi mancavano solo quarantacinque pagine alla fine.\n\nNon vedevo quasi più le righe, le lettere si impastavano. Ma la mia testardaggine ha preso il sopravvento: ho preso una sedia, ci sono salito sopra e ho tenuto il libro appiccicato al lampadario del soffitto pur di finirlo prima che calasse il buio totale.\n\nHo sempre avuto questa ostinazione. Per anni l'avevo usata per rifiutare la realtà; da quel momento ho deciso di usarla per costruire una strada nuova.\n\nNegli anni Novanta non esistevano gli smartphone che ti leggono lo schermo con un tocco. Ho dovuto cercare centri specializzati, procurarmi un telefono parlante dalla voce metallica e iscrivermi a un corso per imparare a usare lo screen reader al computer. Memorizzavo a mente oltre cento numeri di telefono pur di non dipendere da nessuno.\n\nMa la vera scoperta non è stata tecnologica. È stata mentale.\n\nPer sette anni avevo guardato me stesso solo attraverso ciò che avevo perso. Ero diventato \"un cieco\". Poi ho capito la differenza abissale che passa tra due frasi:\n\n• «Io sono la mia patologia»\n• «Io sono una persona con una patologia»\n\nLa cecità faceva parte della mia storia, ma non era tutta la mia storia.\n\nTi è mai capitato di confondere una difficoltà, un fallimento o una ferita con la tua identità?\n\nLa rinascita non inizia quando il problema scompare. Inizia nel momento esatto in cui torni a riconoscerti oltre quel problema.\n\nAlla tua rinascita,\nGian Luca",
+            "sent_count": 0,
+            "open_rate": 0,
+            "click_rate": 0
+          },
+          {
+            "id": "step-annuncio-libro-5",
+            "step_number": 5,
+            "delay_days": 8,
+            "subject": "Cosa fai mentre aspetti che una porta chiusa si apra?",
+            "preview_text": "Cinque anni senza lavoro: tempo perso o fondamenta?",
+            "body": "Ciao {nome},\n\nUna volta recuperata la mia autonomia quotidiana, sentivo un bisogno viscerale: lavorare. Non per i soldi, ma per la dignità di provvedere a me stesso.\n\nCosì ho deciso di chiudere un cerchio che avevo lasciato aperto anni prima: un corso per centralinisti che avevo abbandonato per troppe assenze ai tempi della mia fuga. Mi sono trasferito a Cagliari per quasi un anno, ho vissuto in un residence, ho fatto uno stage dove già al quarto giorno mi sono ritrovato a gestire la postazione da solo, e ho superato entrambi gli esami.\n\nAvevo la qualifica. Avevo la fame di rimettermi in gioco.\n\nMa le assunzioni erano bloccate. Per quasi cinque anni non è arrivata nessuna chiamata.\n\nAvrei potuto sedermi sul divano a lamentarmi della sfortuna e della burocrazia. Invece ho deciso che quei cinque anni non sarebbero stati un'attesa passiva, ma un cantiere. Ho continuato a studiare, a formarmi, ho persino provato a fondare una cooperativa con altre persone.\n\nHo imparato che quando una porta rimane chiusa, non devi restare immobile a fissarla: devi usare quel tempo per prepararti al momento in cui finalmente si spalancherà.\n\nC'è qualcosa nella tua vita che hai lasciato in sospeso, o un periodo di \"attesa\" che oggi puoi trasformare in preparazione?\n\nUn caro saluto,\nGian Luca",
+            "sent_count": 0,
+            "open_rate": 0,
+            "click_rate": 0
+          },
+          {
+            "id": "step-annuncio-libro-6",
+            "step_number": 6,
+            "delay_days": 10,
+            "subject": "«Ma sei matto? Chi te lo fa fare?»",
+            "preview_text": "Lavorare di giorno e tornare a scuola la sera a quasi 40 anni.",
+            "body": "Ciao {nome},\n\nDopo quasi cinque anni di preparazione, finalmente è arrivata la chiamata: ho iniziato a lavorare come centralinista per il Ministero dell'Istruzione. Sono andato a vivere da solo. Avevo uno stipendio, la mia casa, la mia indipendenza.\n\nEro al sicuro. Potevo fermarmi lì.\n\nEppure, dentro di me c'era ancora un piccolo peso nello stomaco. Da ragazzo avevo abbandonato le superiori dopo due anni. Così, a quasi quarant'anni, ho preso una decisione che tutti intorno a me giudicavano folle: mi sono iscritto al corso serale per prendere il diploma di ragioneria.\n\n«Ma chi te lo fa fare? Hai già un lavoro, lascia perdere!» mi dicevano.\n\nHo scelto di farlo senza insegnante di sostegno, affidandomi al mio tablet, allo screen reader e alla meravigliosa rete di reciprocità creata con i miei compagni di classe. Lavoravo dalle 8:00 alle 16:30, poi correvo a scuola fino alle 21:30, e studiavo nel weekend. Ho persino sostenuto l'esame integrativo per saltare un anno e diplomarmi in due anni anziché tre.\n\nQuel diploma non mi serviva per cambiare lavoro. Mi serviva per dimostrare a me stesso che i limiti che ci imponiamo sono quasi sempre nella nostra testa.\n\nQual è un ambito della tua vita in cui ti sei \"accontentato\" di un primo equilibrio, rinunciando a spingerti oltre?\n\nCi sentiamo presto,\nGian Luca",
+            "sent_count": 0,
+            "open_rate": 0,
+            "click_rate": 0
+          },
+          {
+            "id": "step-annuncio-libro-7",
+            "step_number": 7,
+            "delay_days": 12,
+            "subject": "I 3 regali inaspettati del lockdown (e un salto dall'altra parte)",
+            "preview_text": "Quando smetti di imparare solo per te e inizi a trasmetterlo agli altri.",
+            "body": "Ciao {nome},\n\nIl 2020 ha fermato il mondo. Ma come avevo già imparato anni prima, quando fuori tutto si blocca, puoi scegliere di muoverti dentro.\n\nA me quel periodo ha fatto tre regali: ho smesso di fumare, ho smesso di mangiarmi le unghie e ho incontrato online un mentore che ha scardinato i miei vecchi schemi mentali sulla comunicazione.\n\nQualche mese dopo, passando quasi per caso a salutare i vecchi amici dell'agenzia formativa dove avevo studiato anni prima, è successo l'impensabile: mi hanno chiesto di diventare docente per un loro nuovo corso.\n\nSenza averlo pianificato, ero passato dal banco alla cattedra.\n\nQuando insegni, non basta saper fare una cosa. Devi saperla tradurre per chi è ancora all'inizio del cammino. Guardando i miei allievi, rivedevo me stesso anni prima, pieno di dubbi e paure. Due di quei ragazzi, oggi, lavorano proprio in quel settore.\n\nIn quegli anni ho tatuato nella mente una frase che mi aveva detto il mio formatore: «Nessuno al di fuori di te potrà mai crederci più di te».\n\nC'è qualcosa che hai imparato dalle tue battaglie che oggi potresti mettere a disposizione di qualcun altro?\n\nA presto,\nGian Luca",
+            "sent_count": 0,
+            "open_rate": 0,
+            "click_rate": 0
+          },
+          {
+            "id": "step-annuncio-libro-8",
+            "step_number": 8,
+            "delay_days": 14,
+            "subject": "Il mio disastroso primo giorno su Zoom (e cosa è successo dopo)",
+            "preview_text": "Non riuscivo ad accendere il microfono, ma stavo accendendo una nuova vita.",
+            "body": "Ciao {nome},\n\nNel 2021 mi sono iscritto per pura curiosità a un workshop online di crescita personale. Costava poche decine di euro e pensavo: «Proviamo, mal che vada ho passato un weekend diverso».\n\nIl problema? Era la mia prima volta su Zoom.\n\nPassai due giorni nel panico tecnico più totale. Non riuscivo ad aprire il microfono, non capivo come entrare nelle stanze di condivisione. A un certo punto uno dei formatori perse la pazienza e si lamentò ad alta voce perché \"qualcuno faceva domande ma non partecipava\". Quando gli spiegai che ero cieco e stavo cercando solo di orientarmi nell'interfaccia, il clima cambiò istantaneamente.\n\nNonostante quel debutto traumatico, quel weekend ha aperto una porta gigante.\n\nSono entrato in un percorso annuale di formazione profonda. Ho divorato libri di oltre 250 pagine in una notte (rileggendoli poi dieci volte, perché ogni volta che cambi tu, il libro ti dice cose nuove). Ho scoperto il potere degli oli essenziali per gestire lo stress e l'insonnia. Ho iniziato a lavorare sulle mie convinzioni e ho avuto il coraggio di lasciare andare persone e abitudini che mi toglievano energia.\n\nHo capito una verità fondamentale: se vuoi essere davvero utile agli altri, prima devi imparare a guidare te stesso.\n\nE proprio mentre lavoravo sulla mia mente, qualcuno mi ha lanciato una sfida fisica che sembrava pura follia. Una sfida che portava il nome di una città: New York.\n\nDomani ti racconto com'è andata.\n\nUn abbraccio,\nGian Luca",
+            "sent_count": 0,
+            "open_rate": 0,
+            "click_rate": 0
+          },
+          {
+            "id": "step-annuncio-libro-9",
+            "step_number": 9,
+            "delay_days": 16,
+            "subject": "Quando la tenacia diventa ostinazione (la lezione di New York)",
+            "preview_text": "Un anno e mezzo di allenamenti, poi un colpo secco al polpaccio.",
+            "body": "Ciao {nome},\n\nUn anno e mezzo di preparazione. Dodici mesi di Weight Challenge con controlli del peso rigorosi ogni singolo mese. Chilometri e chilometri corsi legato a una guida vedente.\n\nEro pronto per la Maratona di New York.\n\nQuando è partito l'inno e poi il colpo di cannone sul ponte di Verrazzano, l'emozione era indescrivibile. Stavo correndo la maratona delle maratone.\n\nPoi, dopo il primo rifornimento, ho sentito un colpo secco al polpaccio. Un dolore netto, feroce. Mi sono dovuto fermare. Uscire dal percorso di una gara sognata per due anni è stata una delle delusioni più brucianti della mia vita.\n\nMa il vero insegnamento è arrivato mesi dopo, quando ho riprovato ad allenarmi e il dolore è tornato, rivelando un'ernia L5-S1 che comprimeva il nervo sciatico e che mi ha portato in sala operatoria nel maggio 2025.\n\nQuell'esperienza mi ha insegnato la sottile ma vitale differenza tra tenacia e ostinazione.\n\nPer tutta la vita la mia testardaggine mi aveva salvato. Lì ho capito che essere tenaci non significa andare avanti a testa bassa ignorando i segnali del corpo fino a farsi male. A volte il vero coraggio sta nel sapersi fermare, ascoltarsi, curarsi e cambiare strategia.\n\nTi è mai capitato di confondere la tenacia con l'ostinazione?\n\nA presto,\nGian Luca",
+            "sent_count": 0,
+            "open_rate": 0,
+            "click_rate": 0
+          },
+          {
+            "id": "step-annuncio-libro-10",
+            "step_number": 10,
+            "delay_days": 18,
+            "subject": "Fare amicizia con il proprio buio (l'ultima tappa del nostro viaggio)",
+            "preview_text": "Non devi amare ciò che ti è successo. Devi solo decidere cosa farne.",
+            "body": "Ciao {nome},\n\nNew York è ancora lì ad aspettarmi. È l'ultimo cerchio che devo chiudere, e so che prima o poi correrò fino al traguardo.\n\nIn queste dieci email abbiamo attraversato quasi trent'anni della mia vita. Siamo partiti da una stanza buia d'ospedale nel 1996, siamo passati attraverso sette anni di rabbia, abbiamo ripreso in mano i libri, una qualifica, un diploma, una cattedra e un pettorale da maratoneta.\n\nSe dovessi riassumere tutto quello che ho imparato in una sola frase, sarebbe questa: non devi amare ciò che ti è successo, e non devi essere grato per il dolore. Devi solo decidere, quando sei pronto, di fare amicizia con il tuo buio.\n\nIo ci ho messo sette anni. Tu puoi farlo prima.\n\nNella seconda parte del mio libro \"Rinascita Cieca\", ho raccolto tutti gli strumenti pratici che mi hanno permesso di fare questo salto: la Mindfulness (con esercizi per uscire dal pilota automatico), il Coaching, la PNL (come la tecnica dello Swish per cambiare abitudini), gli Oli Essenziali e la Numerologia.\n\nNon sono formule magiche. Sono attrezzi concreti per la tua cassetta quotidiana.\n\nSe questa storia ti ha toccato e senti che è arrivato il momento di smettere di chiederti «Perché?» per iniziare a costruire il tuo «Cosa posso fare adesso?», ti aspetto tra le pagine del libro.\n\n[Clicca qui per leggere \"Rinascita Cieca\" – Abbracciare il buio con resilienza e successo]\n\nGrazie di cuore per aver camminato con me fino a qui. Il viaggio continua.\n\nUn abbraccio,\nGian Luca Mazoni",
+            "sent_count": 0,
+            "open_rate": 0,
+            "click_rate": 0
           }
-        ],
-        "created_at": "2026-09-18T10:00:00.000Z",
-        "updated_at": "2026-10-04T12:00:00.000Z"
+        ]
       }
     ]
   ],
   "emailCampaigns": [],
   "emailSubscribers": [],
   "emailLogs": [],
-  "saved_at": "2026-10-05T15:33:55.418Z"
+  "bookSales": [],
+  "saved_at": "2026-12-16T21:22:00.000Z"
 }

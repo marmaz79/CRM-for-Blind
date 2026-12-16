@@ -105,7 +105,7 @@ export default function PublicBooking() {
     <div className="min-h-screen bg-slate-950 grain">
       <div className="relative z-10 max-w-4xl mx-auto p-6 lg:p-12">
         <header className="mb-8">
-          <p className="font-display text-xs uppercase tracking-[0.4em] text-amber-500">Nexus CRM</p>
+          <p className="font-display text-xs uppercase tracking-[0.4em] text-amber-500">Rinascita CRM</p>
           <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-slate-50 mt-1">
             Prenota una consulenza.
           </h1>
