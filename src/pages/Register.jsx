@@ -9,7 +9,7 @@ import { UserPlus } from "lucide-react";
 
 export default function Register() {
   const navigate = useNavigate();
-  const { register, loginWithGoogle, error: apiError } = useAuth();
+  const { register, error: apiError } = useAuth();
   const [nome, setNome] = useState("");
   const [cognome, setCognome] = useState("");
   const [email, setEmail] = useState("");
@@ -18,20 +18,7 @@ export default function Register() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [localError, setLocalError] = useState("");
   const [loading, setLoading] = useState(false);
-  const [googleLoading, setGoogleLoading] = useState(false);
   const [gdprConsent, setGdprConsent] = useState(false);
-
-  const handleGoogleRegister = async () => {
-    setGoogleLoading(true);
-    const res = await loginWithGoogle();
-    setGoogleLoading(false);
-    if (res?.ok) {
-      toast.success("Accesso ed iscrizione effettuati con Google!");
-      navigate("/dashboard", { replace: true });
-    } else if (res?.error) {
-      toast.error(res.error, { duration: 6000 });
-    }
-  };
 
   const submit = async (e) => {
     e.preventDefault();
@@ -239,31 +226,6 @@ export default function Register() {
               <UserPlus size={18} />
               {loading ? "Creazione…" : "Crea account"}
             </Button>
-
-            <div className="relative my-3">
-              <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-slate-800" />
-              </div>
-              <div className="relative flex justify-center text-xs uppercase">
-                <span className="bg-slate-900 px-2 text-slate-400">oppure</span>
-              </div>
-            </div>
-
-            <div className="block">
-              <Button
-                type="button"
-                variant="outline"
-                disabled={loading || googleLoading}
-                data-testid="register-google-btn"
-                onClick={handleGoogleRegister}
-                className="w-full h-11 bg-transparent border-2 border-white text-white hover:bg-white/10 font-bold gap-2 transition-colors"
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-                  <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.6 3.8-5.5 3.8-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.8 1.4l2.6-2.5C16.9 3.5 14.7 2.5 12 2.5 6.8 2.5 2.5 6.8 2.5 12S6.8 21.5 12 21.5c6.9 0 9.6-4.8 9.6-8.6 0-.6-.1-1-.1-1.5H12z"/>
-                </svg>
-                {googleLoading ? "Connessione a Google…" : "Registrati con Google"}
-              </Button>
-            </div>
           </form>
 
           <p className="text-sm text-slate-400 mt-6 text-center">

@@ -9,11 +9,10 @@ import { LogIn, Lock, Mail, ShieldCheck, Sparkles } from "lucide-react";
 
 export default function Login() {
   const navigate = useNavigate();
-  const { login, loginWithGoogle, error } = useAuth();
+  const { login, error } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
-  const [googleLoading, setGoogleLoading] = useState(false);
 
   const submit = async (e) => {
     e.preventDefault();
@@ -23,18 +22,6 @@ export default function Login() {
     if (ok) {
       toast.success("Accesso effettuato. Benvenuto!");
       navigate("/dashboard", { replace: true });
-    }
-  };
-
-  const handleGoogleLogin = async () => {
-    setGoogleLoading(true);
-    const res = await loginWithGoogle();
-    setGoogleLoading(false);
-    if (res?.ok) {
-      toast.success("Accesso effettuato con Google!");
-      navigate("/dashboard", { replace: true });
-    } else if (res?.error) {
-      toast.error(res.error, { duration: 6000 });
     }
   };
 
@@ -177,20 +164,6 @@ export default function Login() {
                 >
                   <LogIn size={18} />
                   {loading ? "Accesso…" : "Accedi"}
-                </Button>
-
-                <Button
-                  type="button"
-                  variant="outline"
-                  disabled={loading || googleLoading}
-                  data-testid="google-login-btn"
-                  onClick={handleGoogleLogin}
-                  className="w-full h-11 bg-transparent border-2 border-white text-white hover:bg-white/10 font-bold gap-2 transition-colors"
-                >
-                  <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-                    <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.6 3.8-5.5 3.8-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.8 1.4l2.6-2.5C16.9 3.5 14.7 2.5 12 2.5 6.8 2.5 2.5 6.8 2.5 12S6.8 21.5 12 21.5c6.9 0 9.6-4.8 9.6-8.6 0-.6-.1-1-.1-1.5H12z"/>
-                  </svg>
-                  {googleLoading ? "Connessione a Google…" : "Continua con Google"}
                 </Button>
               </form>
 

@@ -26,6 +26,7 @@ import toolCoachingImg from "@/assets/images/tool_coaching_compass_1796682873092
 import {
   ArrowRight,
   ArrowLeft,
+  LogIn,
   BookOpen,
   BookMarked,
   Compass,
@@ -309,6 +310,17 @@ export default function Landing() {
                 </Button>
               </Link>
 
+              {/* Pulsante Accedi al CRM (tablet e desktop) senza bordi */}
+              <Link to="/login" className="hidden sm:inline-flex">
+                <Button
+                  data-testid="landing-login-btn"
+                  variant="ghost"
+                  className="border-0 shadow-none bg-transparent hover:bg-[#e5cc9b]/20 dark:hover:bg-slate-800/60 text-foreground gap-1.5 xl:gap-2 whitespace-nowrap h-10 px-2.5 xl:px-3 rounded-lg text-sm lg:text-xs xl:text-sm"
+                >
+                  <LogIn size={16} aria-hidden="true" /> Accedi
+                </Button>
+              </Link>
+
               {/* Pulsante Off-Canvas Mobile Menu (mobile < lg) senza bordi */}
               <Button
                 type="button"
@@ -410,8 +422,17 @@ export default function Landing() {
 
             <div className="pt-3 border-t rc-border mt-3 space-y-1.5">
               <p className="text-[11px] uppercase font-mono tracking-widest hero-gold px-3 mb-2 font-semibold">
-                Accessibilità
+                Area Riservata &amp; Accessibilità
               </p>
+              <Link
+                to="/login"
+                data-testid="mobile-landing-login-link"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium hero-ivory hover:rc-surface-card hover:hero-gold transition-colors"
+              >
+                <LogIn size={16} className="hero-gold shrink-0" aria-hidden="true" />
+                <span>Accedi al CRM</span>
+              </Link>
               <Link
                 to="/scorciatoie"
                 onClick={() => setIsMobileMenuOpen(false)}
