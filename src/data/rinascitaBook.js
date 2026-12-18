@@ -5,10 +5,8 @@ export const COVER_IMAGE_URL =
   "/assets/aistudio/Gian_Luca_Mazoni_-_Copertina_V2_-_2026-12-04_5c7d28b6.png";
 
 export const AMAZON_LINKS = {
-  paperback:
-    "https://www.amazon.it/s?k=Rinascita+Cieca+Gian+Luca+Mazoni",
-  ebook:
-    "https://www.amazon.it/s?k=Rinascita+Cieca+Gian+Luca+Mazoni+Kindle",
+  paperback: "https://bit.ly/3VXOXgG",
+  ebook: "https://bit.ly/3VXOXgG",
   publisher: "https://www.bookness.it",
 };
 

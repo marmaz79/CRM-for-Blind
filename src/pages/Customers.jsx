@@ -395,7 +395,7 @@ export default function Customers() {
             variant="outline"
             data-testid="import-customers-btn"
             onClick={() => setImportOpen(true)}
-            className="border-amber-500/60 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20 font-semibold gap-2"
+            className="border border-white bg-transparent text-white hover:bg-white/10 font-semibold gap-2"
           >
             <Upload size={16} aria-hidden="true" /> Importa CSV / Excel
           </Button>
@@ -404,7 +404,7 @@ export default function Customers() {
             variant="outline"
             data-testid="export-customers-xlsx-btn"
             onClick={() => handleExport("xlsx")}
-            className="border-slate-700 bg-slate-900 text-slate-200 hover:bg-slate-800 gap-2"
+            className="border border-white bg-transparent text-white hover:bg-white/10 gap-2"
           >
             <FileSpreadsheet size={16} aria-hidden="true" /> Esporta Excel
           </Button>
@@ -412,7 +412,7 @@ export default function Customers() {
             type="button"
             data-testid="add-customer-btn"
             onClick={openNew}
-            className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold gap-2"
+            className="border-2 border-white bg-transparent hover:bg-white/10 text-white font-bold gap-2"
           >
             <Plus size={18} aria-hidden="true" /> Nuovo Contatto
           </Button>
@@ -421,40 +421,40 @@ export default function Customers() {
 
       {/* Quick KPI cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4" aria-label="Riepilogo contatti">
-        <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 flex items-center justify-between">
+        <div className="rounded-xl border border-white bg-transparent p-4 flex items-center justify-between">
           <div>
-            <p className="text-xs uppercase tracking-wider text-slate-400 font-semibold">
+            <p className="text-xs uppercase tracking-wider text-slate-300 font-semibold">
               Contatti in Rubrica
             </p>
-            <p className="font-display text-3xl font-extrabold text-slate-50 mt-1">
+            <p className="font-display text-3xl font-extrabold text-white mt-1">
               {items.length}
             </p>
           </div>
-          <div className="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center">
-            <Users size={20} className="text-amber-400" aria-hidden="true" />
+          <div className="w-11 h-11 rounded-xl bg-transparent border border-white flex items-center justify-center">
+            <Users size={20} className="text-white" aria-hidden="true" />
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 flex items-center justify-between">
+        <div className="rounded-xl border border-white bg-transparent p-4 flex items-center justify-between">
           <div>
-            <p className="text-xs uppercase tracking-wider text-slate-400 font-semibold">
+            <p className="text-xs uppercase tracking-wider text-slate-300 font-semibold">
               Contatti con Email
             </p>
-            <p className="font-display text-3xl font-extrabold text-slate-50 mt-1">
+            <p className="font-display text-3xl font-extrabold text-white mt-1">
               {emailContacts.length}
             </p>
           </div>
-          <div className="w-11 h-11 rounded-xl bg-sky-500/15 border border-sky-500/40 flex items-center justify-center">
-            <Mail size={20} className="text-sky-400" aria-hidden="true" />
+          <div className="w-11 h-11 rounded-xl bg-transparent border border-white flex items-center justify-center">
+            <Mail size={20} className="text-white" aria-hidden="true" />
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 flex items-center justify-between">
+        <div className="rounded-xl border border-white bg-transparent p-4 flex items-center justify-between">
           <div>
-            <p className="text-xs uppercase tracking-wider text-slate-400 font-semibold">
+            <p className="text-xs uppercase tracking-wider text-slate-300 font-semibold">
               Audience Email Marketing
             </p>
-            <p className="font-display text-3xl font-extrabold text-emerald-400 mt-1">
+            <p className="font-display text-3xl font-extrabold text-white mt-1">
               {subscribers.length}
             </p>
           </div>
@@ -465,7 +465,7 @@ export default function Customers() {
             onClick={handleBidirectionalSync}
             disabled={syncing}
             data-testid="sync-customers-contacts-btn"
-            className="border-slate-700 bg-slate-950 text-slate-200 hover:bg-slate-800 gap-1.5 text-xs"
+            className="border border-white bg-transparent text-white hover:bg-white/10 gap-1.5 text-xs"
           >
             <RefreshCw size={13} className={syncing ? "animate-spin" : ""} aria-hidden="true" />
             {unsyncedCount > 0 ? `Sincronizza (${unsyncedCount})` : "Sincronizza"}
@@ -474,7 +474,7 @@ export default function Customers() {
       </div>
 
       {/* Tabs + Search bar */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-3">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white pb-3">
         <div role="tablist" aria-label="Viste rubrica contatti" className="flex items-center gap-2">
           <button
             type="button"
@@ -484,10 +484,10 @@ export default function Customers() {
             aria-selected={activeTab === "customers"}
             aria-controls="panel-customers"
             onClick={() => setActiveTab("customers")}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors ${
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors border ${
               activeTab === "customers"
-                ? "bg-amber-500 text-slate-950 font-bold"
-                : "bg-slate-900/70 text-slate-300 border border-slate-800 hover:text-white"
+                ? "bg-white/15 border-2 border-white text-white font-bold"
+                : "bg-transparent text-slate-200 border-white/60 hover:border-white hover:bg-white/10 hover:text-white"
             }`}
           >
             <Users size={15} aria-hidden="true" />
@@ -502,10 +502,10 @@ export default function Customers() {
             aria-selected={activeTab === "contacts"}
             aria-controls="panel-email-contacts"
             onClick={() => setActiveTab("contacts")}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors ${
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors border ${
               activeTab === "contacts"
-                ? "bg-amber-500 text-slate-950 font-bold"
-                : "bg-slate-900/70 text-slate-300 border border-slate-800 hover:text-white"
+                ? "bg-white/15 border-2 border-white text-white font-bold"
+                : "bg-transparent text-slate-200 border-white/60 hover:border-white hover:bg-white/10 hover:text-white"
             }`}
           >
             <Mail size={15} aria-hidden="true" />
@@ -515,7 +515,7 @@ export default function Customers() {
 
         <div className="relative w-full md:w-80">
           <Search
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500"
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-white"
             size={16}
             aria-hidden="true"
           />
@@ -524,7 +524,7 @@ export default function Customers() {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Cerca per nome, email, azienda…"
-            className="pl-10 bg-slate-900 border-slate-700 text-slate-100"
+            className="pl-10 bg-transparent border border-white text-white placeholder:text-slate-300"
           />
         </div>
       </div>
@@ -540,7 +540,7 @@ export default function Customers() {
           <div className={`space-y-3 ${selected ? "lg:col-span-2" : "lg:col-span-3"}`}>
             {items.length === 0 && (
               <div
-                className="text-slate-400 border-2 border-dashed border-slate-800 rounded-xl p-8 text-center space-y-3"
+                className="text-slate-200 bg-transparent border-2 border-dashed border-white rounded-xl p-8 text-center space-y-3"
                 data-testid="customers-empty"
               >
                 <p>Nessun contatto presente. Crea un nuovo contatto o importa un file CSV / Excel.</p>
@@ -548,7 +548,7 @@ export default function Customers() {
                   type="button"
                   variant="outline"
                   onClick={() => setImportOpen(true)}
-                  className="border-amber-500/50 text-amber-300 hover:bg-amber-500/10 gap-2"
+                  className="border border-white bg-transparent text-white hover:bg-white/10 gap-2"
                 >
                   <Upload size={15} aria-hidden="true" /> Importa da CSV o Excel
                 </Button>
@@ -558,30 +558,30 @@ export default function Customers() {
               <div
                 key={c.id}
                 data-testid={`customer-row-${c.id}`}
-                className="surface rounded-xl border-2 border-slate-800 bg-slate-900/60 p-5 flex flex-wrap gap-4 items-center hover:border-slate-700 transition-colors"
+                className="surface rounded-xl border border-white bg-transparent p-5 flex flex-wrap gap-4 items-center hover:bg-white/5 transition-colors"
               >
                 <button
                   type="button"
                   onClick={() => openDetail(c)}
-                  className="flex-1 min-w-0 text-left flex items-center gap-3"
+                  className="flex-1 min-w-0 text-left flex items-center gap-3 bg-transparent border-0"
                   aria-label={`Apri dettaglio ${c.name}`}
                 >
-                  <div className="w-10 h-10 rounded-full bg-amber-500/20 border-2 border-amber-500/50 flex items-center justify-center shrink-0">
-                    <User size={18} className="text-amber-400" aria-hidden="true" />
+                  <div className="w-10 h-10 rounded-full bg-transparent border border-white flex items-center justify-center shrink-0">
+                    <User size={18} className="text-white" aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <p className="font-bold text-slate-100 truncate">{c.name}</p>
+                      <p className="font-bold text-white truncate">{c.name}</p>
                       {(c.tags || []).slice(0, 3).map((tag, i) => (
                         <span
                           key={i}
-                          className="text-[10px] px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-300"
+                          className="text-[10px] px-2 py-0.5 rounded bg-transparent border border-white text-white"
                         >
                           {tag}
                         </span>
                       ))}
                     </div>
-                    <p className="text-sm text-slate-400 truncate mt-0.5">
+                    <p className="text-sm text-slate-300 truncate mt-0.5">
                       {c.company ? `${c.company} · ` : ""}
                       {c.email || "Nessuna email"}
                       {c.phone ? ` · ${c.phone}` : ""}
@@ -595,7 +595,7 @@ export default function Customers() {
                     size="sm"
                     data-testid={`edit-customer-${c.id}`}
                     onClick={() => openEdit(c)}
-                    className="border-slate-700 bg-slate-950 text-slate-200"
+                    className="border border-white bg-transparent text-white hover:bg-white/10"
                   >
                     <Pencil size={14} aria-hidden="true" /> <span className="sr-only">Modifica</span>
                   </Button>
@@ -607,7 +607,7 @@ export default function Customers() {
                     onClick={() =>
                       setConfirmDelete({ type: "customer", id: c.id, name: c.name })
                     }
-                    className="border-rose-900 bg-slate-950 text-rose-400 hover:bg-rose-950"
+                    className="border border-white bg-transparent text-rose-300 hover:bg-white/10"
                   >
                     <Trash2 size={14} aria-hidden="true" /> <span className="sr-only">Elimina</span>
                   </Button>
@@ -620,7 +620,7 @@ export default function Customers() {
             <aside
               data-testid="customer-detail"
               aria-label={`Dettaglio ${selected.name}`}
-              className="surface rounded-xl border-2 border-amber-500/40 bg-slate-900/60 p-6 space-y-4 h-fit sticky top-4"
+              className="surface rounded-xl border-2 border-white bg-transparent p-6 space-y-4 h-fit sticky top-4"
             >
               <div>
                 <p className="text-xs uppercase tracking-widest text-amber-500 font-semibold">
@@ -651,12 +651,12 @@ export default function Customers() {
                 )}
                 {selected.address && <div className="text-slate-400">{selected.address}</div>}
                 {selected.notes && (
-                  <p className="text-slate-400 border-t border-slate-800 pt-2">{selected.notes}</p>
+                  <p className="text-slate-300 border-t border-white pt-2">{selected.notes}</p>
                 )}
               </dl>
               <div>
-                <h3 className="font-display font-bold text-slate-100 flex items-center gap-2">
-                  <StickyNote size={16} className="text-amber-400" aria-hidden="true" /> Attività
+                <h3 className="font-display font-bold text-white flex items-center gap-2">
+                  <StickyNote size={16} className="text-white" aria-hidden="true" /> Attività
                   &amp; Note
                 </h3>
                 <div className="mt-3 space-y-2">
@@ -665,7 +665,7 @@ export default function Customers() {
                     value={newNote}
                     onChange={(e) => setNewNote(e.target.value)}
                     placeholder="Aggiungi una nota, chiamata o attività…"
-                    className="bg-slate-950 border-slate-700 text-slate-100"
+                    className="bg-transparent border border-white text-white placeholder:text-slate-300"
                     rows={3}
                   />
                   <Button
@@ -673,7 +673,7 @@ export default function Customers() {
                     data-testid="add-note-btn"
                     onClick={addNote}
                     size="sm"
-                    className="bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold"
+                    className="bg-transparent border border-white hover:bg-white/10 text-white font-bold"
                   >
                     Aggiungi
                   </Button>
@@ -683,17 +683,17 @@ export default function Customers() {
                     <li
                       key={n.id}
                       data-testid={`note-${n.id}`}
-                      className="p-3 rounded-lg bg-slate-950 border border-slate-800"
+                      className="p-3 rounded-lg bg-transparent border border-white"
                     >
-                      <p className="text-slate-200 text-sm">{n.content}</p>
+                      <p className="text-white text-sm">{n.content}</p>
                       <div className="flex items-center justify-between mt-2">
-                        <span className="text-xs text-slate-500 font-mono">
+                        <span className="text-xs text-slate-300 font-mono">
                           {new Date(n.created_at).toLocaleString("it-IT")}
                         </span>
                         <button
                           type="button"
                           onClick={() => removeNote(n.id)}
-                          className="text-rose-400 text-xs hover:underline"
+                          className="text-rose-300 text-xs hover:underline"
                           aria-label="Elimina nota"
                         >
                           Elimina
@@ -702,7 +702,7 @@ export default function Customers() {
                     </li>
                   ))}
                   {notes.length === 0 && (
-                    <p className="text-xs text-slate-500">Nessuna nota ancora.</p>
+                    <p className="text-xs text-slate-400">Nessuna nota ancora.</p>
                   )}
                 </ul>
               </div>
@@ -710,7 +710,7 @@ export default function Customers() {
                 type="button"
                 variant="outline"
                 onClick={() => setSelected(null)}
-                className="w-full border-slate-700 bg-slate-950 text-slate-200"
+                className="w-full border border-white bg-transparent text-white hover:bg-white/10"
               >
                 Chiudi dettaglio
               </Button>
@@ -728,12 +728,12 @@ export default function Customers() {
           className="space-y-4"
         >
           {/* Action bar inside Contatti Email */}
-          <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="rounded-xl border border-white bg-transparent p-4 flex flex-wrap items-center justify-between gap-3">
             <div className="space-y-0.5">
-              <h2 className="text-base font-bold text-slate-100">
+              <h2 className="text-base font-bold text-white">
                 Rubrica Email dei Contatti
               </h2>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-300">
                 Tutte le email dei tuoi contatti in rubrica e iscritti Email Marketing. Carica un
                 file CSV o Excel per importarle in blocco.
               </p>
@@ -744,7 +744,7 @@ export default function Customers() {
                 size="sm"
                 data-testid="contacts-tab-import-btn"
                 onClick={() => setImportOpen(true)}
-                className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold gap-1.5 text-xs"
+                className="bg-transparent border border-white hover:bg-white/10 text-white font-bold gap-1.5 text-xs"
               >
                 <Upload size={14} aria-hidden="true" /> Carica CSV / Excel
               </Button>
@@ -753,7 +753,7 @@ export default function Customers() {
                 variant="outline"
                 size="sm"
                 onClick={() => handleExport("csv")}
-                className="border-slate-700 bg-slate-950 text-slate-200 hover:bg-slate-800 gap-1.5 text-xs"
+                className="border border-white bg-transparent text-white hover:bg-white/10 gap-1.5 text-xs"
               >
                 <Download size={14} aria-hidden="true" /> Esporta CSV
               </Button>
@@ -763,7 +763,7 @@ export default function Customers() {
                 size="sm"
                 onClick={handleBidirectionalSync}
                 disabled={syncing}
-                className="border-slate-700 bg-slate-950 text-slate-200 hover:bg-slate-800 gap-1.5 text-xs"
+                className="border border-white bg-transparent text-white hover:bg-white/10 gap-1.5 text-xs"
               >
                 <RefreshCw
                   size={13}
@@ -776,15 +776,15 @@ export default function Customers() {
           </div>
 
           {/* Contacts Email Table */}
-          <div className="rounded-2xl border-2 border-slate-800 bg-slate-900/70 overflow-hidden">
+          <div className="rounded-2xl border border-white bg-transparent overflow-hidden">
             {emailContacts.length === 0 ? (
-              <div className="p-10 text-center space-y-3 text-slate-400">
-                <Mail size={28} className="mx-auto text-slate-600" aria-hidden="true" />
+              <div className="p-10 text-center space-y-3 text-slate-300">
+                <Mail size={28} className="mx-auto text-white" aria-hidden="true" />
                 <p>Nessun contatto email presente. Importa un file CSV o Excel per iniziare.</p>
                 <Button
                   type="button"
                   onClick={() => setImportOpen(true)}
-                  className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold gap-2"
+                  className="bg-transparent border border-white hover:bg-white/10 text-white font-bold gap-2"
                 >
                   <Upload size={15} aria-hidden="true" /> Importa Contatti CSV / Excel
                 </Button>
@@ -796,7 +796,7 @@ export default function Customers() {
                   aria-label="Elenco email dei contatti CRM"
                 >
                   <thead>
-                    <tr className="border-b border-slate-800 bg-slate-950/70 text-xs uppercase font-semibold text-slate-400">
+                    <tr className="border-b border-white bg-transparent text-xs uppercase font-semibold text-white">
                       <th className="p-4 pl-5">Contatto</th>
                       <th className="p-4">Email</th>
                       <th className="p-4">Origine</th>
@@ -805,17 +805,17 @@ export default function Customers() {
                       <th className="p-4 text-right pr-5">Azioni</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800/80 text-sm">
+                  <tbody className="divide-y divide-white/40 text-sm">
                     {emailContacts.map((c) => (
                       <tr
                         key={c.email}
                         data-testid={`contact-email-row-${c.email}`}
-                        className="hover:bg-slate-800/30 transition-colors"
+                        className="hover:bg-white/5 transition-colors"
                       >
                         <td className="p-4 pl-5">
-                          <p className="font-semibold text-slate-100">{c.name}</p>
+                          <p className="font-semibold text-white">{c.name}</p>
                           {(c.company || c.phone) && (
-                            <p className="text-xs text-slate-400">
+                            <p className="text-xs text-slate-300">
                               {[c.company, c.phone].filter(Boolean).join(" · ")}
                             </p>
                           )}
@@ -824,7 +824,7 @@ export default function Customers() {
                         <td className="p-4">
                           <Badge
                             variant="outline"
-                            className="border-slate-700 bg-slate-950 text-slate-300 text-[11px]"
+                            className="border border-white bg-transparent text-white text-[11px]"
                           >
                             {c.source}
                           </Badge>
@@ -835,13 +835,13 @@ export default function Customers() {
                               c.tags.slice(0, 3).map((t, i) => (
                                 <span
                                   key={i}
-                                  className="text-[10px] bg-slate-800 text-slate-300 border border-slate-700 px-2 py-0.5 rounded"
+                                  className="text-[10px] bg-transparent text-white border border-white px-2 py-0.5 rounded"
                                 >
                                   {t}
                                 </span>
                               ))
                             ) : (
-                              <span className="text-xs text-slate-500">—</span>
+                              <span className="text-xs text-slate-400">—</span>
                             )}
                           </div>
                         </td>
@@ -869,7 +869,7 @@ export default function Customers() {
                               onClick={() => handleCopyEmail(c.email)}
                               title="Copia email"
                               aria-label={`Copia email ${c.email}`}
-                              className="border-slate-700 bg-slate-950 text-slate-200 h-8 px-2"
+                              className="border border-white bg-transparent text-white hover:bg-white/10 h-8 px-2"
                             >
                               <Copy size={13} aria-hidden="true" />
                             </Button>
@@ -881,7 +881,7 @@ export default function Customers() {
                                 onClick={() => openEdit(c.customerObj)}
                                 title="Modifica contatto"
                                 aria-label={`Modifica ${c.name}`}
-                                className="border-slate-700 bg-slate-950 text-slate-200 h-8 px-2"
+                                className="border border-white bg-transparent text-white hover:bg-white/10 h-8 px-2"
                               >
                                 <Pencil size={13} aria-hidden="true" />
                               </Button>
@@ -900,7 +900,7 @@ export default function Customers() {
                                 }
                                 title="Elimina contatto"
                                 aria-label={`Elimina ${c.name || c.email}`}
-                                className="border-rose-900 bg-slate-950 text-rose-400 hover:bg-rose-950 h-8 px-2"
+                                className="border border-white bg-transparent text-rose-300 hover:bg-white/10 h-8 px-2"
                               >
                                 <Trash2 size={13} aria-hidden="true" />
                               </Button>
@@ -919,7 +919,7 @@ export default function Customers() {
 
       {/* Dialog: Crea / Modifica Contatto */}
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="bg-slate-900 border-2 border-slate-700 text-slate-100 max-w-lg">
+        <DialogContent className="bg-slate-950 border-2 border-white text-white max-w-lg">
           <DialogHeader>
             <DialogTitle className="font-display text-2xl">
               {editing ? "Modifica contatto" : "Nuovo contatto"}
@@ -927,31 +927,31 @@ export default function Customers() {
           </DialogHeader>
           <div className="space-y-3">
             {[
-              ["name", "Nome *", "es. Mario Rossi"],
-              ["company", "Azienda", "es. Nome azienda"],
+              ["name", "Nome *", "Nome e cognome"],
+              ["company", "Azienda", "Nome azienda"],
               ["email", "Email", "email@dominio.it"],
               ["phone", "Telefono", "+39 …"],
               ["address", "Indirizzo", "Via / Città"],
-              ["tags", "Tag (separati da virgola)", "es. Lettore, VIP, Newsletter"],
+              ["tags", "Tag (separati da virgola)", "Tag separati da virgola"],
             ].map(([k, l, p]) => (
               <div key={k}>
-                <Label className="text-slate-300">{l}</Label>
+                <Label className="text-white">{l}</Label>
                 <Input
                   data-testid={`customer-form-${k}`}
                   value={form[k] || ""}
                   onChange={(e) => setForm({ ...form, [k]: e.target.value })}
                   placeholder={p}
-                  className="mt-1 bg-slate-950 border-slate-700 text-slate-100"
+                  className="mt-1 bg-transparent border border-white text-white placeholder:text-slate-400"
                 />
               </div>
             ))}
             <div>
-              <Label className="text-slate-300">Note</Label>
+              <Label className="text-white">Note</Label>
               <Textarea
                 data-testid="customer-form-notes"
                 value={form.notes || ""}
                 onChange={(e) => setForm({ ...form, notes: e.target.value })}
-                className="mt-1 bg-slate-950 border-slate-700 text-slate-100"
+                className="mt-1 bg-transparent border border-white text-white placeholder:text-slate-400"
                 rows={3}
               />
             </div>
@@ -961,7 +961,7 @@ export default function Customers() {
               type="button"
               variant="outline"
               onClick={() => setOpen(false)}
-              className="border-slate-700 bg-slate-950 text-slate-200"
+              className="border border-white bg-transparent text-white hover:bg-white/10"
             >
               Annulla
             </Button>
@@ -969,7 +969,7 @@ export default function Customers() {
               type="button"
               data-testid="save-customer-btn"
               onClick={save}
-              className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold"
+              className="border-2 border-white bg-transparent hover:bg-white/10 text-white font-bold"
             >
               Salva
             </Button>
@@ -982,12 +982,12 @@ export default function Customers() {
         open={Boolean(confirmDelete)}
         onOpenChange={(isOpen) => !isOpen && setConfirmDelete(null)}
       >
-        <DialogContent className="bg-slate-900 border-2 border-slate-700 text-slate-100 max-w-md">
+        <DialogContent className="bg-slate-950 border-2 border-white text-white max-w-md">
           <DialogHeader>
             <DialogTitle className="font-display text-xl">Conferma eliminazione</DialogTitle>
-            <DialogDescription className="text-slate-400 text-sm">
+            <DialogDescription className="text-slate-300 text-sm">
               Vuoi eliminare definitivamente{" "}
-              <strong className="text-slate-100">{confirmDelete?.name}</strong>? L&apos;operazione
+              <strong className="text-white">{confirmDelete?.name}</strong>? L&apos;operazione
               non può essere annullata.
             </DialogDescription>
           </DialogHeader>
@@ -996,7 +996,7 @@ export default function Customers() {
               type="button"
               variant="outline"
               onClick={() => setConfirmDelete(null)}
-              className="border-slate-700 bg-slate-950 text-slate-200"
+              className="border border-white bg-transparent text-white hover:bg-white/10"
             >
               Annulla
             </Button>
@@ -1004,7 +1004,7 @@ export default function Customers() {
               type="button"
               data-testid="confirm-delete-btn"
               onClick={handleConfirmDelete}
-              className="bg-rose-600 hover:bg-rose-500 text-white font-bold"
+              className="border-2 border-white bg-transparent hover:bg-white/10 text-rose-300 font-bold"
             >
               Elimina
             </Button>

@@ -25,7 +25,1699 @@
       }
     ]
   ],
-  "customers": [],
+  "customers": [
+    [
+      "4f210b88-ecd6-4209-a686-8b2a5d8f7f64",
+      {
+        "id": "4f210b88-ecd6-4209-a686-8b2a5d8f7f64",
+        "owner_id": "usr_mariano",
+        "name": "Massimiliano Messina",
+        "email": "massimilianomessina.mm8@gmail.com",
+        "phone": "3501053795",
+        "company": "",
+        "address": "Palermo",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "servizi di animazione e spettacolo per adulti e bambini , imprenditore del divertimento , coach per artisti dello spettacolo ed intrattenitori",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "f12fbc2e-19b7-47a5-8bc7-97d7bf29fc0d",
+      {
+        "id": "f12fbc2e-19b7-47a5-8bc7-97d7bf29fc0d",
+        "owner_id": "usr_mariano",
+        "name": "REUEL LENTO",
+        "email": "lento@reuel.me",
+        "phone": "3484835508",
+        "company": "",
+        "address": "Lamezia Terme",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Agile Management - Performance Marketing",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "bf1a8332-1e4b-4f58-88c0-403f6ffd6308",
+      {
+        "id": "bf1a8332-1e4b-4f58-88c0-403f6ffd6308",
+        "owner_id": "usr_mariano",
+        "name": "Teresa Mancuso",
+        "email": "t.mancuso@sirti.it",
+        "phone": "3473077948",
+        "company": "",
+        "address": "Genova",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Risolvere insoddisfazione, \nCorreggendo -i-pensieri-limitanti sulla realtà oggettiva \nFare chiarezza sugli obiettivi e priorità del qui e ora , \nFare pace ☮️ con il passato \nRitrovare autostima e\nmotivazione",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "f03fddff-7a37-45ba-9e40-96b3c6669777",
+      {
+        "id": "f03fddff-7a37-45ba-9e40-96b3c6669777",
+        "owner_id": "usr_mariano",
+        "name": "Jessica Foli",
+        "email": "j.folitecnocasa@gmail.com",
+        "phone": "3337750918",
+        "company": "",
+        "address": "Terni",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Imprenditrice settore immobiliare e coach",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "cf64af8a-9089-4fc8-9c59-2923d1f422e9",
+      {
+        "id": "cf64af8a-9089-4fc8-9c59-2923d1f422e9",
+        "owner_id": "usr_mariano",
+        "name": "Adria a Graziano",
+        "email": "adrianagraziano84@icloud.com",
+        "phone": "3929351900",
+        "company": "",
+        "address": "Scandiano",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Imprenditore nel ambito delll estetica avanzata",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "70c09a37-c3d6-4c31-bcc2-7ebc57281e63",
+      {
+        "id": "70c09a37-c3d6-4c31-bcc2-7ebc57281e63",
+        "owner_id": "usr_mariano",
+        "name": "Francesco Muto",
+        "email": "francesco.muto@puntoacquaitalia.it",
+        "phone": "3343440650",
+        "company": "",
+        "address": "Prato",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Aiuto persone ad approvvigionarsi di acqua  a km zero e buona, nelle loro case, aziende, scuole, ovunque si voglia bere acqua in modo sicuro ed ecologico.\n\nStiamo sviluppando, una rete di Tecnici Puntoacqua, Professionisti dell'acqua km zero, a livello nazionale. Così da poter portare questa opportunità in tutta Italia. Dedicando molto alla formazione e al raggiungimento di determinati obbiettivi.",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "a2031a82-6c05-4d9e-8190-3ab349c926c5",
+      {
+        "id": "a2031a82-6c05-4d9e-8190-3ab349c926c5",
+        "owner_id": "usr_mariano",
+        "name": "Giacomo Tramannoni",
+        "email": "info@saporimarchigiani.it",
+        "phone": "3404034384",
+        "company": "",
+        "address": "Porto San Giorgio (FM)",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Lavoro sia in ambito commerciale per una grande azienda alimentare di vendita diretta al pubblico e in oltre un piccolo imprenditore con un e-commerce di prodotti food di specialità Marchigiane",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "33bf8e9f-ccc6-47db-bd25-6175887e5300",
+      {
+        "id": "33bf8e9f-ccc6-47db-bd25-6175887e5300",
+        "owner_id": "usr_mariano",
+        "name": "Valentina Vellani",
+        "email": "dentista.vellani@gmail.com",
+        "phone": "3333919130",
+        "company": "",
+        "address": "Treviso e modena",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Dentista",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "977d6365-7e8f-45e6-8f3f-4fe38ca9088a",
+      {
+        "id": "977d6365-7e8f-45e6-8f3f-4fe38ca9088a",
+        "owner_id": "usr_mariano",
+        "name": "Matteo Merlino",
+        "email": "mg.merlino@extrafin.info",
+        "phone": "335258830",
+        "company": "",
+        "address": "Varese",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Aiuto i neo imprenditori a reperire le risorse finanziare necessarie per realizzare i loro progetti imprenditoriali tramite strumenti di finanza a alternativa quali : crowdfunding,\nClub deal, finanziamenti, mini bond,\ne altro. La mia società si chiama Extrafin spa. Ho un ascoltando formazione finanziaria e un Incubatore di imprese per PMI",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "5415d3ae-e995-44e5-b1d5-dc3db94d7b4a",
+      {
+        "id": "5415d3ae-e995-44e5-b1d5-dc3db94d7b4a",
+        "owner_id": "usr_mariano",
+        "name": "Dewis Saugo",
+        "email": "saugodewis@gmail.com",
+        "phone": "331/6605935",
+        "company": "",
+        "address": "Thiene",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Crescita Personale e sviluppo del potenziale inespresso verso il raggiungimento dei propri obiettivi.",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "96593cc5-abb8-4169-97fc-78c8de58b620",
+      {
+        "id": "96593cc5-abb8-4169-97fc-78c8de58b620",
+        "owner_id": "usr_mariano",
+        "name": "Samuele De Luca",
+        "email": "samueledelu98@gmail.com",
+        "phone": "3384618578",
+        "company": "",
+        "address": "San miniato (pi)",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Consulente commerciale Lavazza",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "5bd756a4-c840-40ea-8257-81dd9138b5d9",
+      {
+        "id": "5bd756a4-c840-40ea-8257-81dd9138b5d9",
+        "owner_id": "usr_mariano",
+        "name": "claudio carino",
+        "email": "ingclaudiocarino@gmail.com",
+        "phone": "3358013565",
+        "company": "",
+        "address": "napoli",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "viaggi a napoli",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "e1c414b5-3424-4e8d-8cf2-d63ff83554a9",
+      {
+        "id": "e1c414b5-3424-4e8d-8cf2-d63ff83554a9",
+        "owner_id": "usr_mariano",
+        "name": "Sara Elena Cattoli",
+        "email": "saraelenacattoli@gmail.com",
+        "phone": "3491135867",
+        "company": "",
+        "address": "Milano",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Coach ICF , Trauner Yoga Sciamanico e Mindfulness",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "a1211591-381b-4508-9cbd-1510f49f5c40",
+      {
+        "id": "a1211591-381b-4508-9cbd-1510f49f5c40",
+        "owner_id": "usr_mariano",
+        "name": "Maddalena Jamiolkowski",
+        "email": "maddy.jamiolkowski@gmail.com",
+        "phone": "3355366133",
+        "company": "",
+        "address": "Andora",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Mental fitness coach",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "6a54b7bd-a5d2-427f-8838-c0bdc5efe72f",
+      {
+        "id": "6a54b7bd-a5d2-427f-8838-c0bdc5efe72f",
+        "owner_id": "usr_mariano",
+        "name": "Carmine Magliulo",
+        "email": "carminemagliulo74@gmail.com",
+        "phone": "3486755800",
+        "company": "",
+        "address": "Salerno",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Da oltre trent’anni ho un’attività di rivendita elettrodomestici nell’azienda familiare che opera dal 1960. Abbiamo allargato il nostro lavoro ai settori impiantistici operando anche nell’ambito di climatizzazione riscaldamento trattamento aria e acqua . i prossimi obiettivi sono quelli di accompagnare il cliente al miglioramento del comfort domestico e alla salubrità dell’ambiente indoor con l’ausilio del coaching dell’abitare. Forniamo servizi di progettazione consulenza alla realizzazione,  assistenza post vendita oltre che le forniture",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "aa08d372-fae0-48b6-8858-dcf11100fa5f",
+      {
+        "id": "aa08d372-fae0-48b6-8858-dcf11100fa5f",
+        "owner_id": "usr_mariano",
+        "name": "Simona Pontremoli",
+        "email": "simonapontremoli@yahoo.com",
+        "phone": "3403364229",
+        "company": "",
+        "address": "Milano",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Impiegata, presto solo coach",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "e5d6b1d5-0a7a-4d8a-af8a-c5b3c5010905",
+      {
+        "id": "e5d6b1d5-0a7a-4d8a-af8a-c5b3c5010905",
+        "owner_id": "usr_mariano",
+        "name": "Pina Ricciardo",
+        "email": "pina.ricciardo@gmail.com",
+        "phone": "3407717267",
+        "company": "",
+        "address": "Roma",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Dottore Commercialista",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "929a1de2-bf79-431e-b469-70c55609173b",
+      {
+        "id": "929a1de2-bf79-431e-b469-70c55609173b",
+        "owner_id": "usr_mariano",
+        "name": "Stefano Persano",
+        "email": "persanostefano@gmail.com",
+        "phone": "3355692830",
+        "company": "",
+        "address": "Cesena",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "aiuto persone, imprenditori e famiglie a fare chiarezza sui fornitori e le forniture, garantendo loro un costante aggiornamento e supporto personalizzato. Mi occupo di Telefonia fissa e mobile approvvigionamento energetico e gruppi di acquisto .",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "c503f3ff-f180-4da5-be09-659ea56f332b",
+      {
+        "id": "c503f3ff-f180-4da5-be09-659ea56f332b",
+        "owner_id": "usr_mariano",
+        "name": "dario masini",
+        "email": "dadomas@tiscali.it",
+        "phone": "3939667181",
+        "company": "",
+        "address": "milano",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "noleggio lingo termine e formazione sulla vendita e comunicazione",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "dd01ded6-defe-4fff-81a0-96f01bfd5500",
+      {
+        "id": "dd01ded6-defe-4fff-81a0-96f01bfd5500",
+        "owner_id": "usr_mariano",
+        "name": "Cataldo Maldera",
+        "email": "cmaldera1955@gmail.com",
+        "phone": "3662734979",
+        "company": "",
+        "address": "Milano",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Consulente investimenti immobiliari",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "ebfc1ced-9519-45d9-b569-db182b5d44f3",
+      {
+        "id": "ebfc1ced-9519-45d9-b569-db182b5d44f3",
+        "owner_id": "usr_mariano",
+        "name": "Maria Afrodite Carotenuto",
+        "email": "info@avvocaticarotenuto.it",
+        "phone": "3356898435",
+        "company": "",
+        "address": "Napoli",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Sono avvocato civilista e previdenzialista. https://avvocaticarotenuto.it/",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "800332c8-340b-47da-aa21-7cb8b4f0183d",
+      {
+        "id": "800332c8-340b-47da-aa21-7cb8b4f0183d",
+        "owner_id": "usr_mariano",
+        "name": "Patrizia Introini",
+        "email": "lenuoveprofessioni@gmail.com",
+        "phone": "3487105412",
+        "company": "",
+        "address": "Samarate (Va)",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Distributore Fitline: integrazione premium per prestazioni eccellenti, nutrizione cellulare per il corpo e per la pelle.",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "a6b7eac2-2596-4adc-a68f-86d70dd52dad",
+      {
+        "id": "a6b7eac2-2596-4adc-a68f-86d70dd52dad",
+        "owner_id": "usr_mariano",
+        "name": "Loredana Esposito",
+        "email": "e.loredana.le@gmail.com",
+        "phone": "3490520566",
+        "company": "",
+        "address": "Pordenone",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Consulente HSE (sicurezza luoghi lavoro) e HACCP - Formatore sulla Sicurezza  e Haccp",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "32c8048e-0233-4f71-a95c-122c4056e8bd",
+      {
+        "id": "32c8048e-0233-4f71-a95c-122c4056e8bd",
+        "owner_id": "usr_mariano",
+        "name": "Sandra Marchesini",
+        "email": "sandramark17@gmail.com",
+        "phone": "3386788976",
+        "company": "",
+        "address": "Verona",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Personal trainer: remise en forme e rieducazione motoria;  coach",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "3b83c6f7-03ee-4793-ab31-9bfb4b50f225",
+      {
+        "id": "3b83c6f7-03ee-4793-ab31-9bfb4b50f225",
+        "owner_id": "usr_mariano",
+        "name": "Antonello Leder",
+        "email": "a.leder75@gmail.com",
+        "phone": "3388667038",
+        "company": "",
+        "address": "Zanè",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Dipende",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "f0e0439c-a56f-45f0-a998-4b75a8b39162",
+      {
+        "id": "f0e0439c-a56f-45f0-a998-4b75a8b39162",
+        "owner_id": "usr_mariano",
+        "name": "Stefano De Roma",
+        "email": "stefano.drm@gmail.com",
+        "phone": "3382805780",
+        "company": "",
+        "address": "Cremona",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Progettazione e installazione di sistemi di Allarme-Tvcc-rilevazione fumi-controllo accessi per aziende e abitazioni, siamo presenti in tutta Italia con due sedi operative, una a Cremona e una a Bari.",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "474514e3-f4fc-4679-95c6-e9e98fbfb67d",
+      {
+        "id": "474514e3-f4fc-4679-95c6-e9e98fbfb67d",
+        "owner_id": "usr_mariano",
+        "name": "FLAVIA BETTARI",
+        "email": "flavia.bettari@bettari.it",
+        "phone": "3480748047",
+        "company": "",
+        "address": "Poncarale BRESCIA",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Imprenditrice",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "96c47681-22ce-48d4-a96f-ebb701321ecc",
+      {
+        "id": "96c47681-22ce-48d4-a96f-ebb701321ecc",
+        "owner_id": "usr_mariano",
+        "name": "Roberto Berghella",
+        "email": "rberghe@gmail.com",
+        "phone": "3772012778",
+        "company": "",
+        "address": "Montesilvano",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Coach- bed and breakfast- onoranze funebri",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "83192e60-6f66-455b-860c-7f16b882fbdc",
+      {
+        "id": "83192e60-6f66-455b-860c-7f16b882fbdc",
+        "owner_id": "usr_mariano",
+        "name": "Deborah Ferraina",
+        "email": "dferraina@gmail.com",
+        "phone": "3479221882",
+        "company": "",
+        "address": "Rossano",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Mi occupo di vendita e formazione alla vendita",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "935595d8-1ace-4744-8d76-2b22143c5136",
+      {
+        "id": "935595d8-1ace-4744-8d76-2b22143c5136",
+        "owner_id": "usr_mariano",
+        "name": "Loredana Criscione",
+        "email": "loredanacriscione77@gmail.com",
+        "phone": "3382829415",
+        "company": "",
+        "address": "Ragusa",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Gestisco un centro estetico da quasi 30 anni",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "f26d3c3d-a8f1-43d9-8c08-9c02d7ab4e06",
+      {
+        "id": "f26d3c3d-a8f1-43d9-8c08-9c02d7ab4e06",
+        "owner_id": "usr_mariano",
+        "name": "Ornella Tiziana Arena",
+        "email": "ornare8@gmail.com",
+        "phone": "3475917386",
+        "company": "",
+        "address": "Segrate (Milano)",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "* Psicologa clinica, psicotraumatologia per tutte le età. Inoltre Terapie dedicate a bambini adolescenti e famiglie. Parent coaching e Parent training\n* Psicologa delle organizzazioni e dei servizi e Chief Happiness Officer certificata. \nInsieme a mio marito Gianfrancesco Meale facciamo consulenza  in aziende agroalimentari.",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "fc7b130e-3175-4e52-9aae-2fa71615215f",
+      {
+        "id": "fc7b130e-3175-4e52-9aae-2fa71615215f",
+        "owner_id": "usr_mariano",
+        "name": "FRANCESCO BELLUCCI",
+        "email": "francescobellucci.md@gmail.com",
+        "phone": "3934273322",
+        "company": "",
+        "address": "Firenze",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Medico",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "b0ac32e0-f112-487b-9713-a3dcb2f58567",
+      {
+        "id": "b0ac32e0-f112-487b-9713-a3dcb2f58567",
+        "owner_id": "usr_mariano",
+        "name": "Andrea Penna",
+        "email": "andreapenna0@gmail.com",
+        "phone": "3471482898",
+        "company": "",
+        "address": "CORSICO",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Impiegato tecnico",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "03f54c28-48e6-4ce5-83b6-5fb8e80cf1df",
+      {
+        "id": "03f54c28-48e6-4ce5-83b6-5fb8e80cf1df",
+        "owner_id": "usr_mariano",
+        "name": "Marcello Parnasso",
+        "email": "marcello@lacarrozzeriap.eu",
+        "phone": "3933307140",
+        "company": "",
+        "address": "Messina",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "La mia attività prevalente Automobili vendita e tutte le assistenze - istruttore di Guida Sicura e Sportiva - ristorazione -",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "4a6e9b01-327e-41b3-b8b3-9fa2be38261e",
+      {
+        "id": "4a6e9b01-327e-41b3-b8b3-9fa2be38261e",
+        "owner_id": "usr_mariano",
+        "name": "Angela Pasinato",
+        "email": "pasinato.angela@gmail.com",
+        "phone": "3355719324",
+        "company": "",
+        "address": "Vicenza",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Medico Pediatra. Mi occupo di alimentazione e di inquinamento",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "1ccba1ea-88d7-4be6-846f-a204449f11eb",
+      {
+        "id": "1ccba1ea-88d7-4be6-846f-a204449f11eb",
+        "owner_id": "usr_mariano",
+        "name": "Viktoriia Krykun",
+        "email": "viktoria@gianeco.com",
+        "phone": "3345311051",
+        "company": "",
+        "address": "Giaveno (to)",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Imprenditrice b2b, riciclo di plastiche (scarti industriali)",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "74870057-a138-42b9-9238-7fe6d22f1b67",
+      {
+        "id": "74870057-a138-42b9-9238-7fe6d22f1b67",
+        "owner_id": "usr_mariano",
+        "name": "Vittorio Macaluso",
+        "email": "macalusovittorio@gmail.com",
+        "phone": "3913060030",
+        "company": "",
+        "address": "SANTA MARINELLA (ROMA)",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Accompagno persone debilitate da malessere cronico o occasionale a riconoscerne le cause profonde per imparare a risolverle e per tornare a vivere la vita che desiderano",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "0773d97e-ad14-446c-9af9-3b68e6b9d46a",
+      {
+        "id": "0773d97e-ad14-446c-9af9-3b68e6b9d46a",
+        "owner_id": "usr_mariano",
+        "name": "Cosimo Massimo Argentieri",
+        "email": "comassargentieri@gmail.com",
+        "phone": "345 7956846",
+        "company": "",
+        "address": "Mesagne",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Advisoring, coaching, università",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "6402dc26-131d-4fb8-8b48-8a56dba40297",
+      {
+        "id": "6402dc26-131d-4fb8-8b48-8a56dba40297",
+        "owner_id": "usr_mariano",
+        "name": "sara modesti",
+        "email": "gigliotour@gmail.com",
+        "phone": "3296792069",
+        "company": "",
+        "address": "isola del giglio",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "imprenditore ceo di 4 aziende in piu’ settori : turistico-immibiliare - commerciale - edile- estetico parrucchiere",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "fd470fa5-7eaf-4b21-885e-0d7262c87596",
+      {
+        "id": "fd470fa5-7eaf-4b21-885e-0d7262c87596",
+        "owner_id": "usr_mariano",
+        "name": "Loredana Tiburzi",
+        "email": "tiburziloredana@gmail.com",
+        "phone": "3296276357",
+        "company": "",
+        "address": "Pescara",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Consulente di viaggi online/direttore tecnico agenzia viaggi e turismo/esperta filiera settore turismo",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "60bac6df-6373-4130-ae81-7a4416704cce",
+      {
+        "id": "60bac6df-6373-4130-ae81-7a4416704cce",
+        "owner_id": "usr_mariano",
+        "name": "Laura Labanca",
+        "email": "lauralabanca@tiscali.it",
+        "phone": "3385343401",
+        "company": "",
+        "address": "Castiglione Olona",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Operatrice,formatrice del Ben-Essere e Life Mental Coach",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "1c2fcfa4-1f53-4a03-ac9b-5534b0b8c2da",
+      {
+        "id": "1c2fcfa4-1f53-4a03-ac9b-5534b0b8c2da",
+        "owner_id": "usr_mariano",
+        "name": "Riccardo Rossi",
+        "email": "riccardorossi@me.com",
+        "phone": "327 0370064",
+        "company": "",
+        "address": "Gorizia",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Sono un Brand Manager di due aziende cosmetiche, una di importazione svizzera specializzata in prodotti fitoterapici e l’altra italiana 100% specializzata nella cura di piedi e mani.\nOltre a questo, ho creato insieme alla mia socia, un brand di formazione che fa consulenza e formazione nel settore dell’estetica professionale, in tutte le aree che riguardano la gestione dell’istituto ( esclusa l’area tecnica relativa al prodotto).",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "3c417156-134b-4b8c-86b1-3c9760deba9f",
+      {
+        "id": "3c417156-134b-4b8c-86b1-3c9760deba9f",
+        "owner_id": "usr_mariano",
+        "name": "Daniel Guariglia",
+        "email": "guariglia.d@gmail.com",
+        "phone": "+32489507128",
+        "company": "",
+        "address": "Bruxelles",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Ingegnere aerospaziale, ricerca e sviluppo, imprenditore, startup, CEO, turbine eoliche",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "deefbcee-465d-44d9-ab9c-016149d09404",
+      {
+        "id": "deefbcee-465d-44d9-ab9c-016149d09404",
+        "owner_id": "usr_mariano",
+        "name": "Antonio d’ Ecclesia",
+        "email": "antonio.decclesia@gmail.com",
+        "phone": "3927856944",
+        "company": "",
+        "address": "Milano",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Aiuto gli imprenditori ad ottenere liquidità. Tramite la Gestione del credito, informazioni commerciali, cessione del credito, recupero del credito.",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "51ea5c1a-ee88-41f8-8fd2-eaeb91272134",
+      {
+        "id": "51ea5c1a-ee88-41f8-8fd2-eaeb91272134",
+        "owner_id": "usr_mariano",
+        "name": "Lorenzo Braida",
+        "email": "lorenzo@braida.net",
+        "phone": "3338305039",
+        "company": "",
+        "address": "Colloredo di Monte Albano (Udine)",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Imprenditore di un’azienda familiare di produzione di arredi, ho una lunga esperienza in diversi ambiti e a livello internazionale nonché una formazione continua dal 1995 😱\nEsperienze, competenze diverse, fallimenti sia professionali che personali e tanta passione per le nuove generazioni e la natura che sono alla base delle mie attività con associazioni, scuole e università",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "18200332-66a1-4ee7-a437-4439699112e7",
+      {
+        "id": "18200332-66a1-4ee7-a437-4439699112e7",
+        "owner_id": "usr_mariano",
+        "name": "Cristiana Flamigni",
+        "email": "cristiana.flamigni@gmail.com",
+        "phone": "3290506753",
+        "company": "",
+        "address": "Forlì",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Consulenza imprenditoriale e commerciale. Organizzazione Retail",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "41925a45-ccd3-44b1-af1d-fc81b2a10cc6",
+      {
+        "id": "41925a45-ccd3-44b1-af1d-fc81b2a10cc6",
+        "owner_id": "usr_mariano",
+        "name": "Massimiliano Troni",
+        "email": "massitroni@gmail.com",
+        "phone": "333 5429379",
+        "company": "",
+        "address": "Monza",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Sono un Manager specializzato in organizzazione/ project management in ambito operation",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "09203b02-5e7c-4458-b03c-d7fb2a119859",
+      {
+        "id": "09203b02-5e7c-4458-b03c-d7fb2a119859",
+        "owner_id": "usr_mariano",
+        "name": "Adele Morandi",
+        "email": "adelinka.mor@gmail.com",
+        "phone": "3284933430",
+        "company": "",
+        "address": "Rezzato (Brescia)",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Socia di un'azienda che produce Detergenti per uso professionale",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "0b080ad9-4718-4967-9a5a-d98d57394c1d",
+      {
+        "id": "0b080ad9-4718-4967-9a5a-d98d57394c1d",
+        "owner_id": "usr_mariano",
+        "name": "Luciana Mischiatti",
+        "email": "lucianam.m234@gmail.com",
+        "phone": "3481506284",
+        "company": "",
+        "address": "Vicenza",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Compravendita Immobiliare",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "9b5f3397-fe5e-4782-bfec-3295556a3d76",
+      {
+        "id": "9b5f3397-fe5e-4782-bfec-3295556a3d76",
+        "owner_id": "usr_mariano",
+        "name": "Giuseppe Aiello",
+        "email": "info@nrestyling.it",
+        "phone": "3486419863",
+        "company": "",
+        "address": "Reggio Emilia",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Immobiliare: Costruzioni,Ristrutturazioni,Restyling,Investimenti , Coaching House Solving",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "af7f82ec-860b-4235-be25-b2db939fe3ef",
+      {
+        "id": "af7f82ec-860b-4235-be25-b2db939fe3ef",
+        "owner_id": "usr_mariano",
+        "name": "Eugenio Dura",
+        "email": "eugeniodura@gmail.com",
+        "phone": "3479602734",
+        "company": "",
+        "address": "Roma",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Network / Teatro",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "73f2290a-ddd3-4b81-9fc3-70a7f03844a5",
+      {
+        "id": "73f2290a-ddd3-4b81-9fc3-70a7f03844a5",
+        "owner_id": "usr_mariano",
+        "name": "Leonardo Fasciano",
+        "email": "leonardofasciano@gmail.com",
+        "phone": "3403639854",
+        "company": "",
+        "address": "Parma",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Formatore finanziario in Alfio Bardolla, trader e investitore.",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "4328228d-20f9-4a52-8bb1-8017cd255bd1",
+      {
+        "id": "4328228d-20f9-4a52-8bb1-8017cd255bd1",
+        "owner_id": "usr_mariano",
+        "name": "Tiziana Gargiulo",
+        "email": "tizianagargiulocoach@gmail.com",
+        "phone": "3917732530",
+        "company": "",
+        "address": "Gragnano ( Napoli)",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Mi occupo di estetica olistica,  ho ideato un metodo di ringiovanimento viso e corpo che è basato sul riequilibrio posturale ed energetico. Insegno il metodo ad estetiste professioniste ed operatori olistici. \nPratico il Lavaggio energetico metodo di Nader Butto e sono un Master Reiki .",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "e855deb2-4eaa-4198-b983-2583894d5cad",
+      {
+        "id": "e855deb2-4eaa-4198-b983-2583894d5cad",
+        "owner_id": "usr_mariano",
+        "name": "Sonia Lombardo",
+        "email": "lombardosonia.loms@gmail.com",
+        "phone": "0041787637058",
+        "company": "",
+        "address": "Bellinzona, SVIZZERA 🇨🇭",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Consulenza finanziaria, coaching, chiacchierate in compagnia",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "903d8e70-88bb-48ac-8bfe-2abfd6205a7a",
+      {
+        "id": "903d8e70-88bb-48ac-8bfe-2abfd6205a7a",
+        "owner_id": "usr_mariano",
+        "name": "Salvatore Carlà",
+        "email": "carlabarberiamoderna@gmail.com",
+        "phone": "3207865385",
+        "company": "",
+        "address": "Reggio Calabria",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Barber coach",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "df5c1c50-2b31-4b3f-a048-4875bcbd10ef",
+      {
+        "id": "df5c1c50-2b31-4b3f-a048-4875bcbd10ef",
+        "owner_id": "usr_mariano",
+        "name": "Davide Lucchini",
+        "email": "info@davideluccchini.ch",
+        "phone": "0041764189477",
+        "company": "",
+        "address": "Svizzera",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Consulenza finanziaria - risparmi - investimenti + analisi e mappatura dei comportamenti-forze motivazionali e intelligenza emotiva",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "a5a2fe1d-cf03-4abc-982a-7ac6453f4a56",
+      {
+        "id": "a5a2fe1d-cf03-4abc-982a-7ac6453f4a56",
+        "owner_id": "usr_mariano",
+        "name": "Loris Nicolai",
+        "email": "lorisnicolai@hotmail.com",
+        "phone": "3397993603",
+        "company": "",
+        "address": "Ancona",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Dentista",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "3a12d22b-7744-4bbe-9d40-f61d766d9820",
+      {
+        "id": "3a12d22b-7744-4bbe-9d40-f61d766d9820",
+        "owner_id": "usr_mariano",
+        "name": "rita gentile",
+        "email": "rita.gentile968@gmail.com",
+        "phone": "3926212028",
+        "company": "",
+        "address": "torino",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "analisi finanziaria economica di una azienda",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "41971df5-055c-4a43-92b7-44fd4985f156",
+      {
+        "id": "41971df5-055c-4a43-92b7-44fd4985f156",
+        "owner_id": "usr_mariano",
+        "name": "SABRINA CUOMO",
+        "email": "sabrinacuomo@hotmail.com",
+        "phone": "3428062680",
+        "company": "",
+        "address": "Terni",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Sono Assicuratrice e Specialista vita e rami elementari per FEBBRARO e ABORIO /Vittoria Assicurazioni e team manager  gruppo Immobiliare della stessa compagnia",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "957a0d85-6e2e-4ab3-8acf-745920516d09",
+      {
+        "id": "957a0d85-6e2e-4ab3-8acf-745920516d09",
+        "owner_id": "usr_mariano",
+        "name": "Luisana Fausto",
+        "email": "faustoluisana@gmail.com",
+        "phone": "3341576760",
+        "company": "",
+        "address": "Napoli",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Sono Videomaker & Creator video “Digital Image Creator” - FORMATORE & CONSULENTE di “Immagine Online”. Aiuto i professionisti  che hanno un prodotto o un servizio a curare e a creare la loro jmmagine online a partire dalla consulenza,\nprogrammazione fino alla creazione di contenuti autentici, innovativi ed efficaci per crescere e identificarsi online",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "be620135-fad0-455d-b104-d2782b18dec3",
+      {
+        "id": "be620135-fad0-455d-b104-d2782b18dec3",
+        "owner_id": "usr_mariano",
+        "name": "Elena Stirbu",
+        "email": "dr.elena.stirbu@gmail.com",
+        "phone": "3406208691",
+        "company": "",
+        "address": "Reggio Emilia",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Medicina Naturale, Floriterapia",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "7782c57e-98a7-427b-92c2-eacaf8c911e3",
+      {
+        "id": "7782c57e-98a7-427b-92c2-eacaf8c911e3",
+        "owner_id": "usr_mariano",
+        "name": "Monia Martinuzzo",
+        "email": "monia.martinuzzo@gmail.com",
+        "phone": "3495123129",
+        "company": "",
+        "address": "Pordenone",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Ex assicuratrice, ex impiegata commerciale e contabile. Attualmente in fase di avvio professione di Coach. Disponibile a creare insieme programmi di Coaching o corsi per poi portarli avanti nelle nostre rispettive città. \nDisponibile se hai bisogno di prenderti un'ora di tempo con qualcuno per chiarirti le idee oppure se hai bisogno di qualcuno che ti sollecita nel portare avanti un progetto. Varie ed eventuali da valutare😄",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "24ab2733-dec2-4425-ba58-ee82b936d1c8",
+      {
+        "id": "24ab2733-dec2-4425-ba58-ee82b936d1c8",
+        "owner_id": "usr_mariano",
+        "name": "Simone Maldotti",
+        "email": "simonemaldotti@gmail.com",
+        "phone": "+39 3475550508",
+        "company": "",
+        "address": "Verona",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Produzione e commercio nel settore ittico e food trading .",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "74e2784c-9c0d-44fc-8ac5-90ce23383ff4",
+      {
+        "id": "74e2784c-9c0d-44fc-8ac5-90ce23383ff4",
+        "owner_id": "usr_mariano",
+        "name": "Luca Orlando",
+        "email": "info@lucaorlando.com",
+        "phone": "3333856274",
+        "company": "",
+        "address": "Nocera Inferiore",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "COSTRUTTORE DI BUSINESS ONLINE OTTIMIZZATI\nTrasforma la tua visione in un'attività online ottimizzata, senza lo stress delle complessità tecniche o di strategie teoriche e intricate. Affidati a me e al mio team per un percorso personalizzato che, in soli 60 giorni, ti consegnerà le chiavi di un business online completamente automatizzato e ottimizzato. Lascia che ci occupiamo di ogni dettaglio, mentre tu ti concentri su ciò che ami fare. È tempo di dare vita al tuo progetto e di vederlo crescere.\n\nhttps://www.lucaorlando.com/imprenditore-libero/",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "58370f77-137c-4070-ac88-2b4286d1273a",
+      {
+        "id": "58370f77-137c-4070-ac88-2b4286d1273a",
+        "owner_id": "usr_mariano",
+        "name": "Chiara Boiardi",
+        "email": "consulenzakiara@gmail.com",
+        "phone": "3396648330",
+        "company": "",
+        "address": "Reggio Emilia",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "-Consulente Marketing immobiliare per potenziare la vendita o affitto di case, locali o strutture turistiche, traendone vantaggi di tempo e maggior profitti. \n- Formazione/team building all interno di agenzie immobiliari, investitori o imprese di costruzioni.",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "09d7eb0e-980f-451d-b13c-3c15a9554a6a",
+      {
+        "id": "09d7eb0e-980f-451d-b13c-3c15a9554a6a",
+        "owner_id": "usr_mariano",
+        "name": "Leonardo Davolio",
+        "email": "leonardo@adessomarketing.it",
+        "phone": "3803691703",
+        "company": "",
+        "address": "L'Aquila",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Aiuto imprenditori e professionisti a sfruttare il potere del Marketing in modo Sano.\n\nLa mia azienda è un Reparto Marketing strutturato per lavorare su molti progetti e molte imprese; ti affianchiamo nella scelta delle strategie, nello sviluppo dei testi, realizziamo per te le grafiche e tutti gli strumenti di marketing necessari, come brand, sito, social, marketing automation, ADS ecc. (Dipende dal tuo progetto).\n\nAl primo incontro ti basta avere Chiare 2 cose: Obiettivo e Risorse. Il resto lo valutiamo insieme... Scrivimi su Whatsapp per avere il link al calendario riservato ai colleghi Micap :)",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "024980ee-0f51-4f96-912b-9203e2700757",
+      {
+        "id": "024980ee-0f51-4f96-912b-9203e2700757",
+        "owner_id": "usr_mariano",
+        "name": "Monia Tafuro",
+        "email": "m.tafuro@follye.it",
+        "phone": "3397734014",
+        "company": "",
+        "address": "Roma terni",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Sono nel settore del retail e logistica gestiamo come Azienda punti vendita risorse umane e formazione",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "96b6fc8c-5270-4867-8961-a0627b1f7957",
+      {
+        "id": "96b6fc8c-5270-4867-8961-a0627b1f7957",
+        "owner_id": "usr_mariano",
+        "name": "Emanuela Di Peco",
+        "email": "newagemanu79@gmail.com",
+        "phone": "3701183808",
+        "company": "",
+        "address": "Zanè",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Titolare di un salone di parrucchiera specializzata in protocolli di ricrescita di capelli con prodotti naturali",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "6eaf40b6-cb8c-4620-a426-b258ccd68b79",
+      {
+        "id": "6eaf40b6-cb8c-4620-a426-b258ccd68b79",
+        "owner_id": "usr_mariano",
+        "name": "Deborah Pintimalli",
+        "email": "deborahpintimallicoach@gmail.com",
+        "phone": "+393343269985",
+        "company": "",
+        "address": "Bolzano",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Percorsi di Coaching per Multipotenziali e Famiglie, Hr Profiling con questionari psicometrici\nEmail secondaria: info@multimindsfocus.com",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "7c96fa7b-37c1-4b6d-a25b-259eb9cbe5fa",
+      {
+        "id": "7c96fa7b-37c1-4b6d-a25b-259eb9cbe5fa",
+        "owner_id": "usr_mariano",
+        "name": "Sandro Cottu",
+        "email": "sandrocottu@gmail.com",
+        "phone": "41762743301",
+        "company": "",
+        "address": "Lugano (CH)",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Mi occupo di terapia e benessere da tantissimi anni. Più di recente ho affiancato questa professione con il coaching/formazione,  inoltre mi occupo di distribuzione e vendita di apparecchi elettromedicali",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "a4b3822b-048a-4ac0-86c1-a183627d04f2",
+      {
+        "id": "a4b3822b-048a-4ac0-86c1-a183627d04f2",
+        "owner_id": "usr_mariano",
+        "name": "Chiara Bonaffini",
+        "email": "chiarabonaffini04@gmail.com",
+        "phone": "3294517668",
+        "company": "",
+        "address": "Prato",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Svolgo attività di amministrazione all’interno dell’azienda Puntoacqua . Sono abile in dattilografia e stesura di appunti in tempo reale. Appassionata di lingue straniere",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "37108b11-43b7-4d2d-a719-ef7e6eb6442c",
+      {
+        "id": "37108b11-43b7-4d2d-a719-ef7e6eb6442c",
+        "owner_id": "usr_mariano",
+        "name": "Leonardo Pucci",
+        "email": "leonardopucci99@gmail.com",
+        "phone": "3465281811",
+        "company": "",
+        "address": "Pisa",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Sono un musicista e artista, io e la compagnia per cui lavoro prestiamo artisti pronti a rendere il vostro spettacolo ancora più emozionante, costumi, fuoco, equilibristi, trampolieri, e creature Jurassiche, pronti a farti emozionare.",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "c4bb4d4f-98dc-48cf-abcc-4b1413b38202",
+      {
+        "id": "c4bb4d4f-98dc-48cf-abcc-4b1413b38202",
+        "owner_id": "usr_mariano",
+        "name": "Barbara Vanni",
+        "email": "barbi.vanni@libero.it",
+        "phone": "3471518590",
+        "company": "",
+        "address": "Cernusco sul naviglio",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Sono un Medico internista olistico per natura. Sono allenatore e studioso di Taichi Chuan e Qgong medico da molto tempo. Sto diventando Coach e programmatore neuro linguistico.",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "5705137d-de6e-46e0-85f6-f4fedd447c9c",
+      {
+        "id": "5705137d-de6e-46e0-85f6-f4fedd447c9c",
+        "owner_id": "usr_mariano",
+        "name": "Sergio Scarpa",
+        "email": "serscarpa@gmail.com",
+        "phone": "368561941",
+        "company": "",
+        "address": "Cagliari",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Coach e formatore",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "37b99aa1-96d5-45d0-bcb4-3045a1c86c4c",
+      {
+        "id": "37b99aa1-96d5-45d0-bcb4-3045a1c86c4c",
+        "owner_id": "usr_mariano",
+        "name": "Costanza Arciprete",
+        "email": "arcicosta.web@gmail.com",
+        "phone": "3392080208",
+        "company": "",
+        "address": "Lecce",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Sono Nutrizionista. Lavoro presso l'Ospedale di Lecce",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "39542d9d-95e9-4131-ba72-e86d826a0109",
+      {
+        "id": "39542d9d-95e9-4131-ba72-e86d826a0109",
+        "owner_id": "usr_mariano",
+        "name": "Francesco La Greca",
+        "email": "francesco_lagreca@libero.it",
+        "phone": "3394850185",
+        "company": "",
+        "address": "Bologna",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Lavoro da 18 anni come conducente di autobus nell’azienda di trasporti pubblici di Bologna (ho tutte le patenti di categorie superiore) e in parallelo svolgo la libera professione di cuoco. Ho sempre lavorato nel mondo della ristorazione sin dalla tenera età (14 anni).",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "fb647497-ac2b-485a-988f-11b35f2c66aa",
+      {
+        "id": "fb647497-ac2b-485a-988f-11b35f2c66aa",
+        "owner_id": "usr_mariano",
+        "name": "Gian luca Mazoni",
+        "email": "glu.mazoni76@gmail.com",
+        "phone": "3299651821",
+        "company": "",
+        "address": "Nuoro",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Sono impegnato nellinserimento sociale culturale e scolastico di soggetti con difficolta'aumentata",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "0e79a0f6-2075-4493-9dcc-6be35cbe9106",
+      {
+        "id": "0e79a0f6-2075-4493-9dcc-6be35cbe9106",
+        "owner_id": "usr_mariano",
+        "name": "Maria Cristina Moro",
+        "email": "mariacristinamoro@gmail.com",
+        "phone": "3923112533",
+        "company": "",
+        "address": "San Vito al Tagliamento (PN)",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Insegnante",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "48f8002b-1a50-4069-92ff-244e61583117",
+      {
+        "id": "48f8002b-1a50-4069-92ff-244e61583117",
+        "owner_id": "usr_mariano",
+        "name": "Loredana Mattaliano",
+        "email": "lmattaliano@yahoo.it",
+        "phone": "3334350581",
+        "company": "",
+        "address": "Roma",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Coach",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "6645aeba-5b70-41c8-8168-ccdce8995bf1",
+      {
+        "id": "6645aeba-5b70-41c8-8168-ccdce8995bf1",
+        "owner_id": "usr_mariano",
+        "name": "Cathy Salmon",
+        "email": "cathysalmoncoach@gmail.com",
+        "phone": "3478875756",
+        "company": "",
+        "address": "Milano",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Coach Eco Integrativa - Adolescenti",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "f491fdb4-c1f3-4a74-b6ce-b0d6a4e7f4ce",
+      {
+        "id": "f491fdb4-c1f3-4a74-b6ce-b0d6a4e7f4ce",
+        "owner_id": "usr_mariano",
+        "name": "Cinzia Rizzo",
+        "email": "ri.cinzia.cr@gmail.com",
+        "phone": "3478549791",
+        "company": "",
+        "address": "Roma",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Sono una docente:posso occuparmi del rapporto genitore-figlio",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "cd815318-d287-4624-a9ea-37480650313e",
+      {
+        "id": "cd815318-d287-4624-a9ea-37480650313e",
+        "owner_id": "usr_mariano",
+        "name": "Lucia Manfredini",
+        "email": "lucia@sviluppoarmonico.it",
+        "phone": "339 1837784",
+        "company": "",
+        "address": "Brescia",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Architetto. Esperta in decluttering e riorganizzazione degli spazi - Insegnante Meditazione, Yoga, tecniche di rilassamento - Facilitatrice del benessere - Assistente in accompagnamento alla morte.",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "676628ac-5901-4efe-9943-73db2d821131",
+      {
+        "id": "676628ac-5901-4efe-9943-73db2d821131",
+        "owner_id": "usr_mariano",
+        "name": "Matteo Camici",
+        "email": "camici.matteo@gmail.com",
+        "phone": "3519334610",
+        "company": "",
+        "address": "Parma",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Project management. Posso aiutarti a trovare un modo semplice per tenere sotto controllo scadenze e impegno risorse per monitorati il reale avanzamento dei progetti",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "338c3419-8d84-4103-8588-b13c8c462de0",
+      {
+        "id": "338c3419-8d84-4103-8588-b13c8c462de0",
+        "owner_id": "usr_mariano",
+        "name": "Antonio Arbore",
+        "email": "ndricchi@gmail.com",
+        "phone": "3476681900",
+        "company": "",
+        "address": "Corato",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Assicurazioni azienda e personali",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "fd2e08f6-b3b3-44b6-8d08-28c0b2e9458f",
+      {
+        "id": "fd2e08f6-b3b3-44b6-8d08-28c0b2e9458f",
+        "owner_id": "usr_mariano",
+        "name": "Alexandra Wancolle",
+        "email": "alexandrawancolle@gmail.com",
+        "phone": "3492172479",
+        "company": "",
+        "address": "Sala Consilina (SAlerno)",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Titolare di un centro benessere , operatore tecnico del\nBenessere",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "6ce32f4f-1a4e-4f25-af2d-2cefbfaf08d1",
+      {
+        "id": "6ce32f4f-1a4e-4f25-af2d-2cefbfaf08d1",
+        "owner_id": "usr_mariano",
+        "name": "Federica Lunghi",
+        "email": "f.lunghi68@gmail.com",
+        "phone": "339-8046487",
+        "company": "",
+        "address": "Andora",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Formazione su vendita efficace e basi di Intelligenza Artificiale. Team coaching e team Building per piccole aziende.",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "21a1c56c-b6d1-4239-a4a0-42e57c9a6920",
+      {
+        "id": "21a1c56c-b6d1-4239-a4a0-42e57c9a6920",
+        "owner_id": "usr_mariano",
+        "name": "Mariella Lacatena",
+        "email": "mariella.lacatena@gmail.com",
+        "phone": "3383055290",
+        "company": "",
+        "address": "Castellana Grotte",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Mi occupo di consulenza contabile, fiscale e previdenziale a privati e titolari di partita IVA",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "db9ee8e8-54b4-4544-b7c8-4fa428559af3",
+      {
+        "id": "db9ee8e8-54b4-4544-b7c8-4fa428559af3",
+        "owner_id": "usr_mariano",
+        "name": "Mauro Favret",
+        "email": "mauro.favret@gmail.com",
+        "phone": "3398828188",
+        "company": "",
+        "address": "Azzano Decimo",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Fisioterapista",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "11a357cd-5cbe-4c05-9236-f78b65dcd361",
+      {
+        "id": "11a357cd-5cbe-4c05-9236-f78b65dcd361",
+        "owner_id": "usr_mariano",
+        "name": "Francesco Donati",
+        "email": "francesco@silbanet.com",
+        "phone": "3392323000",
+        "company": "",
+        "address": "Conegliano (TV)",
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "notes": "Consulente strategico di direzione.\nAiuto aziende e professionisti ad introdurre strategie di marketing e commerciali per aumentare il fatturato.\nSupporto i manager, imprenditori e professionisti nella loro crescita attraverso sessioni di Human Business Coaching",
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "updated_at": "2026-12-16T22:11:31.974Z"
+      }
+    ]
+  ],
   "leads": [],
   "funnels": [],
   "notes": [],
@@ -163,8 +1855,1789 @@
     ]
   ],
   "emailCampaigns": [],
-  "emailSubscribers": [],
+  "emailSubscribers": [
+    [
+      "90914350-a5a6-46e1-8073-297922f1fa8c",
+      {
+        "id": "90914350-a5a6-46e1-8073-297922f1fa8c",
+        "owner_id": "usr_mariano",
+        "name": "Massimiliano Messina",
+        "email": "massimilianomessina.mm8@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "5e408f95-7f4e-41d6-8641-a7f0e5c8ec03",
+      {
+        "id": "5e408f95-7f4e-41d6-8641-a7f0e5c8ec03",
+        "owner_id": "usr_mariano",
+        "name": "REUEL LENTO",
+        "email": "lento@reuel.me",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "fed78ffa-b482-4a92-b09b-a565f3d08981",
+      {
+        "id": "fed78ffa-b482-4a92-b09b-a565f3d08981",
+        "owner_id": "usr_mariano",
+        "name": "Teresa Mancuso",
+        "email": "t.mancuso@sirti.it",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "468c4c7c-7b33-45e5-b305-b5c667365873",
+      {
+        "id": "468c4c7c-7b33-45e5-b305-b5c667365873",
+        "owner_id": "usr_mariano",
+        "name": "Jessica Foli",
+        "email": "j.folitecnocasa@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "6f71aecf-8d46-42d4-a4f6-79c63869a77f",
+      {
+        "id": "6f71aecf-8d46-42d4-a4f6-79c63869a77f",
+        "owner_id": "usr_mariano",
+        "name": "Adria a Graziano",
+        "email": "adrianagraziano84@icloud.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "0b6873bf-cf28-4f97-8f78-318406742f1b",
+      {
+        "id": "0b6873bf-cf28-4f97-8f78-318406742f1b",
+        "owner_id": "usr_mariano",
+        "name": "Francesco Muto",
+        "email": "francesco.muto@puntoacquaitalia.it",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "ef1cc94a-053c-48d7-b7e5-211d5e4b2ba6",
+      {
+        "id": "ef1cc94a-053c-48d7-b7e5-211d5e4b2ba6",
+        "owner_id": "usr_mariano",
+        "name": "Giacomo Tramannoni",
+        "email": "info@saporimarchigiani.it",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "bd16e9db-f00d-4179-a02c-935f4754236b",
+      {
+        "id": "bd16e9db-f00d-4179-a02c-935f4754236b",
+        "owner_id": "usr_mariano",
+        "name": "Valentina Vellani",
+        "email": "dentista.vellani@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "705428bd-ca74-4afd-b7b8-bc4ac1fe4b4d",
+      {
+        "id": "705428bd-ca74-4afd-b7b8-bc4ac1fe4b4d",
+        "owner_id": "usr_mariano",
+        "name": "Matteo Merlino",
+        "email": "mg.merlino@extrafin.info",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "22f48133-0510-4bfe-97e9-d16193a72703",
+      {
+        "id": "22f48133-0510-4bfe-97e9-d16193a72703",
+        "owner_id": "usr_mariano",
+        "name": "Dewis Saugo",
+        "email": "saugodewis@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "4433dcef-5897-483c-a6fe-5db590601c82",
+      {
+        "id": "4433dcef-5897-483c-a6fe-5db590601c82",
+        "owner_id": "usr_mariano",
+        "name": "Samuele De Luca",
+        "email": "samueledelu98@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "8cdc56ef-182f-4e0f-a7dd-a615f0998cf1",
+      {
+        "id": "8cdc56ef-182f-4e0f-a7dd-a615f0998cf1",
+        "owner_id": "usr_mariano",
+        "name": "claudio carino",
+        "email": "ingclaudiocarino@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "7bbc8f9d-c371-4c0b-a5b0-4389f3656bbb",
+      {
+        "id": "7bbc8f9d-c371-4c0b-a5b0-4389f3656bbb",
+        "owner_id": "usr_mariano",
+        "name": "Sara Elena Cattoli",
+        "email": "saraelenacattoli@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "d6a73177-443b-4028-a224-9db4e6e86692",
+      {
+        "id": "d6a73177-443b-4028-a224-9db4e6e86692",
+        "owner_id": "usr_mariano",
+        "name": "Maddalena Jamiolkowski",
+        "email": "maddy.jamiolkowski@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "3e137c68-397b-4698-982c-019f9c4dbee7",
+      {
+        "id": "3e137c68-397b-4698-982c-019f9c4dbee7",
+        "owner_id": "usr_mariano",
+        "name": "Carmine Magliulo",
+        "email": "carminemagliulo74@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "b8985b70-5efa-409d-a1a1-a8edc05ad493",
+      {
+        "id": "b8985b70-5efa-409d-a1a1-a8edc05ad493",
+        "owner_id": "usr_mariano",
+        "name": "Simona Pontremoli",
+        "email": "simonapontremoli@yahoo.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "2a2aa93a-2bae-4c0e-a192-8ed30112b95e",
+      {
+        "id": "2a2aa93a-2bae-4c0e-a192-8ed30112b95e",
+        "owner_id": "usr_mariano",
+        "name": "Pina Ricciardo",
+        "email": "pina.ricciardo@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "2b7e6019-e1d3-4601-9adf-422fa1101f18",
+      {
+        "id": "2b7e6019-e1d3-4601-9adf-422fa1101f18",
+        "owner_id": "usr_mariano",
+        "name": "Stefano Persano",
+        "email": "persanostefano@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "452b3055-3594-4f45-a31a-74e57204f8fb",
+      {
+        "id": "452b3055-3594-4f45-a31a-74e57204f8fb",
+        "owner_id": "usr_mariano",
+        "name": "dario masini",
+        "email": "dadomas@tiscali.it",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "5081e069-1057-4383-8689-7cae397be3b5",
+      {
+        "id": "5081e069-1057-4383-8689-7cae397be3b5",
+        "owner_id": "usr_mariano",
+        "name": "Cataldo Maldera",
+        "email": "cmaldera1955@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "7c101911-5918-401b-9959-f4e926beea66",
+      {
+        "id": "7c101911-5918-401b-9959-f4e926beea66",
+        "owner_id": "usr_mariano",
+        "name": "Maria Afrodite Carotenuto",
+        "email": "info@avvocaticarotenuto.it",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "82315e3b-ebe4-46c9-82dd-add17c4e8e95",
+      {
+        "id": "82315e3b-ebe4-46c9-82dd-add17c4e8e95",
+        "owner_id": "usr_mariano",
+        "name": "Patrizia Introini",
+        "email": "lenuoveprofessioni@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "a326806d-ddc4-45d6-966f-c8d6982556b7",
+      {
+        "id": "a326806d-ddc4-45d6-966f-c8d6982556b7",
+        "owner_id": "usr_mariano",
+        "name": "Loredana Esposito",
+        "email": "e.loredana.le@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "ed4acaea-4186-4c76-9110-ba888d6ad270",
+      {
+        "id": "ed4acaea-4186-4c76-9110-ba888d6ad270",
+        "owner_id": "usr_mariano",
+        "name": "Sandra Marchesini",
+        "email": "sandramark17@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "60d7f639-c949-4f32-a26d-0255428aa68c",
+      {
+        "id": "60d7f639-c949-4f32-a26d-0255428aa68c",
+        "owner_id": "usr_mariano",
+        "name": "Antonello Leder",
+        "email": "a.leder75@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "54f1c204-5f6d-4f5e-a123-1d1c159a4591",
+      {
+        "id": "54f1c204-5f6d-4f5e-a123-1d1c159a4591",
+        "owner_id": "usr_mariano",
+        "name": "Stefano De Roma",
+        "email": "stefano.drm@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "fa51639a-6d4d-4ab6-9a7e-f8cd2dde408f",
+      {
+        "id": "fa51639a-6d4d-4ab6-9a7e-f8cd2dde408f",
+        "owner_id": "usr_mariano",
+        "name": "FLAVIA BETTARI",
+        "email": "flavia.bettari@bettari.it",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "08fdbaf1-ff4a-4a01-825c-0c44b4c6c2ee",
+      {
+        "id": "08fdbaf1-ff4a-4a01-825c-0c44b4c6c2ee",
+        "owner_id": "usr_mariano",
+        "name": "Roberto Berghella",
+        "email": "rberghe@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "dabc28df-bee2-402e-9743-052cbc28566d",
+      {
+        "id": "dabc28df-bee2-402e-9743-052cbc28566d",
+        "owner_id": "usr_mariano",
+        "name": "Deborah Ferraina",
+        "email": "dferraina@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "873b60ef-c977-49f7-9db2-e97f4296da60",
+      {
+        "id": "873b60ef-c977-49f7-9db2-e97f4296da60",
+        "owner_id": "usr_mariano",
+        "name": "Loredana Criscione",
+        "email": "loredanacriscione77@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "97260495-deed-4167-8133-6002f3ae7032",
+      {
+        "id": "97260495-deed-4167-8133-6002f3ae7032",
+        "owner_id": "usr_mariano",
+        "name": "Ornella Tiziana Arena",
+        "email": "ornare8@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "9156bc86-90c6-4fc3-9cc3-d6aff352e805",
+      {
+        "id": "9156bc86-90c6-4fc3-9cc3-d6aff352e805",
+        "owner_id": "usr_mariano",
+        "name": "FRANCESCO BELLUCCI",
+        "email": "francescobellucci.md@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "dd92d9a1-b8f0-49d0-bd6a-af6d35c4cdf4",
+      {
+        "id": "dd92d9a1-b8f0-49d0-bd6a-af6d35c4cdf4",
+        "owner_id": "usr_mariano",
+        "name": "Andrea Penna",
+        "email": "andreapenna0@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "57498b64-6492-455d-b320-9b4829eb0341",
+      {
+        "id": "57498b64-6492-455d-b320-9b4829eb0341",
+        "owner_id": "usr_mariano",
+        "name": "Marcello Parnasso",
+        "email": "marcello@lacarrozzeriap.eu",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "0ced0e92-829b-4fb7-a004-5d6d1ef131aa",
+      {
+        "id": "0ced0e92-829b-4fb7-a004-5d6d1ef131aa",
+        "owner_id": "usr_mariano",
+        "name": "Angela Pasinato",
+        "email": "pasinato.angela@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "b505c3a2-3c6e-448d-bd24-cb9174c009f7",
+      {
+        "id": "b505c3a2-3c6e-448d-bd24-cb9174c009f7",
+        "owner_id": "usr_mariano",
+        "name": "Viktoriia Krykun",
+        "email": "viktoria@gianeco.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "a88832e7-5ff5-450d-bdc9-ed70ade93ee7",
+      {
+        "id": "a88832e7-5ff5-450d-bdc9-ed70ade93ee7",
+        "owner_id": "usr_mariano",
+        "name": "Vittorio Macaluso",
+        "email": "macalusovittorio@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "736f357b-de80-4ead-8951-fb59a04b01df",
+      {
+        "id": "736f357b-de80-4ead-8951-fb59a04b01df",
+        "owner_id": "usr_mariano",
+        "name": "Cosimo Massimo Argentieri",
+        "email": "comassargentieri@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "b2adcfa0-7914-4917-9c2e-b0064f8c37c0",
+      {
+        "id": "b2adcfa0-7914-4917-9c2e-b0064f8c37c0",
+        "owner_id": "usr_mariano",
+        "name": "sara modesti",
+        "email": "gigliotour@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "4fd3f751-0c19-4fd8-b299-e71deecd025b",
+      {
+        "id": "4fd3f751-0c19-4fd8-b299-e71deecd025b",
+        "owner_id": "usr_mariano",
+        "name": "Loredana Tiburzi",
+        "email": "tiburziloredana@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "44041071-356d-4d64-8d0c-5d976618b98d",
+      {
+        "id": "44041071-356d-4d64-8d0c-5d976618b98d",
+        "owner_id": "usr_mariano",
+        "name": "Laura Labanca",
+        "email": "lauralabanca@tiscali.it",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "6962985d-a561-4f4b-80d5-a06bec4ee9fa",
+      {
+        "id": "6962985d-a561-4f4b-80d5-a06bec4ee9fa",
+        "owner_id": "usr_mariano",
+        "name": "Riccardo Rossi",
+        "email": "riccardorossi@me.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "ed78648b-9380-4281-a495-ae2ea367b47f",
+      {
+        "id": "ed78648b-9380-4281-a495-ae2ea367b47f",
+        "owner_id": "usr_mariano",
+        "name": "Daniel Guariglia",
+        "email": "guariglia.d@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "0da1c3b4-71f1-49e8-a780-961f8d2e68e1",
+      {
+        "id": "0da1c3b4-71f1-49e8-a780-961f8d2e68e1",
+        "owner_id": "usr_mariano",
+        "name": "Antonio d’ Ecclesia",
+        "email": "antonio.decclesia@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "fe3f6ead-04c5-47c3-aa48-d5539b359f5b",
+      {
+        "id": "fe3f6ead-04c5-47c3-aa48-d5539b359f5b",
+        "owner_id": "usr_mariano",
+        "name": "Lorenzo Braida",
+        "email": "lorenzo@braida.net",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "be153496-708f-448a-8d67-4f03356720d2",
+      {
+        "id": "be153496-708f-448a-8d67-4f03356720d2",
+        "owner_id": "usr_mariano",
+        "name": "Cristiana Flamigni",
+        "email": "cristiana.flamigni@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "e7b6946d-3cc4-4ad0-8439-98cf7c1b69ef",
+      {
+        "id": "e7b6946d-3cc4-4ad0-8439-98cf7c1b69ef",
+        "owner_id": "usr_mariano",
+        "name": "Massimiliano Troni",
+        "email": "massitroni@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "591a7ed6-d46b-408a-ad83-4fa59acefac1",
+      {
+        "id": "591a7ed6-d46b-408a-ad83-4fa59acefac1",
+        "owner_id": "usr_mariano",
+        "name": "Adele Morandi",
+        "email": "adelinka.mor@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "cbcd82a3-4019-419e-bb0b-e87f23caa49a",
+      {
+        "id": "cbcd82a3-4019-419e-bb0b-e87f23caa49a",
+        "owner_id": "usr_mariano",
+        "name": "Luciana Mischiatti",
+        "email": "lucianam.m234@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "e728baab-9c22-465d-9645-db4ee493ada7",
+      {
+        "id": "e728baab-9c22-465d-9645-db4ee493ada7",
+        "owner_id": "usr_mariano",
+        "name": "Giuseppe Aiello",
+        "email": "info@nrestyling.it",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "fe5db75d-31c5-4aec-9b9b-5bfadb3a01d8",
+      {
+        "id": "fe5db75d-31c5-4aec-9b9b-5bfadb3a01d8",
+        "owner_id": "usr_mariano",
+        "name": "Eugenio Dura",
+        "email": "eugeniodura@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "92b42b71-e458-4b7a-a5ea-5c078545e5ef",
+      {
+        "id": "92b42b71-e458-4b7a-a5ea-5c078545e5ef",
+        "owner_id": "usr_mariano",
+        "name": "Leonardo Fasciano",
+        "email": "leonardofasciano@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "46fdf1f7-07d2-4cb6-bc4c-956d4c0953ce",
+      {
+        "id": "46fdf1f7-07d2-4cb6-bc4c-956d4c0953ce",
+        "owner_id": "usr_mariano",
+        "name": "Tiziana Gargiulo",
+        "email": "tizianagargiulocoach@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "a0543387-273b-46fc-af76-5d5c6d1984bd",
+      {
+        "id": "a0543387-273b-46fc-af76-5d5c6d1984bd",
+        "owner_id": "usr_mariano",
+        "name": "Sonia Lombardo",
+        "email": "lombardosonia.loms@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "1f45c4c8-6edd-4605-83c7-2c76499a28bb",
+      {
+        "id": "1f45c4c8-6edd-4605-83c7-2c76499a28bb",
+        "owner_id": "usr_mariano",
+        "name": "Salvatore Carlà",
+        "email": "carlabarberiamoderna@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "32b0a535-3fc1-4fee-a3af-2248fa7ed530",
+      {
+        "id": "32b0a535-3fc1-4fee-a3af-2248fa7ed530",
+        "owner_id": "usr_mariano",
+        "name": "Davide Lucchini",
+        "email": "info@davideluccchini.ch",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "fe994f03-6ed5-4a2d-8a04-d5a770bbebd5",
+      {
+        "id": "fe994f03-6ed5-4a2d-8a04-d5a770bbebd5",
+        "owner_id": "usr_mariano",
+        "name": "Loris Nicolai",
+        "email": "lorisnicolai@hotmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "e08df26d-acab-49f2-81d7-915e754e6ba4",
+      {
+        "id": "e08df26d-acab-49f2-81d7-915e754e6ba4",
+        "owner_id": "usr_mariano",
+        "name": "rita gentile",
+        "email": "rita.gentile968@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "98b527d4-28f8-40a2-9827-98d5358419d1",
+      {
+        "id": "98b527d4-28f8-40a2-9827-98d5358419d1",
+        "owner_id": "usr_mariano",
+        "name": "SABRINA CUOMO",
+        "email": "sabrinacuomo@hotmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "2995073d-a20a-4393-81ed-c469602c630f",
+      {
+        "id": "2995073d-a20a-4393-81ed-c469602c630f",
+        "owner_id": "usr_mariano",
+        "name": "Luisana Fausto",
+        "email": "faustoluisana@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "98e23e98-2ca9-4552-a1fa-a5006aa8a224",
+      {
+        "id": "98e23e98-2ca9-4552-a1fa-a5006aa8a224",
+        "owner_id": "usr_mariano",
+        "name": "Elena Stirbu",
+        "email": "dr.elena.stirbu@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "5c9519ff-3242-40ae-8ec9-7a59e2fea8c7",
+      {
+        "id": "5c9519ff-3242-40ae-8ec9-7a59e2fea8c7",
+        "owner_id": "usr_mariano",
+        "name": "Monia Martinuzzo",
+        "email": "monia.martinuzzo@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "c7a6e703-5c7c-4932-9013-7981d7855101",
+      {
+        "id": "c7a6e703-5c7c-4932-9013-7981d7855101",
+        "owner_id": "usr_mariano",
+        "name": "Simone Maldotti",
+        "email": "simonemaldotti@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "61c09f87-47cc-4912-b05b-9f2057c3e2bb",
+      {
+        "id": "61c09f87-47cc-4912-b05b-9f2057c3e2bb",
+        "owner_id": "usr_mariano",
+        "name": "Luca Orlando",
+        "email": "info@lucaorlando.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "8d6fa24e-2a3e-4cae-baaa-486f15ad2456",
+      {
+        "id": "8d6fa24e-2a3e-4cae-baaa-486f15ad2456",
+        "owner_id": "usr_mariano",
+        "name": "Chiara Boiardi",
+        "email": "consulenzakiara@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "32768465-f189-4342-913f-b5435017ddc0",
+      {
+        "id": "32768465-f189-4342-913f-b5435017ddc0",
+        "owner_id": "usr_mariano",
+        "name": "Leonardo Davolio",
+        "email": "leonardo@adessomarketing.it",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "c49387ae-a269-40fb-a069-923b8aae5956",
+      {
+        "id": "c49387ae-a269-40fb-a069-923b8aae5956",
+        "owner_id": "usr_mariano",
+        "name": "Monia Tafuro",
+        "email": "m.tafuro@follye.it",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "416f4a1b-3942-4431-a1dc-49dd95d7fb76",
+      {
+        "id": "416f4a1b-3942-4431-a1dc-49dd95d7fb76",
+        "owner_id": "usr_mariano",
+        "name": "Emanuela Di Peco",
+        "email": "newagemanu79@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "e234c36e-50c0-4efc-8a54-df6be36fc141",
+      {
+        "id": "e234c36e-50c0-4efc-8a54-df6be36fc141",
+        "owner_id": "usr_mariano",
+        "name": "Deborah Pintimalli",
+        "email": "deborahpintimallicoach@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "8c519222-61b9-4d36-9c3e-301fbd2ab186",
+      {
+        "id": "8c519222-61b9-4d36-9c3e-301fbd2ab186",
+        "owner_id": "usr_mariano",
+        "name": "Sandro Cottu",
+        "email": "sandrocottu@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "43e343fe-0c2c-4904-bfbe-444ed81e0707",
+      {
+        "id": "43e343fe-0c2c-4904-bfbe-444ed81e0707",
+        "owner_id": "usr_mariano",
+        "name": "Chiara Bonaffini",
+        "email": "chiarabonaffini04@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "dcd8b825-faaf-453c-b36a-7db9effb15d2",
+      {
+        "id": "dcd8b825-faaf-453c-b36a-7db9effb15d2",
+        "owner_id": "usr_mariano",
+        "name": "Leonardo Pucci",
+        "email": "leonardopucci99@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "23f52d61-2415-49b4-a6e6-122b3965c4f9",
+      {
+        "id": "23f52d61-2415-49b4-a6e6-122b3965c4f9",
+        "owner_id": "usr_mariano",
+        "name": "Barbara Vanni",
+        "email": "barbi.vanni@libero.it",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "be747614-6e69-4f33-a164-e0f8131f79e5",
+      {
+        "id": "be747614-6e69-4f33-a164-e0f8131f79e5",
+        "owner_id": "usr_mariano",
+        "name": "Sergio Scarpa",
+        "email": "serscarpa@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "3dafc595-cce8-4e80-9877-63d98ef13d74",
+      {
+        "id": "3dafc595-cce8-4e80-9877-63d98ef13d74",
+        "owner_id": "usr_mariano",
+        "name": "Costanza Arciprete",
+        "email": "arcicosta.web@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "129dbf7e-cc9a-4028-8278-a04da0c0462d",
+      {
+        "id": "129dbf7e-cc9a-4028-8278-a04da0c0462d",
+        "owner_id": "usr_mariano",
+        "name": "Francesco La Greca",
+        "email": "francesco_lagreca@libero.it",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "40cfb3bd-12ea-4c95-be85-a64136e255e2",
+      {
+        "id": "40cfb3bd-12ea-4c95-be85-a64136e255e2",
+        "owner_id": "usr_mariano",
+        "name": "Gian luca Mazoni",
+        "email": "glu.mazoni76@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "e0d429a0-9b2c-418f-9ee0-4c6a5d48ece3",
+      {
+        "id": "e0d429a0-9b2c-418f-9ee0-4c6a5d48ece3",
+        "owner_id": "usr_mariano",
+        "name": "Maria Cristina Moro",
+        "email": "mariacristinamoro@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "eb8dbff0-5f2f-44bf-8d73-1a4532c44bfd",
+      {
+        "id": "eb8dbff0-5f2f-44bf-8d73-1a4532c44bfd",
+        "owner_id": "usr_mariano",
+        "name": "Loredana Mattaliano",
+        "email": "lmattaliano@yahoo.it",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "5dd72848-25a7-4707-98af-09911bd82b38",
+      {
+        "id": "5dd72848-25a7-4707-98af-09911bd82b38",
+        "owner_id": "usr_mariano",
+        "name": "Cathy Salmon",
+        "email": "cathysalmoncoach@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "86237c0e-f850-44fa-b83d-a95802c3ec99",
+      {
+        "id": "86237c0e-f850-44fa-b83d-a95802c3ec99",
+        "owner_id": "usr_mariano",
+        "name": "Cinzia Rizzo",
+        "email": "ri.cinzia.cr@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "9efd1b02-3d6c-4d02-8c73-61ccc813d61a",
+      {
+        "id": "9efd1b02-3d6c-4d02-8c73-61ccc813d61a",
+        "owner_id": "usr_mariano",
+        "name": "Lucia Manfredini",
+        "email": "lucia@sviluppoarmonico.it",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "f22414e8-6bcf-48d6-a946-04b912640fb6",
+      {
+        "id": "f22414e8-6bcf-48d6-a946-04b912640fb6",
+        "owner_id": "usr_mariano",
+        "name": "Matteo Camici",
+        "email": "camici.matteo@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "67e118ba-6126-4444-b874-d619cc5268bf",
+      {
+        "id": "67e118ba-6126-4444-b874-d619cc5268bf",
+        "owner_id": "usr_mariano",
+        "name": "Antonio Arbore",
+        "email": "ndricchi@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "d6c1df01-d863-4e56-9223-cccfb4876596",
+      {
+        "id": "d6c1df01-d863-4e56-9223-cccfb4876596",
+        "owner_id": "usr_mariano",
+        "name": "Alexandra Wancolle",
+        "email": "alexandrawancolle@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "53ffc8b6-8793-43d3-b7b2-55e51e499733",
+      {
+        "id": "53ffc8b6-8793-43d3-b7b2-55e51e499733",
+        "owner_id": "usr_mariano",
+        "name": "Federica Lunghi",
+        "email": "f.lunghi68@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "eaa578d6-8603-4d8f-a66e-3a36299db4fc",
+      {
+        "id": "eaa578d6-8603-4d8f-a66e-3a36299db4fc",
+        "owner_id": "usr_mariano",
+        "name": "Mariella Lacatena",
+        "email": "mariella.lacatena@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "1cea5fd4-b2a2-47d7-84af-f9732241cf83",
+      {
+        "id": "1cea5fd4-b2a2-47d7-84af-f9732241cf83",
+        "owner_id": "usr_mariano",
+        "name": "Mauro Favret",
+        "email": "mauro.favret@gmail.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ],
+    [
+      "5faeccfa-813e-45fd-96c3-5518b0b2b015",
+      {
+        "id": "5faeccfa-813e-45fd-96c3-5518b0b2b015",
+        "owner_id": "usr_mariano",
+        "name": "Francesco Donati",
+        "email": "francesco@silbanet.com",
+        "company": "",
+        "status": "subscribed",
+        "source": "import",
+        "active_sequence_name": "",
+        "current_step": 0,
+        "tags": [
+          "MICAP",
+          "Importato"
+        ],
+        "created_at": "2026-12-16T22:11:31.974Z",
+        "last_activity_at": "2026-12-16T22:11:31.974Z"
+      }
+    ]
+  ],
   "emailLogs": [],
   "bookSales": [],
-  "saved_at": "2026-12-16T21:22:00.000Z"
+  "saved_at": "2026-12-16T22:11:31.974Z"
 }

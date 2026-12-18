@@ -1089,3 +1089,107 @@ html.night-mode .book3d-shadow-contact {
         transparent 80%
     );
 }
+
+/* ============================================================
+   CRM WORKSPACE — SFONDO TRASPARENTE & BORDI BIANCHI
+   Scoped exclusively to .crm-transparent-white (never affects landing)
+   ============================================================ */
+.crm-transparent-white main .surface,
+.crm-transparent-white main [class*="bg-slate-9"],
+.crm-transparent-white main [class*="bg-slate-8"],
+.crm-transparent-white main [class*="bg-amber-500"],
+.crm-transparent-white main [class*="bg-sky-500"],
+.crm-transparent-white main [class*="bg-emerald-950"],
+.crm-transparent-white main [class*="bg-sky-950"],
+.crm-transparent-white main [class*="bg-amber-950"],
+.crm-transparent-white main [class*="bg-rose-950"],
+.crm-transparent-white main [class*="bg-rose-600"] {
+    background-color: transparent !important;
+}
+
+.crm-transparent-white main [class*="border-slate-"],
+.crm-transparent-white main [class*="border-amber-"],
+.crm-transparent-white main [class*="border-sky-"],
+.crm-transparent-white main [class*="border-emerald-"],
+.crm-transparent-white main [class*="border-rose-"],
+.crm-transparent-white main [class*="border-indigo-"],
+.crm-transparent-white main .surface {
+    border-color: #ffffff !important;
+}
+
+.crm-transparent-white main button:not([role="switch"]):not([data-no-outline]),
+.crm-transparent-white main input,
+.crm-transparent-white main textarea,
+.crm-transparent-white main select {
+    background-color: transparent !important;
+    border-color: #ffffff !important;
+    color: #ffffff !important;
+}
+
+.crm-transparent-white main button:not([role="switch"]):hover {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.crm-transparent-white main button[role="tab"][aria-selected="true"],
+.crm-transparent-white main button[aria-pressed="true"] {
+    background-color: rgba(255, 255, 255, 0.16) !important;
+    border: 2px solid #ffffff !important;
+    color: #ffffff !important;
+}
+
+.crm-transparent-white main [class*="bg-amber-500"].text-slate-950,
+.crm-transparent-white main .text-slate-950 {
+    color: #ffffff !important;
+}
+
+.crm-transparent-white main button[class*="bg-amber-500"],
+.crm-transparent-white main button[class*="bg-sky-500"],
+.crm-transparent-white main button[class*="bg-rose-600"] {
+    border: 1px solid #ffffff !important;
+}
+
+.crm-transparent-white main tr,
+.crm-transparent-white main thead tr,
+.crm-transparent-white main tbody {
+    border-color: rgba(255, 255, 255, 0.55) !important;
+}
+
+.crm-transparent-white main [role="tablist"] {
+    border-color: #ffffff !important;
+}
+
+.crm-transparent-white select option,
+[role="dialog"].bg-slate-900 select option,
+[role="dialog"].bg-slate-950 select option {
+    background-color: #020617;
+    color: #ffffff;
+}
+
+/* Preserve readable dark canvas on CRM dialogs with crisp white borders (never affects light landing dialogs) */
+[role="dialog"].bg-slate-900,
+[role="dialog"].bg-slate-950 {
+    background-color: #020617 !important;
+    border-color: #ffffff !important;
+    color: #ffffff !important;
+}
+[role="dialog"].bg-slate-900 input,
+[role="dialog"].bg-slate-900 textarea,
+[role="dialog"].bg-slate-900 select,
+[role="dialog"].bg-slate-950 input,
+[role="dialog"].bg-slate-950 textarea,
+[role="dialog"].bg-slate-950 select {
+    background-color: transparent !important;
+    border-color: #ffffff !important;
+    color: #ffffff !important;
+}
+[role="dialog"].bg-slate-900 button,
+[role="dialog"].bg-slate-950 button {
+    background-color: transparent !important;
+    border: 1px solid #ffffff !important;
+    color: #ffffff !important;
+}
+[role="dialog"].bg-slate-900 button:hover,
+[role="dialog"].bg-slate-950 button:hover {
+    background-color: rgba(255, 255, 255, 0.12) !important;
+}
+
