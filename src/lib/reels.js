@@ -1,12 +1,8 @@
-import { Instagram, Facebook, Youtube, Linkedin, Twitter, Music2, FileVideo, Clock, Loader2, CheckCircle2, XCircle } from "lucide-react";
+import { Instagram, Facebook, FileVideo, Clock, Loader2, CheckCircle2, XCircle } from "lucide-react";
 
 export const PLATFORMS = [
-  { id: "instagram", label: "Instagram", icon: Instagram, color: "#E1306C" },
   { id: "facebook", label: "Facebook", icon: Facebook, color: "#1877F2" },
-  { id: "tiktok", label: "TikTok", icon: Music2, color: "#69C9D0" },
-  { id: "youtube", label: "YouTube Shorts", icon: Youtube, color: "#FF0000" },
-  { id: "linkedin", label: "LinkedIn", icon: Linkedin, color: "#0A66C2" },
-  { id: "twitter", label: "X / Twitter", icon: Twitter, color: "#94A3B8" },
+  { id: "instagram", label: "Instagram", icon: Instagram, color: "#E1306C" },
 ];
 
 export const REEL_STATUS = {

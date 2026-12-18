@@ -55,7 +55,7 @@ export const ReelEditor = ({ reel, open, onClose, onSave, onPublish, connected }
                   const on = form.platforms.includes(p.id);
                   const linked = !connected || connected.includes(p.id);
                   return (
-                    <button key={p.id} type="button" data-testid={`reel-platform-${p.id}`} aria-pressed={on} onClick={() => toggle(p.id)} title={linked ? p.label : `${p.label} — non collegato su Ayrshare`}
+                    <button key={p.id} type="button" data-testid={`reel-platform-${p.id}`} aria-pressed={on} onClick={() => toggle(p.id)} title={linked ? p.label : `${p.label} — non collegato via API Meta`}
                       className={`px-3 py-1.5 rounded-lg border-2 text-xs font-bold flex items-center gap-1.5 transition-colors ${on ? "bg-slate-800" : "bg-slate-950 border-slate-800 hover:border-slate-600"} ${linked ? "" : "opacity-60"}`}
                       style={on ? { borderColor: p.color } : undefined}>
                       <p.icon size={13} style={{ color: p.color }} /> {p.label}

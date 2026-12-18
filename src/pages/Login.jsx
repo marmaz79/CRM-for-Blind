@@ -166,17 +166,6 @@ export default function Login() {
                   {loading ? "Accesso…" : "Accedi"}
                 </Button>
               </form>
-
-              <p className="text-sm text-slate-400 mt-6 text-center">
-                Non hai un account?{" "}
-                <Link
-                  to="/register"
-                  data-testid="go-register-link"
-                  className="text-amber-400 font-semibold underline underline-offset-4"
-                >
-                  Registrati
-                </Link>
-              </p>
             </div>
           </div>
         </div>

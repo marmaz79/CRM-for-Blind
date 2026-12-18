@@ -4,7 +4,20 @@ import jwt from "jsonwebtoken";
 import path from "path";
 import fs from "fs";
 import { fileURLToPath } from "url";
-import { randomUUID } from "crypto";
+import { randomBytes, randomUUID } from "crypto";
+import {
+  SESSION_COOKIE_NAME,
+  STATE_COOKIE_NAME,
+  MetaPageInfo,
+  consumeOAuthState,
+  createOAuthState,
+  deleteMetaSession,
+  getMetaSession,
+  getRedirectUri,
+  isAllowedRequestOrigin,
+  renderOAuthCallbackHtml,
+  saveMetaSession,
+} from "./server/oauthHelpers";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -228,6 +241,31 @@ export interface BookSale {
   updated_at: string;
 }
 
+export interface AuthorSocialProfile {
+  platform: "facebook" | "instagram";
+  label: string;
+  handle: string;
+  url: string;
+  updated_at: string;
+}
+
+const DEFAULT_AUTHOR_SOCIAL_PROFILES: AuthorSocialProfile[] = [
+  {
+    platform: "facebook",
+    label: "Facebook",
+    handle: "Gian Luca Mazoni",
+    url: "https://www.facebook.com/search/top?q=Gian%20Luca%20Mazoni",
+    updated_at: "2026-01-01T00:00:00.000Z",
+  },
+  {
+    platform: "instagram",
+    label: "Instagram",
+    handle: "@gianlucamazoni",
+    url: "https://www.instagram.com/gianlucamazoni/",
+    updated_at: "2026-01-01T00:00:00.000Z",
+  },
+];
+
 // In-memory collections with persistent disk storage backup
 const users: Map<string, User> = new Map();
 const customers: Map<string, Customer> = new Map();
@@ -242,6 +280,9 @@ const emailCampaigns: Map<string, EmailCampaign> = new Map();
 const emailSubscribers: Map<string, EmailSubscriber> = new Map();
 const emailLogs: Map<string, EmailLog> = new Map();
 const bookSales: Map<string, BookSale> = new Map();
+const authorSocialProfiles: Map<string, AuthorSocialProfile> = new Map(
+  DEFAULT_AUTHOR_SOCIAL_PROFILES.map((p) => [p.platform, { ...p }])
+);
 
 const DATA_DIR = path.join(__dirname, "data");
 const DATA_FILE = path.join(DATA_DIR, "db.json");
@@ -269,6 +310,7 @@ export function saveToDisk() {
       emailSubscribers: Array.from(emailSubscribers.entries()),
       emailLogs: Array.from(emailLogs.entries()),
       bookSales: Array.from(bookSales.entries()),
+      authorSocialProfiles: Array.from(authorSocialProfiles.entries()),
       saved_at: new Date().toISOString(),
     };
     fs.writeFileSync(DATA_FILE, JSON.stringify(payload, null, 2), "utf-8");
@@ -339,6 +381,17 @@ export function loadFromDisk(): boolean {
       if (Array.isArray(data.bookSales)) {
         bookSales.clear();
         for (const [k, v] of data.bookSales) bookSales.set(k, v);
+      }
+      if (Array.isArray(data.authorSocialProfiles) && data.authorSocialProfiles.length > 0) {
+        authorSocialProfiles.clear();
+        for (const def of DEFAULT_AUTHOR_SOCIAL_PROFILES) {
+          authorSocialProfiles.set(def.platform, { ...def });
+        }
+        for (const [k, v] of data.authorSocialProfiles) {
+          if (k === "facebook" || k === "instagram") {
+            authorSocialProfiles.set(k, v);
+          }
+        }
       }
       console.log(
         `[Storage] Persistent database loaded from ${DATA_FILE}: ` +
@@ -442,6 +495,7 @@ if (!loadFromDisk()) {
 
 // Express App
 const app = express();
+app.set("trust proxy", 1);
 
 app.use(express.json({ limit: "10mb" }));
 app.use(express.urlencoded({ extended: true }));
@@ -1292,25 +1346,680 @@ api.delete("/reels/:rid", requireAuth, (req, res) => {
   res.json({ ok: true });
 });
 
-api.post("/reels/:rid/publish", requireAuth, (req, res) => {
+const META_GRAPH_VERSION = "v22.0";
+const META_GRAPH_BASE = `https://graph.facebook.com/${META_GRAPH_VERSION}`;
+const META_DIALOG_URL = `https://www.facebook.com/${META_GRAPH_VERSION}/dialog/oauth`;
+const META_OAUTH_SCOPES = [
+  "pages_show_list",
+  "pages_read_engagement",
+  "pages_manage_posts",
+  "instagram_basic",
+  "instagram_content_publish",
+].join(",");
+
+const META_STATE_COOKIE_BASE = {
+  httpOnly: true,
+  secure: true,
+  sameSite: "none" as const,
+  path: "/auth/callback",
+};
+
+const META_SESSION_COOKIE_BASE = {
+  httpOnly: true,
+  secure: true,
+  sameSite: "none" as const,
+  path: "/",
+};
+
+function getAuthorSocialProfilesList(): AuthorSocialProfile[] {
+  return DEFAULT_AUTHOR_SOCIAL_PROFILES.map(
+    (def) => authorSocialProfiles.get(def.platform) || { ...def }
+  );
+}
+
+// Direct Meta OAuth 2.0 URL generator (Facebook + Instagram Graph API)
+api.get("/auth/meta/url", requireAuth, (req, res) => {
+  const clientId = (process.env["META_APP_ID"] || "").trim();
+  const clientSecret = (process.env["META_APP_SECRET"] || "").trim();
+  if (!clientId || !clientSecret) {
+    return res.status(500).json({
+      detail:
+        "META_APP_ID e META_APP_SECRET non sono ancora configurati in Settings > Secrets.",
+    });
+  }
+
+  const user = (req as any).user as User;
+  const { state, nonce } = createOAuthState(user.id);
+  res.cookie(STATE_COOKIE_NAME, nonce, {
+    ...META_STATE_COOKIE_BASE,
+    maxAge: 10 * 60 * 1000,
+  });
+
+  const params = new URLSearchParams({
+    client_id: clientId,
+    redirect_uri: getRedirectUri("/auth/callback"),
+    response_type: "code",
+    scope: META_OAUTH_SCOPES,
+    state,
+  });
+
+  return res.json({ url: `${META_DIALOG_URL}?${params.toString()}` });
+});
+
+// Direct Meta OAuth 2.0 callback — register BOTH /auth/callback and /auth/callback/
+app.get(["/auth/callback", "/auth/callback/"], async (req, res) => {
+  const error = typeof req.query["error"] === "string" ? req.query["error"] : undefined;
+  const errorDesc =
+    typeof req.query["error_description"] === "string"
+      ? req.query["error_description"]
+      : undefined;
+  const code = typeof req.query["code"] === "string" ? req.query["code"] : undefined;
+  const state = typeof req.query["state"] === "string" ? req.query["state"] : undefined;
+  const stateNonce = req.cookies?.[STATE_COOKIE_NAME] as string | undefined;
+
+  res.clearCookie(STATE_COOKIE_NAME, META_STATE_COOKIE_BASE);
+
+  const stateCheck = consumeOAuthState(state, stateNonce);
+  if (error || !code || !stateCheck.valid) {
+    res
+      .status(400)
+      .type("html")
+      .send(renderOAuthCallbackHtml(false, errorDesc || error || "Stato OAuth non valido"));
+    return;
+  }
+
+  const clientId = (process.env["META_APP_ID"] || "").trim();
+  const clientSecret = (process.env["META_APP_SECRET"] || "").trim();
+  if (!clientId || !clientSecret) {
+    res
+      .status(500)
+      .type("html")
+      .send(renderOAuthCallbackHtml(false, "META_APP_ID / META_APP_SECRET mancanti"));
+    return;
+  }
+
+  try {
+    const tokenParams = new URLSearchParams({
+      client_id: clientId,
+      client_secret: clientSecret,
+      redirect_uri: getRedirectUri("/auth/callback"),
+      code,
+    });
+    const tokenResp = await fetch(`${META_GRAPH_BASE}/oauth/access_token?${tokenParams.toString()}`);
+    const tokenData = (await tokenResp.json().catch(() => ({}))) as {
+      access_token?: string;
+      error?: { message?: string };
+    };
+    if (!tokenResp.ok || !tokenData.access_token) {
+      throw new Error(tokenData.error?.message || "Scambio token Meta fallito");
+    }
+
+    // Exchange for long-lived user access token (60 days)
+    let userAccessToken = tokenData.access_token;
+    try {
+      const longParams = new URLSearchParams({
+        grant_type: "fb_exchange_token",
+        client_id: clientId,
+        client_secret: clientSecret,
+        fb_exchange_token: tokenData.access_token,
+      });
+      const longResp = await fetch(`${META_GRAPH_BASE}/oauth/access_token?${longParams.toString()}`);
+      const longData = (await longResp.json().catch(() => ({}))) as { access_token?: string };
+      if (longResp.ok && longData.access_token) {
+        userAccessToken = longData.access_token;
+      }
+    } catch {
+      // Fall back to short-lived token if long-lived exchange fails
+    }
+
+    // Fetch Facebook Pages + connected Instagram Business/Creator accounts
+    const pagesParams = new URLSearchParams({
+      fields: "id,name,access_token,link,instagram_business_account{id,username,name}",
+      access_token: userAccessToken,
+    });
+    const pagesResp = await fetch(`${META_GRAPH_BASE}/me/accounts?${pagesParams.toString()}`);
+    const pagesJson = (await pagesResp.json().catch(() => ({}))) as {
+      data?: Array<{
+        id: string;
+        name: string;
+        access_token?: string;
+        link?: string;
+        instagram_business_account?: { id: string; username?: string; name?: string };
+      }>;
+      error?: { message?: string };
+    };
+
+    const pages: MetaPageInfo[] = Array.isArray(pagesJson.data)
+      ? pagesJson.data
+          .filter((p) => p?.id && p?.access_token)
+          .map((p) => ({
+            id: p.id,
+            name: p.name,
+            accessToken: p.access_token as string,
+            link: p.link,
+            instagramAccount: p.instagram_business_account
+              ? {
+                  id: p.instagram_business_account.id,
+                  username: p.instagram_business_account.username || p.instagram_business_account.name || "",
+                  name: p.instagram_business_account.name,
+                }
+              : null,
+          }))
+      : [];
+
+    const preferredPage =
+      pages.find((p) => p.instagramAccount) || pages[0] || null;
+
+    if (preferredPage) {
+      const existingFb = authorSocialProfiles.get("facebook") || DEFAULT_AUTHOR_SOCIAL_PROFILES[0];
+      authorSocialProfiles.set("facebook", {
+        ...existingFb,
+        handle: preferredPage.name || existingFb.handle,
+        url: preferredPage.link || existingFb.url,
+        updated_at: nowIso(),
+      });
+      if (preferredPage.instagramAccount?.username) {
+        const existingIg = authorSocialProfiles.get("instagram") || DEFAULT_AUTHOR_SOCIAL_PROFILES[1];
+        const cleanUser = preferredPage.instagramAccount.username.replace(/^@/, "");
+        authorSocialProfiles.set("instagram", {
+          ...existingIg,
+          handle: `@${cleanUser}`,
+          url: `https://www.instagram.com/${cleanUser}/`,
+          updated_at: nowIso(),
+        });
+      }
+      saveToDisk();
+    }
+
+    const sessionId = randomBytes(32).toString("hex");
+    saveMetaSession(sessionId, {
+      ownerId: stateCheck.ownerId || "",
+      userAccessToken,
+      facebookPage: preferredPage,
+      pages,
+      connectedAt: nowIso(),
+    });
+
+    res.cookie(SESSION_COOKIE_NAME, sessionId, {
+      ...META_SESSION_COOKIE_BASE,
+      maxAge: 60 * 24 * 60 * 60 * 1000,
+    });
+    res.type("html").send(renderOAuthCallbackHtml(true));
+  } catch (err: any) {
+    console.error("[Meta OAuth] Callback error:", err);
+    // Avoid 502/503/504 (AI Studio Nginx intercepts those with warmup.html)
+    res
+      .status(500)
+      .type("html")
+      .send(renderOAuthCallbackHtml(false, err?.message || "Errore durante il collegamento Meta"));
+  }
+});
+
+// Disconnect Meta OAuth session (CSRF Origin check required on SameSite=None cookie mutations)
+api.post("/auth/meta/disconnect", requireAuth, (req, res) => {
+  if (!isAllowedRequestOrigin(req.headers.origin)) {
+    return res.status(403).json({ detail: "Origine richiesta non autorizzata." });
+  }
+  const sid = req.cookies?.[SESSION_COOKIE_NAME] as string | undefined;
+  deleteMetaSession(sid);
+  res.clearCookie(SESSION_COOKIE_NAME, META_SESSION_COOKIE_BASE);
+  return res.json({ ok: true });
+});
+
+// Switch active Facebook Page (and linked Instagram account)
+api.post("/social/meta/select-page", requireAuth, (req, res) => {
+  if (!isAllowedRequestOrigin(req.headers.origin)) {
+    return res.status(403).json({ detail: "Origine richiesta non autorizzata." });
+  }
+  const sid = req.cookies?.[SESSION_COOKIE_NAME] as string | undefined;
+  const session = getMetaSession(sid);
+  if (!session) {
+    return res.status(401).json({ detail: "Collega prima il tuo account Meta (Facebook e Instagram)." });
+  }
+  const pageId = String(req.body?.page_id || "").trim();
+  const found = session.pages.find((p) => p.id === pageId);
+  if (!found) {
+    return res.status(404).json({ detail: "Pagina Facebook non trovata nella sessione collegata." });
+  }
+  session.facebookPage = found;
+  return res.json({ ok: true, page_id: found.id });
+});
+
+async function publishToFacebookGraph(
+  page: MetaPageInfo,
+  caption: string,
+  mediaUrl: string | undefined,
+  scheduledIso: string | undefined,
+  publishNow: boolean
+): Promise<{ id: string; postUrl?: string }> {
+  const scheduledUnix =
+    !publishNow && scheduledIso ? Math.floor(new Date(scheduledIso).getTime() / 1000) : null;
+
+  if (mediaUrl && /^https?:\/\//i.test(mediaUrl)) {
+    // 1. Initialize Facebook Page Reel upload session
+    const initResp = await fetch(`${META_GRAPH_BASE}/${page.id}/video_reels`, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        upload_phase: "start",
+        access_token: page.accessToken,
+      }),
+    });
+    const initData = (await initResp.json().catch(() => ({}))) as {
+      video_id?: string;
+      upload_url?: string;
+      error?: { message?: string };
+    };
+    if (!initResp.ok || !initData.video_id || !initData.upload_url) {
+      throw new Error(initData.error?.message || "Errore avvio caricamento Reel su Facebook.");
+    }
+
+    // 2. Transfer hosted video URL to Meta rupload endpoint
+    const uploadResp = await fetch(initData.upload_url, {
+      method: "POST",
+      headers: {
+        Authorization: `OAuth ${page.accessToken}`,
+        file_url: mediaUrl,
+      },
+    });
+    const uploadData = (await uploadResp.json().catch(() => ({}))) as {
+      success?: boolean;
+      error?: { message?: string };
+    };
+    if (!uploadResp.ok || uploadData.error) {
+      throw new Error(uploadData.error?.message || "Errore invio video a Facebook Reels.");
+    }
+
+    // 3. Finish & publish (or schedule) the Facebook Reel
+    const finishParams = new URLSearchParams({
+      upload_phase: "finish",
+      video_id: initData.video_id,
+      description: caption,
+      video_state: scheduledUnix ? "SCHEDULED" : "PUBLISHED",
+      access_token: page.accessToken,
+    });
+    if (scheduledUnix) {
+      finishParams.set("scheduled_publish_time", String(scheduledUnix));
+    }
+    const finishResp = await fetch(`${META_GRAPH_BASE}/${page.id}/video_reels`, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: finishParams,
+    });
+    const finishData = (await finishResp.json().catch(() => ({}))) as {
+      success?: boolean;
+      post_id?: string;
+      error?: { message?: string };
+    };
+    if (!finishResp.ok || finishData.error) {
+      throw new Error(finishData.error?.message || "Errore finalizzazione Reel su Facebook.");
+    }
+    const finalId = finishData.post_id || initData.video_id;
+    return { id: finalId, postUrl: `https://www.facebook.com/reel/${initData.video_id}` };
+  }
+
+  // Fallback text post to Facebook Page feed if no public video URL is attached
+  const feedParams = new URLSearchParams({
+    message: caption,
+    access_token: page.accessToken,
+  });
+  if (scheduledUnix) {
+    feedParams.set("published", "false");
+    feedParams.set("scheduled_publish_time", String(scheduledUnix));
+  }
+  const feedResp = await fetch(`${META_GRAPH_BASE}/${page.id}/feed`, {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: feedParams,
+  });
+  const feedData = (await feedResp.json().catch(() => ({}))) as {
+    id?: string;
+    error?: { message?: string };
+  };
+  if (!feedResp.ok || !feedData.id) {
+    throw new Error(feedData.error?.message || "Errore pubblicazione su Pagina Facebook.");
+  }
+  return { id: feedData.id, postUrl: `https://www.facebook.com/${feedData.id}` };
+}
+
+async function publishToInstagramGraph(
+  page: MetaPageInfo,
+  caption: string,
+  mediaUrl: string | undefined
+): Promise<{ status: "pubblicato" | "in_elaborazione"; id: string; containerId?: string; postUrl?: string }> {
+  const ig = page.instagramAccount;
+  if (!ig?.id) {
+    throw new Error("Nessun account Instagram Business/Creator collegato alla Pagina Facebook selezionata.");
+  }
+  if (!mediaUrl || !/^https?:\/\//i.test(mediaUrl)) {
+    throw new Error(
+      "Instagram Graph API richiede un URL video pubblico HTTPS (MP4 H.264/AAC) per pubblicare un Reel."
+    );
+  }
+
+  // Step 1: Create Reel container
+  const createResp = await fetch(`${META_GRAPH_BASE}/${ig.id}/media`, {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      media_type: "REELS",
+      video_url: mediaUrl,
+      caption,
+      share_to_feed: "true",
+      access_token: page.accessToken,
+    }),
+  });
+  const createData = (await createResp.json().catch(() => ({}))) as {
+    id?: string;
+    error?: { message?: string };
+  };
+  if (!createResp.ok || !createData.id) {
+    throw new Error(createData.error?.message || "Errore creazione container Reel su Instagram.");
+  }
+
+  const containerId = createData.id;
+
+  // Step 2: Poll container status (up to 4 attempts x 2s)
+  let containerStatus = "IN_PROGRESS";
+  for (let i = 0; i < 4; i++) {
+    await new Promise((r) => setTimeout(r, 2000));
+    const stResp = await fetch(
+      `${META_GRAPH_BASE}/${containerId}?fields=status_code,status&access_token=${encodeURIComponent(page.accessToken)}`
+    );
+    const stData = (await stResp.json().catch(() => ({}))) as {
+      status_code?: string;
+      status?: string;
+      error?: { message?: string };
+    };
+    containerStatus = stData.status_code || "IN_PROGRESS";
+    if (containerStatus === "FINISHED") break;
+    if (containerStatus === "ERROR" || containerStatus === "EXPIRED") {
+      throw new Error(stData.status || "Elaborazione video Instagram fallita.");
+    }
+  }
+
+  if (containerStatus !== "FINISHED") {
+    return { status: "in_elaborazione", id: containerId, containerId };
+  }
+
+  // Step 3: Publish container
+  const pubResp = await fetch(`${META_GRAPH_BASE}/${ig.id}/media_publish`, {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      creation_id: containerId,
+      access_token: page.accessToken,
+    }),
+  });
+  const pubData = (await pubResp.json().catch(() => ({}))) as {
+    id?: string;
+    error?: { message?: string };
+  };
+  if (!pubResp.ok || !pubData.id) {
+    throw new Error(pubData.error?.message || "Errore pubblicazione container Reel su Instagram.");
+  }
+
+  return {
+    status: "pubblicato",
+    id: pubData.id,
+    containerId,
+    postUrl: ig.username ? `https://www.instagram.com/${ig.username.replace(/^@/, "")}/` : undefined,
+  };
+}
+
+api.post("/reels/:rid/publish", requireAuth, async (req, res) => {
+  const user = (req as any).user;
   const doc = reels.get(req.params.rid);
-  if (!doc) {
+  if (!doc || !canAccess(doc.owner_id, user)) {
     return res.status(404).json({ detail: "Reel non trovato" });
   }
-  doc.status = "pubblicato";
-  doc.published_at = nowIso();
+
+  const sid = req.cookies?.[SESSION_COOKIE_NAME] as string | undefined;
+  const metaSession = getMetaSession(sid);
+  if (!metaSession || !metaSession.facebookPage) {
+    return res.status(400).json({
+      detail:
+        "Collega prima Facebook e Instagram tramite le API ufficiali Meta (pulsante 'Collega Facebook & Instagram').",
+    });
+  }
+
+  const publishNow = String(req.query.now) !== "false";
+  const platforms = (Array.isArray(doc.platforms) ? doc.platforms : []).filter(
+    (p) => p === "facebook" || p === "instagram"
+  );
+  if (platforms.length === 0) {
+    return res.status(400).json({ detail: "Seleziona Facebook e/o Instagram prima di pubblicare." });
+  }
+
+  const caption = doc.caption || doc.title || "Nuovo contenuto — Rinascita Cieca";
+  const postIds: Array<{ platform: string; id: string; postUrl?: string }> = [];
+  const errors: string[] = [];
+  let pendingIgContainer: string | undefined;
+
+  if (platforms.includes("facebook")) {
+    try {
+      const fbRes = await publishToFacebookGraph(
+        metaSession.facebookPage,
+        caption,
+        doc.media_url,
+        doc.scheduled_at,
+        publishNow
+      );
+      postIds.push({ platform: "facebook", id: fbRes.id, postUrl: fbRes.postUrl });
+    } catch (err: any) {
+      errors.push(`Facebook: ${err?.message || "errore"}`);
+    }
+  }
+
+  if (platforms.includes("instagram")) {
+    try {
+      const igRes = await publishToInstagramGraph(metaSession.facebookPage, caption, doc.media_url);
+      if (igRes.status === "in_elaborazione") {
+        pendingIgContainer = igRes.containerId;
+      } else {
+        postIds.push({ platform: "instagram", id: igRes.id, postUrl: igRes.postUrl });
+      }
+    } catch (err: any) {
+      errors.push(`Instagram: ${err?.message || "errore"}`);
+    }
+  }
+
+  if (postIds.length === 0 && !pendingIgContainer) {
+    doc.status = "fallito";
+    (doc as any).error = errors.join(" · ");
+    doc.updated_at = nowIso();
+    reels.set(doc.id, doc);
+    saveToDisk();
+    return res.status(400).json({ detail: errors.join(" · ") || "Pubblicazione non riuscita." });
+  }
+
+  if (pendingIgContainer) {
+    doc.status = "in_elaborazione";
+    (doc as any).meta_ig_container_id = pendingIgContainer;
+  } else if (!publishNow && doc.scheduled_at && platforms.includes("facebook")) {
+    doc.status = "in_coda";
+  } else {
+    doc.status = "pubblicato";
+    doc.published_at = nowIso();
+  }
+  (doc as any).post_ids = postIds;
+  (doc as any).error = errors.length > 0 ? errors.join(" · ") : undefined;
   doc.updated_at = nowIso();
   reels.set(doc.id, doc);
   saveToDisk();
-  res.json(doc);
+  return res.json(doc);
+});
+
+api.post("/reels/sync", requireAuth, async (req, res) => {
+  const sid = req.cookies?.[SESSION_COOKIE_NAME] as string | undefined;
+  const metaSession = getMetaSession(sid);
+  if (!metaSession || !metaSession.facebookPage?.instagramAccount?.id) {
+    return res.json({ ok: true, synced: 0, configured: Boolean(metaSession) });
+  }
+
+  const page = metaSession.facebookPage;
+  const ig = page.instagramAccount;
+  let synced = 0;
+
+  for (const doc of reels.values()) {
+    const containerId = (doc as any).meta_ig_container_id as string | undefined;
+    if (!containerId || doc.status !== "in_elaborazione") continue;
+    try {
+      const stResp = await fetch(
+        `${META_GRAPH_BASE}/${containerId}?fields=status_code,status&access_token=${encodeURIComponent(page.accessToken)}`
+      );
+      const stData = (await stResp.json().catch(() => ({}))) as { status_code?: string; status?: string };
+      if (stData.status_code === "FINISHED") {
+        const pubResp = await fetch(`${META_GRAPH_BASE}/${ig.id}/media_publish`, {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams({
+            creation_id: containerId,
+            access_token: page.accessToken,
+          }),
+        });
+        const pubData = (await pubResp.json().catch(() => ({}))) as { id?: string };
+        if (pubResp.ok && pubData.id) {
+          doc.status = "pubblicato";
+          doc.published_at = nowIso();
+          delete (doc as any).meta_ig_container_id;
+          const prevIds = Array.isArray((doc as any).post_ids) ? (doc as any).post_ids : [];
+          (doc as any).post_ids = [
+            ...prevIds,
+            {
+              platform: "instagram",
+              id: pubData.id,
+              postUrl: ig.username ? `https://www.instagram.com/${ig.username.replace(/^@/, "")}/` : undefined,
+            },
+          ];
+          doc.updated_at = nowIso();
+          reels.set(doc.id, doc);
+          synced++;
+        }
+      } else if (stData.status_code === "ERROR" || stData.status_code === "EXPIRED") {
+        doc.status = "fallito";
+        (doc as any).error = stData.status || "Elaborazione Instagram fallita.";
+        delete (doc as any).meta_ig_container_id;
+        doc.updated_at = nowIso();
+        reels.set(doc.id, doc);
+        synced++;
+      }
+    } catch {
+      // Ignore transient poll errors
+    }
+  }
+
+  if (synced > 0) saveToDisk();
+  return res.json({ ok: true, synced, configured: true });
 });
 
 api.get("/social/profiles", requireAuth, (req, res) => {
-  res.json({
+  const clientId = (process.env["META_APP_ID"] || "").trim();
+  const clientSecret = (process.env["META_APP_SECRET"] || "").trim();
+  const app_configured = Boolean(clientId && clientSecret);
+  const author_profiles = getAuthorSocialProfilesList();
+  const redirect_uri = getRedirectUri("/auth/callback");
+
+  const sid = req.cookies?.[SESSION_COOKIE_NAME] as string | undefined;
+  const metaSession = getMetaSession(sid);
+
+  if (!metaSession) {
+    return res.json({
+      provider: "meta",
+      app_configured,
+      configured: false,
+      connected: false,
+      title: "Gian Luca Mazoni",
+      accounts: [],
+      display_names: [],
+      facebook_page: null,
+      instagram_account: null,
+      pages: [],
+      redirect_uri,
+      author_profiles,
+    });
+  }
+
+  const activePage = metaSession.facebookPage;
+  const accounts: string[] = [];
+  const display_names: Array<{ platform: string; displayName: string; profileUrl?: string }> = [];
+
+  if (activePage) {
+    accounts.push("facebook");
+    display_names.push({
+      platform: "facebook",
+      displayName: activePage.name,
+      profileUrl: activePage.link,
+    });
+    if (activePage.instagramAccount) {
+      accounts.push("instagram");
+      const uname = activePage.instagramAccount.username
+        ? `@${activePage.instagramAccount.username.replace(/^@/, "")}`
+        : activePage.instagramAccount.name || "Instagram Business";
+      display_names.push({
+        platform: "instagram",
+        displayName: uname,
+        profileUrl: activePage.instagramAccount.username
+          ? `https://www.instagram.com/${activePage.instagramAccount.username.replace(/^@/, "")}/`
+          : undefined,
+      });
+    }
+  }
+
+  return res.json({
+    provider: "meta",
+    app_configured,
     configured: true,
-    accounts: ["instagram", "facebook", "linkedin", "tiktok"],
-    display_names: ["@nexus_crm_it", "Nexus CRM Italia", "Nexus CRM Solutions", "@nexuscrm_it"],
+    connected: true,
+    title: activePage?.name || "Gian Luca Mazoni",
+    accounts,
+    display_names,
+    facebook_page: activePage
+      ? { id: activePage.id, name: activePage.name, link: activePage.link }
+      : null,
+    instagram_account: activePage?.instagramAccount
+      ? {
+          id: activePage.instagramAccount.id,
+          username: activePage.instagramAccount.username,
+          name: activePage.instagramAccount.name,
+        }
+      : null,
+    pages: metaSession.pages.map((p) => ({
+      id: p.id,
+      name: p.name,
+      has_instagram: Boolean(p.instagramAccount),
+      instagram_username: p.instagramAccount?.username || null,
+    })),
+    redirect_uri,
+    author_profiles,
+    error:
+      accounts.length === 0
+        ? "Account Meta collegato, ma non risultano Pagine Facebook gestite con permessi attivi."
+        : undefined,
   });
+});
+
+api.put("/social/author-profiles", requireAuth, (req, res) => {
+  const incoming = Array.isArray(req.body?.profiles) ? req.body.profiles : [];
+  const allowed = new Set(["facebook", "instagram"]);
+
+  for (const item of incoming) {
+    const platform = String(item?.platform || "").toLowerCase();
+    if (!allowed.has(platform)) continue;
+    const existing =
+      authorSocialProfiles.get(platform) ||
+      DEFAULT_AUTHOR_SOCIAL_PROFILES.find((d) => d.platform === platform)!;
+    const rawUrl = String(item?.url || "").trim();
+    const safeUrl = rawUrl && !/^https?:\/\//i.test(rawUrl) ? `https://${rawUrl}` : rawUrl;
+    authorSocialProfiles.set(platform, {
+      ...existing,
+      handle: String(item?.handle || "").trim().slice(0, 120),
+      url: safeUrl.slice(0, 300),
+      updated_at: nowIso(),
+    });
+  }
+  saveToDisk();
+  res.json({ ok: true, author_profiles: getAuthorSocialProfilesList() });
 });
 
 // --- Book Sales (Amazon KDP & StreetLib: Paperback & eBook) ---
