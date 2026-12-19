@@ -5,11 +5,21 @@ export const COVER_IMAGE_URL =
   "/assets/aistudio/Gian_Luca_Mazoni_-_Copertina_V2_-_2026-12-04_5c7d28b6.png";
 
 export const AMAZON_URL = "https://www.amazon.it/dp/B0HWGSQ7B7";
+export const IBS_URL =
+  "https://www.ibs.it/rinascita-cieca-abbracciare-buio-con-libro-gian-luca-mazoni/e/9791257623852?srsltid=AY6E9632RNYGzNI-Qk0NqfyK4VmNV5gTp8EVl351Mliwo7Ktsdpr0AgV";
+export const FELTRINELLI_URL =
+  "https://www.lafeltrinelli.it/rinascita-cieca-abbracciare-buio-con-libro-gian-luca-mazoni/e/9791257623852?srsltid=AY6E9623P_Ue6_i2T5Q9NvTM3xN7iIrj1QGaZO8FcrZeSkrU-QVi6Kv_";
+export const STREETLIB_URL =
+  "https://totembooks.io/products/9791257623852-rinascita-cieca";
 
 export const AMAZON_LINKS = {
   url: "https://www.amazon.it/dp/B0HWGSQ7B7",
   paperback: "https://www.amazon.it/dp/B0HWGSQ7B7",
   ebook: "https://www.amazon.it/dp/B0HWGSQ7B7",
+  ibs: "https://www.ibs.it/rinascita-cieca-abbracciare-buio-con-libro-gian-luca-mazoni/e/9791257623852?srsltid=AY6E9632RNYGzNI-Qk0NqfyK4VmNV5gTp8EVl351Mliwo7Ktsdpr0AgV",
+  feltrinelli:
+    "https://www.lafeltrinelli.it/rinascita-cieca-abbracciare-buio-con-libro-gian-luca-mazoni/e/9791257623852?srsltid=AY6E9623P_Ue6_i2T5Q9NvTM3xN7iIrj1QGaZO8FcrZeSkrU-QVi6Kv_",
+  streetlib: "https://totembooks.io/products/9791257623852-rinascita-cieca",
   publisher: "https://www.bookness.it",
 };
 
