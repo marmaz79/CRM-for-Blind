@@ -4,7 +4,6 @@ import { toast } from "sonner";
 import {
   ArrowLeft,
   BookOpen,
-  Tablet,
   ExternalLink,
   Share2,
   Check,
@@ -160,65 +159,34 @@ export default function BookLinks() {
           </p>
         </section>
 
-        {/* LINKFREE / LINKTREE STYLE ACTION BUTTONS (SENZA PREZZI) */}
+        {/* LINK PER L'ACQUISTO SU AMAZON */}
         <section
           aria-label="Link per l'acquisto su Amazon"
-          className="w-full space-y-3.5"
+          className="w-full"
         >
-          {/* PRIMARY: Copia Cartacea su Amazon */}
           <a
-            href={AMAZON_LINKS.paperback}
+            href={AMAZON_LINKS.url || "https://www.amazon.it/dp/B0HWGSQ7B7"}
             target="_blank"
             rel="noopener noreferrer"
-            data-testid="link-amazon-paperback"
-            className="group block w-full p-4 rounded-2xl rc-surface-card border-2 border-amber-500/60 hover:border-amber-500 bg-gradient-to-r from-amber-500/10 via-transparent to-amber-500/5 hover:from-amber-500/20 shadow-md hover:shadow-xl transition-all duration-200 hover:-translate-y-0.5 text-left"
+            data-testid="link-amazon"
+            className="group block w-full p-4 sm:p-5 rounded-2xl rc-surface-card border-2 border-amber-500/70 hover:border-amber-400 bg-gradient-to-r from-amber-500/15 via-amber-500/5 to-transparent hover:from-amber-500/25 shadow-lg hover:shadow-xl transition-all duration-200 hover:-translate-y-0.5 text-left"
           >
-            <div className="flex items-center gap-3.5">
-              <div className="w-12 h-12 rounded-xl bg-[#ff9900]/15 dark:bg-[#ff9900]/25 text-[#d97706] dark:text-[#fbbf24] flex items-center justify-center shrink-0 border border-[#ff9900]/40 group-hover:scale-105 transition-transform">
-                <AmazonIcon className="w-6 h-6" />
+            <div className="flex items-center gap-3.5 sm:gap-4">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-[#ff9900]/20 dark:bg-[#ff9900]/30 text-[#d97706] dark:text-[#fbbf24] flex items-center justify-center shrink-0 border border-[#ff9900]/50 group-hover:scale-105 transition-transform">
+                <AmazonIcon className="w-6 h-6 sm:w-7 sm:h-7" />
               </div>
 
               <div className="flex-1 min-w-0">
-                <span className="font-display font-bold text-base sm:text-lg hero-ivory group-hover:hero-gold transition-colors block">
-                  Compra Copia Cartacea su Amazon
+                <span className="font-display font-bold text-base sm:text-lg lg:text-xl hero-ivory group-hover:hero-gold transition-colors block">
+                  Acquista su Amazon
                 </span>
-                <p className="text-xs hero-body mt-0.5 line-clamp-1">
-                  Copertina flessibile con alette · 170 Pagine · Spedizione Prime
+                <p className="text-xs sm:text-sm hero-body mt-0.5 line-clamp-1">
+                  Disponibile su Amazon.it · Spedizione rapida Prime
                 </p>
               </div>
 
               <ExternalLink
-                size={18}
-                className="hero-muted group-hover:hero-gold shrink-0 transition-colors"
-                aria-hidden="true"
-              />
-            </div>
-          </a>
-
-          {/* SECONDARY: Versione eBook su Amazon */}
-          <a
-            href={AMAZON_LINKS.ebook}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-testid="link-amazon-ebook"
-            className="group block w-full p-4 rounded-2xl rc-surface-card border-2 rc-border hover:rc-border-strong hover:border-[#38bdf8]/60 bg-gradient-to-r from-sky-500/10 via-transparent to-transparent hover:from-sky-500/15 shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 text-left"
-          >
-            <div className="flex items-center gap-3.5">
-              <div className="w-12 h-12 rounded-xl bg-sky-500/15 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0 border border-sky-500/30 group-hover:scale-105 transition-transform">
-                <Tablet size={24} aria-hidden="true" />
-              </div>
-
-              <div className="flex-1 min-w-0">
-                <span className="font-display font-bold text-base sm:text-lg hero-ivory group-hover:hero-gold transition-colors block">
-                  Compra Versione eBook su Amazon
-                </span>
-                <p className="text-xs hero-body mt-0.5 line-clamp-1">
-                  Formato digitale Kindle · Lettura immediata su tablet, e-reader e smartphone
-                </p>
-              </div>
-
-              <ExternalLink
-                size={18}
+                size={20}
                 className="hero-muted group-hover:hero-gold shrink-0 transition-colors"
                 aria-hidden="true"
               />

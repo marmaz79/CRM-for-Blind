@@ -4,9 +4,12 @@ export const BOOK_PDF_URL =
 export const COVER_IMAGE_URL =
   "/assets/aistudio/Gian_Luca_Mazoni_-_Copertina_V2_-_2026-12-04_5c7d28b6.png";
 
+export const AMAZON_URL = "https://www.amazon.it/dp/B0HWGSQ7B7";
+
 export const AMAZON_LINKS = {
-  paperback: "https://bit.ly/3VXOXgG",
-  ebook: "https://bit.ly/3VXOXgG",
+  url: "https://www.amazon.it/dp/B0HWGSQ7B7",
+  paperback: "https://www.amazon.it/dp/B0HWGSQ7B7",
+  ebook: "https://www.amazon.it/dp/B0HWGSQ7B7",
   publisher: "https://www.bookness.it",
 };
 
