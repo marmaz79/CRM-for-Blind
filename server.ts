@@ -284,7 +284,9 @@ const authorSocialProfiles: Map<string, AuthorSocialProfile> = new Map(
   DEFAULT_AUTHOR_SOCIAL_PROFILES.map((p) => [p.platform, { ...p }])
 );
 
-const DATA_DIR = path.join(__dirname, "data");
+const IS_VERCEL = Boolean(process.env.VERCEL);
+const SEED_DATA_FILE = path.join(__dirname, "data", "db.json");
+const DATA_DIR = IS_VERCEL ? path.join("/tmp", "nexus-crm-data") : path.join(__dirname, "data");
 const DATA_FILE = path.join(DATA_DIR, "db.json");
 
 function ensureDataDir() {
@@ -322,8 +324,13 @@ export function saveToDisk() {
 export function loadFromDisk(): boolean {
   try {
     ensureDataDir();
-    if (fs.existsSync(DATA_FILE)) {
-      const raw = fs.readFileSync(DATA_FILE, "utf-8");
+    const sourceFile = fs.existsSync(DATA_FILE)
+      ? DATA_FILE
+      : fs.existsSync(SEED_DATA_FILE)
+        ? SEED_DATA_FILE
+        : null;
+    if (sourceFile) {
+      const raw = fs.readFileSync(sourceFile, "utf-8");
       const data = JSON.parse(raw);
       if (Array.isArray(data.users) && data.users.length > 0) {
         users.clear();
@@ -3051,4 +3058,8 @@ async function startServer() {
   });
 }
 
-startServer();
+export default app;
+
+if (!IS_VERCEL) {
+  startServer();
+}

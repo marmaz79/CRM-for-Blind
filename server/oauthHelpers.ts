@@ -44,7 +44,13 @@ export const STATE_COOKIE_NAME = "oauth_state_nonce";
 export const SESSION_COOKIE_NAME = "oauth_session";
 
 export function getAppUrl(): string {
-  const raw = process.env["APP_URL"] || "http://localhost:3000";
+  const raw =
+    process.env["APP_URL"] ||
+    (process.env["VERCEL_PROJECT_PRODUCTION_URL"]
+      ? `https://${process.env["VERCEL_PROJECT_PRODUCTION_URL"]}`
+      : process.env["VERCEL_URL"]
+        ? `https://${process.env["VERCEL_URL"]}`
+        : "http://localhost:3000");
   return raw.replace(/\/+$/, "");
 }
 
@@ -55,7 +61,14 @@ export function getExpectedOrigin(): string {
 export function isAllowedRequestOrigin(originHeader: string | undefined): boolean {
   if (!originHeader) return false;
   try {
-    return originHeader === getExpectedOrigin();
+    const allowed = new Set<string>([getExpectedOrigin()]);
+    if (process.env["VERCEL_PROJECT_PRODUCTION_URL"]) {
+      allowed.add(`https://${process.env["VERCEL_PROJECT_PRODUCTION_URL"]}`);
+    }
+    if (process.env["VERCEL_URL"]) {
+      allowed.add(`https://${process.env["VERCEL_URL"]}`);
+    }
+    return allowed.has(originHeader);
   } catch {
     return false;
   }
