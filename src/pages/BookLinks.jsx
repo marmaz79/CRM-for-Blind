@@ -4,9 +4,6 @@ import { toast } from "sonner";
 import {
   ArrowLeft,
   BookOpen,
-  BookMarked,
-  Library,
-  Tablet,
   ExternalLink,
   Share2,
   Check,
@@ -24,9 +21,6 @@ import { useConsent } from "@/contexts/ConsentContext";
 import {
   COVER_IMAGE_URL,
   AMAZON_LINKS,
-  IBS_URL,
-  FELTRINELLI_URL,
-  STREETLIB_URL,
   AUTHOR_CONTACTS,
 } from "@/data/rinascitaBook";
 
@@ -165,12 +159,11 @@ export default function BookLinks() {
           </p>
         </section>
 
-        {/* LINK PER L'ACQUISTO ONLINE (AMAZON, LIBRERIA IBS & LAFELTRINELLI) */}
+        {/* LINK PER L'ACQUISTO SU AMAZON */}
         <section
-          aria-label="Link per l'acquisto online"
-          className="w-full space-y-3.5"
+          aria-label="Link per l'acquisto su Amazon"
+          className="w-full"
         >
-          {/* Amazon */}
           <a
             href={AMAZON_LINKS.url || "https://www.amazon.it/dp/B0HWGSQ7B7"}
             target="_blank"
@@ -195,96 +188,6 @@ export default function BookLinks() {
               <ExternalLink
                 size={20}
                 className="hero-muted group-hover:hero-gold shrink-0 transition-colors"
-                aria-hidden="true"
-              />
-            </div>
-          </a>
-
-          {/* Libreria IBS */}
-          <a
-            href={IBS_URL || AMAZON_LINKS.ibs}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-testid="link-ibs"
-            className="group block w-full p-4 sm:p-5 rounded-2xl rc-surface-card border-2 border-rose-500/60 hover:border-rose-400 bg-gradient-to-r from-rose-500/15 via-rose-500/5 to-transparent hover:from-rose-500/25 shadow-lg hover:shadow-xl transition-all duration-200 hover:-translate-y-0.5 text-left"
-          >
-            <div className="flex items-center gap-3.5 sm:gap-4">
-              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-rose-500/20 dark:bg-rose-500/30 text-rose-500 dark:text-rose-400 flex items-center justify-center shrink-0 border border-rose-500/40 group-hover:scale-105 transition-transform">
-                <BookMarked className="w-6 h-6 sm:w-7 sm:h-7" aria-hidden="true" />
-              </div>
-
-              <div className="flex-1 min-w-0">
-                <span className="font-display font-bold text-base sm:text-lg lg:text-xl hero-ivory group-hover:text-rose-400 dark:group-hover:text-rose-300 transition-colors block">
-                  Acquista su Libreria IBS
-                </span>
-                <p className="text-xs sm:text-sm hero-body mt-0.5 line-clamp-1">
-                  Disponibile su IBS.it · Spedizione rapida a domicilio o ritiro nei punti vendita
-                </p>
-              </div>
-
-              <ExternalLink
-                size={20}
-                className="hero-muted group-hover:text-rose-400 shrink-0 transition-colors"
-                aria-hidden="true"
-              />
-            </div>
-          </a>
-
-          {/* laFeltrinelli */}
-          <a
-            href={FELTRINELLI_URL || AMAZON_LINKS.feltrinelli}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-testid="link-feltrinelli"
-            className="group block w-full p-4 sm:p-5 rounded-2xl rc-surface-card border-2 border-red-600/60 hover:border-red-500 bg-gradient-to-r from-red-600/15 via-red-600/5 to-transparent hover:from-red-600/25 shadow-lg hover:shadow-xl transition-all duration-200 hover:-translate-y-0.5 text-left"
-          >
-            <div className="flex items-center gap-3.5 sm:gap-4">
-              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-red-600/20 dark:bg-red-600/30 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0 border border-red-600/40 group-hover:scale-105 transition-transform">
-                <Library className="w-6 h-6 sm:w-7 sm:h-7" aria-hidden="true" />
-              </div>
-
-              <div className="flex-1 min-w-0">
-                <span className="font-display font-bold text-base sm:text-lg lg:text-xl hero-ivory group-hover:text-red-400 dark:group-hover:text-red-300 transition-colors block">
-                  Acquista su laFeltrinelli
-                </span>
-                <p className="text-xs sm:text-sm hero-body mt-0.5 line-clamp-1">
-                  Disponibile su laFeltrinelli.it · Consegna a domicilio o ritiro gratuito in negozio
-                </p>
-              </div>
-
-              <ExternalLink
-                size={20}
-                className="hero-muted group-hover:text-red-400 shrink-0 transition-colors"
-                aria-hidden="true"
-              />
-            </div>
-          </a>
-
-          {/* StreetLib (Totembooks) */}
-          <a
-            href={STREETLIB_URL || AMAZON_LINKS.streetlib}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-testid="link-streetlib"
-            className="group block w-full p-4 sm:p-5 rounded-2xl rc-surface-card border-2 border-sky-500/60 hover:border-sky-400 bg-gradient-to-r from-sky-500/15 via-sky-500/5 to-transparent hover:from-sky-500/25 shadow-lg hover:shadow-xl transition-all duration-200 hover:-translate-y-0.5 text-left"
-          >
-            <div className="flex items-center gap-3.5 sm:gap-4">
-              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-sky-500/20 dark:bg-sky-500/30 text-sky-500 dark:text-sky-400 flex items-center justify-center shrink-0 border border-sky-500/40 group-hover:scale-105 transition-transform">
-                <Tablet className="w-6 h-6 sm:w-7 sm:h-7" aria-hidden="true" />
-              </div>
-
-              <div className="flex-1 min-w-0">
-                <span className="font-display font-bold text-base sm:text-lg lg:text-xl hero-ivory group-hover:text-sky-400 dark:group-hover:text-sky-300 transition-colors block">
-                  Acquista su StreetLib
-                </span>
-                <p className="text-xs sm:text-sm hero-body mt-0.5 line-clamp-1">
-                  Disponibile su Totembooks / StreetLib Store · Formato digitale &amp; eBook
-                </p>
-              </div>
-
-              <ExternalLink
-                size={20}
-                className="hero-muted group-hover:text-sky-400 shrink-0 transition-colors"
                 aria-hidden="true"
               />
             </div>

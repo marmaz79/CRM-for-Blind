@@ -278,7 +278,7 @@ export default function PrivacyPolicy() {
                 elaborazione sicura dei pagamenti per le consulenze prenotate.
               </li>
               <li>
-                <strong className="hero-ivory">Link esterni (Amazon, IBS, laFeltrinelli, StreetLib, Bookness, Instagram, Facebook):</strong>{" "}
+                <strong className="hero-ivory">Link esterni (Amazon, Bookness, Instagram, Facebook):</strong>{" "}
                 cliccando sui collegamenti verso siti esterni, l&apos;utente
                 accede a piattaforme autonome che operano in qualità di autonomi
                 Titolari del trattamento secondo le rispettive informative.

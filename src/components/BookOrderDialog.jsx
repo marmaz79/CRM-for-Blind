@@ -25,11 +25,7 @@ import {
 } from "lucide-react";
 import {
   BOOK_PDF_URL,
-  AUTHOR_CONTACTS,
   AMAZON_URL,
-  IBS_URL,
-  FELTRINELLI_URL,
-  STREETLIB_URL,
 } from "@/data/rinascitaBook";
 import { db } from "@/lib/firebase";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
@@ -334,52 +330,16 @@ export default function BookOrderDialog({ open, onOpenChange }) {
                 </Button>
               </div>
 
-              {/* Alternative retailer and publisher links */}
+              {/* Amazon link */}
               <div className="pt-3 border-t rc-border text-center text-xs hero-muted flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1">
-                <span>Disponibile anche su:</span>
+                <span>Preferisci acquistare online?</span>
                 <a
                   href={AMAZON_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hero-gold hover:underline font-semibold inline-flex items-center gap-1"
                 >
-                  Amazon <ExternalLink size={11} aria-hidden="true" />
-                </a>
-                <span aria-hidden="true">·</span>
-                <a
-                  href={IBS_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hero-gold hover:underline font-semibold inline-flex items-center gap-1"
-                >
-                  Libreria IBS <ExternalLink size={11} aria-hidden="true" />
-                </a>
-                <span aria-hidden="true">·</span>
-                <a
-                  href={FELTRINELLI_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hero-gold hover:underline font-semibold inline-flex items-center gap-1"
-                >
-                  laFeltrinelli <ExternalLink size={11} aria-hidden="true" />
-                </a>
-                <span aria-hidden="true">·</span>
-                <a
-                  href={STREETLIB_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hero-gold hover:underline font-semibold inline-flex items-center gap-1"
-                >
-                  StreetLib <ExternalLink size={11} aria-hidden="true" />
-                </a>
-                <span aria-hidden="true">·</span>
-                <a
-                  href={AUTHOR_CONTACTS.publisherUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hero-gold hover:underline font-semibold inline-flex items-center gap-1"
-                >
-                  Bookness <ExternalLink size={11} aria-hidden="true" />
+                  Acquista su Amazon <ExternalLink size={11} aria-hidden="true" />
                 </a>
               </div>
             </form>
